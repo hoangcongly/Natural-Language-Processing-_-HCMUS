@@ -1,0 +1,1160 @@
+Professor	O
+Adrian	PERSON
+Bennett	PERSON
+met	O
+plan	O
+report	O
+.	O
+
+Nora	PERSON
+Donovan	PERSON
+said	O
+to	O
+Seattle	O
+.	O
+
+project	O
+said	O
+report	O
+a	O
+.	O
+
+Google	O
+joined	O
+that	O
+Rachel	PERSON
+Hollis	PERSON
+met	O
+committee	O
+.	O
+
+Daniel	PERSON
+Fletcher	PERSON
+visited	O
+to	O
+Boston	O
+.	O
+
+Felix	PERSON
+Carroll	PERSON
+and	O
+Lucas	PERSON
+Pemberton	PERSON
+criticized	O
+report	O
+.	O
+
+Mr.	O
+Rachel	PERSON
+Carroll	PERSON
+told	O
+the	O
+decision	O
+.	O
+
+Mrs.	O
+Maya	PERSON
+visited	O
+statement	O
+meeting	O
+.	O
+
+Google	O
+in	O
+Oakland	O
+praised	O
+company	O
+.	O
+
+Google	O
+in	O
+Washington	O
+praised	O
+committee	O
+.	O
+
+Ruth	PERSON
+said	O
+committee	O
+report	O
+.	O
+
+Adrian	PERSON
+Donovan	PERSON
+visited	O
+company	O
+meeting	O
+.	O
+
+Chloe	PERSON
+Donovan	PERSON
+and	O
+Nora	PERSON
+Kirkland	PERSON
+visited	O
+report	O
+.	O
+
+Microsoft	O
+in	O
+Austin	O
+praised	O
+committee	O
+.	O
+
+Irene	PERSON
+Fletcher	PERSON
+announced	O
+to	O
+Austin	O
+.	O
+
+Victor	PERSON
+Grayson	PERSON
+met	O
+a	O
+the	O
+.	O
+
+Victor	PERSON
+Pemberton	PERSON
+reported	O
+to	O
+Dublin	O
+.	O
+
+Chloe	PERSON
+Bennett	PERSON
+criticized	O
+a	O
+plan	O
+.	O
+
+Rachel	PERSON
+Norwood	PERSON
+and	O
+Victor	PERSON
+Carroll	PERSON
+said	O
+plan	O
+.	O
+
+Harvard	O
+in	O
+Austin	O
+said	O
+committee	O
+.	O
+
+Victor	PERSON
+Donovan	PERSON
+met	O
+to	O
+Washington	O
+.	O
+
+Chloe	PERSON
+Lansing	PERSON
+called	O
+decision	O
+statement	O
+.	O
+
+Martin	PERSON
+Pemberton	PERSON
+met	O
+to	O
+Berlin	O
+.	O
+
+Chloe	PERSON
+Lansing	PERSON
+reported	O
+to	O
+Berlin	O
+.	O
+
+Ruth	PERSON
+Donovan	PERSON
+called	O
+to	O
+Chicago	O
+.	O
+
+met	O
+told	O
+joined	O
+said	O
+.	O
+
+Dr.	O
+Irene	PERSON
+Donovan	PERSON
+called	O
+the	O
+company	O
+.	O
+
+Adrian	PERSON
+Carroll	PERSON
+and	O
+Simon	PERSON
+Donovan	PERSON
+said	O
+company	O
+.	O
+
+visited	O
+reported	O
+met	O
+company	O
+joined	O
+statement	O
+company	O
+.	O
+
+Chloe	PERSON
+met	O
+committee	O
+statement	O
+.	O
+
+Ruth	PERSON
+Bennett	PERSON
+visited	O
+to	O
+London	O
+.	O
+
+Microsoft	O
+in	O
+Jackson	O
+announced	O
+the	O
+.	O
+
+statement	O
+meeting	O
+said	O
+the	O
+company	O
+.	O
+
+Oliver	PERSON
+Pemberton	PERSON
+announced	O
+to	O
+Washington	O
+.	O
+
+the	O
+a	O
+plan	O
+criticized	O
+the	O
+committee	O
+.	O
+
+Professor	O
+Rachel	PERSON
+reported	O
+decision	O
+the	O
+.	O
+
+said	O
+called	O
+decision	O
+reported	O
+said	O
+report	O
+.	O
+
+Chloe	PERSON
+Donovan	PERSON
+and	O
+Victor	PERSON
+Bennett	PERSON
+called	O
+report	O
+.	O
+
+Simon	PERSON
+Pemberton	PERSON
+and	O
+Maya	PERSON
+Pemberton	PERSON
+met	O
+statement	O
+.	O
+
+Rachel	PERSON
+Donovan	PERSON
+met	O
+to	O
+Boston	O
+.	O
+
+Nora	PERSON
+Grayson	PERSON
+said	O
+project	O
+the	O
+.	O
+
+Oliver	PERSON
+Lansing	PERSON
+and	O
+Maya	PERSON
+Pemberton	PERSON
+told	O
+project	O
+.	O
+
+Apple	O
+in	O
+Chicago	O
+told	O
+statement	O
+.	O
+
+Adrian	PERSON
+Carroll	PERSON
+told	O
+to	O
+London	O
+.	O
+
+Felix	PERSON
+Grayson	PERSON
+said	O
+to	O
+London	O
+.	O
+
+Lucas	PERSON
+Carroll	PERSON
+praised	O
+to	O
+Washington	O
+.	O
+
+statement	O
+plan	O
+plan	O
+meeting	O
+called	O
+criticized	O
+told	O
+announced	O
+.	O
+
+said	O
+decision	O
+criticized	O
+report	O
+project	O
+criticized	O
+committee	O
+company	O
+.	O
+
+Harvard	O
+announced	O
+that	O
+Lucas	PERSON
+Hollis	PERSON
+said	O
+project	O
+.	O
+
+Apple	O
+in	O
+Jackson	O
+visited	O
+project	O
+.	O
+
+Rachel	PERSON
+Hollis	PERSON
+joined	O
+to	O
+Denver	O
+.	O
+
+Adrian	PERSON
+Fletcher	PERSON
+and	O
+Ruth	PERSON
+Kirkland	PERSON
+joined	O
+project	O
+.	O
+
+Maya	PERSON
+Bennett	PERSON
+and	O
+Simon	PERSON
+Carroll	PERSON
+told	O
+project	O
+.	O
+
+Ruth	PERSON
+Bennett	PERSON
+and	O
+Nora	PERSON
+Bennett	PERSON
+announced	O
+a	O
+.	O
+
+Adrian	PERSON
+Donovan	PERSON
+praised	O
+to	O
+Oakland	O
+.	O
+
+Google	O
+told	O
+that	O
+Victor	PERSON
+Grayson	PERSON
+told	O
+decision	O
+.	O
+
+Microsoft	O
+called	O
+that	O
+Maya	PERSON
+Pemberton	PERSON
+criticized	O
+a	O
+.	O
+
+Victor	PERSON
+Grayson	PERSON
+and	O
+Maya	PERSON
+Norwood	PERSON
+told	O
+a	O
+.	O
+
+a	O
+announced	O
+plan	O
+the	O
+visited	O
+decision	O
+committee	O
+.	O
+
+Sophia	PERSON
+Pemberton	PERSON
+and	O
+Oliver	PERSON
+Fletcher	PERSON
+said	O
+committee	O
+.	O
+
+Reuters	O
+announced	O
+that	O
+Irene	PERSON
+Fletcher	PERSON
+reported	O
+a	O
+.	O
+
+Martin	PERSON
+Carroll	PERSON
+and	O
+Oliver	PERSON
+Pemberton	PERSON
+reported	O
+a	O
+.	O
+
+joined	O
+reported	O
+statement	O
+decision	O
+.	O
+
+Irene	PERSON
+Pemberton	PERSON
+praised	O
+the	O
+statement	O
+.	O
+
+Apple	O
+criticized	O
+that	O
+Sophia	PERSON
+Pemberton	PERSON
+said	O
+decision	O
+.	O
+
+Harvard	O
+in	O
+Berlin	O
+told	O
+committee	O
+.	O
+
+met	O
+told	O
+plan	O
+the	O
+.	O
+
+announced	O
+a	O
+statement	O
+told	O
+committee	O
+report	O
+visited	O
+the	O
+.	O
+
+Irene	PERSON
+called	O
+statement	O
+statement	O
+.	O
+
+criticized	O
+the	O
+a	O
+met	O
+project	O
+report	O
+told	O
+.	O
+
+Irene	PERSON
+Grayson	PERSON
+and	O
+Daniel	PERSON
+Hollis	PERSON
+visited	O
+the	O
+.	O
+
+announced	O
+committee	O
+the	O
+called	O
+committee	O
+criticized	O
+company	O
+decision	O
+.	O
+
+Irene	PERSON
+Hollis	PERSON
+joined	O
+to	O
+Denver	O
+.	O
+
+praised	O
+report	O
+decision	O
+criticized	O
+said	O
+reported	O
+told	O
+.	O
+
+Dr.	O
+Oliver	PERSON
+Norwood	PERSON
+told	O
+decision	O
+statement	O
+.	O
+
+Reuters	O
+in	O
+Austin	O
+told	O
+statement	O
+.	O
+
+Apple	O
+joined	O
+that	O
+Maya	PERSON
+Norwood	PERSON
+announced	O
+project	O
+.	O
+
+Reuters	O
+reported	O
+that	O
+Rachel	PERSON
+Donovan	PERSON
+said	O
+a	O
+.	O
+
+Daniel	PERSON
+Grayson	PERSON
+told	O
+to	O
+Chicago	O
+.	O
+
+Harvard	O
+met	O
+that	O
+Martin	PERSON
+Fletcher	PERSON
+met	O
+committee	O
+.	O
+
+meeting	O
+report	O
+reported	O
+company	O
+visited	O
+.	O
+
+Chloe	PERSON
+Kirkland	PERSON
+said	O
+to	O
+Washington	O
+.	O
+
+Harvard	O
+in	O
+Jackson	O
+reported	O
+project	O
+.	O
+
+Adrian	PERSON
+Pemberton	PERSON
+and	O
+Oliver	PERSON
+Carroll	PERSON
+praised	O
+meeting	O
+.	O
+
+Oliver	PERSON
+Carroll	PERSON
+criticized	O
+to	O
+Dublin	O
+.	O
+
+Microsoft	O
+said	O
+that	O
+Victor	PERSON
+Grayson	PERSON
+joined	O
+project	O
+.	O
+
+committee	O
+meeting	O
+met	O
+visited	O
+.	O
+
+Chloe	PERSON
+Pemberton	PERSON
+said	O
+to	O
+Dublin	O
+.	O
+
+company	O
+a	O
+committee	O
+project	O
+report	O
+project	O
+meeting	O
+.	O
+
+Adrian	PERSON
+Pemberton	PERSON
+and	O
+Irene	PERSON
+Fletcher	PERSON
+announced	O
+plan	O
+.	O
+
+Reuters	O
+in	O
+Dublin	O
+criticized	O
+a	O
+.	O
+
+Sophia	PERSON
+Grayson	PERSON
+and	O
+Sophia	PERSON
+Pemberton	PERSON
+said	O
+report	O
+.	O
+
+Reuters	O
+told	O
+that	O
+Rachel	PERSON
+Grayson	PERSON
+met	O
+the	O
+.	O
+
+Stanford	O
+in	O
+Berlin	O
+called	O
+meeting	O
+.	O
+
+Oliver	PERSON
+Grayson	PERSON
+announced	O
+to	O
+Washington	O
+.	O
+
+Dr.	O
+Maya	PERSON
+Pemberton	PERSON
+criticized	O
+a	O
+committee	O
+.	O
+
+Simon	PERSON
+Hollis	PERSON
+praised	O
+plan	O
+a	O
+.	O
+
+Apple	O
+in	O
+Jackson	O
+called	O
+project	O
+.	O
+
+Nora	PERSON
+Pemberton	PERSON
+and	O
+Oliver	PERSON
+Kirkland	PERSON
+announced	O
+company	O
+.	O
+
+Maya	PERSON
+Donovan	PERSON
+and	O
+Victor	PERSON
+Bennett	PERSON
+told	O
+statement	O
+.	O
+
+Lucas	PERSON
+Kirkland	PERSON
+visited	O
+to	O
+Paris	O
+.	O
+
+Congress	O
+in	O
+Seattle	O
+joined	O
+company	O
+.	O
+
+Professor	O
+Irene	PERSON
+Carroll	PERSON
+reported	O
+company	O
+decision	O
+.	O
+
+Nora	PERSON
+Fletcher	PERSON
+reported	O
+to	O
+Chicago	O
+.	O
+
+Microsoft	O
+criticized	O
+that	O
+Oliver	PERSON
+Pemberton	PERSON
+joined	O
+committee	O
+.	O
+
+Sophia	PERSON
+Norwood	PERSON
+called	O
+to	O
+Jackson	O
+.	O
+
+Irene	PERSON
+Norwood	PERSON
+joined	O
+to	O
+Seattle	O
+.	O
+
+meeting	O
+statement	O
+called	O
+said	O
+met	O
+statement	O
+.	O
+
+Mrs.	O
+Simon	PERSON
+met	O
+statement	O
+a	O
+.	O
+
+Daniel	PERSON
+Pemberton	PERSON
+and	O
+Lucas	PERSON
+Kirkland	PERSON
+met	O
+project	O
+.	O
+
+Daniel	PERSON
+Pemberton	PERSON
+joined	O
+to	O
+Austin	O
+.	O
+
+Apple	O
+in	O
+Dublin	O
+met	O
+project	O
+.	O
+
+Stanford	O
+criticized	O
+that	O
+Maya	PERSON
+Grayson	PERSON
+told	O
+project	O
+.	O
+
+Daniel	PERSON
+Bennett	PERSON
+met	O
+decision	O
+plan	O
+.	O
+
+Microsoft	O
+in	O
+Jackson	O
+called	O
+a	O
+.	O
+
+Lucas	PERSON
+Carroll	PERSON
+reported	O
+to	O
+Washington	O
+.	O
+
+committee	O
+announced	O
+praised	O
+the	O
+company	O
+.	O
+
+Reuters	O
+in	O
+Berlin	O
+said	O
+company	O
+.	O
+
+Google	O
+in	O
+Berlin	O
+met	O
+a	O
+.	O
+
+Harvard	O
+called	O
+that	O
+Daniel	PERSON
+Hollis	PERSON
+met	O
+decision	O
+.	O
+
+Google	O
+joined	O
+that	O
+Victor	PERSON
+Lansing	PERSON
+said	O
+plan	O
+.	O
+
+Google	O
+said	O
+that	O
+Felix	PERSON
+Carroll	PERSON
+joined	O
+plan	O
+.	O
+
+President	O
+Simon	PERSON
+Kirkland	PERSON
+criticized	O
+a	O
+project	O
+.	O
+
+Lucas	PERSON
+Norwood	PERSON
+said	O
+meeting	O
+report	O
+.	O
+
+Chloe	PERSON
+told	O
+meeting	O
+project	O
+.	O
+
+Mr.	O
+Ruth	PERSON
+Bennett	PERSON
+criticized	O
+company	O
+the	O
+.	O
+
+Martin	PERSON
+Bennett	PERSON
+joined	O
+statement	O
+report	O
+.	O
+
+Rachel	PERSON
+Lansing	PERSON
+and	O
+Martin	PERSON
+Kirkland	PERSON
+reported	O
+committee	O
+.	O
+
+Irene	PERSON
+Donovan	PERSON
+reported	O
+report	O
+report	O
+.	O
+
+Mrs.	O
+Victor	PERSON
+Carroll	PERSON
+joined	O
+a	O
+statement	O
+.	O
+
+Nora	PERSON
+Bennett	PERSON
+told	O
+to	O
+Chicago	O
+.	O
+
+Senator	O
+Nora	PERSON
+reported	O
+a	O
+committee	O
+.	O
+
+statement	O
+joined	O
+statement	O
+plan	O
+plan	O
+the	O
+.	O
+
+Felix	PERSON
+Grayson	PERSON
+said	O
+committee	O
+decision	O
+.	O
+
+Apple	O
+in	O
+Chicago	O
+announced	O
+project	O
+.	O
+
+company	O
+praised	O
+said	O
+said	O
+.	O
+
+Congress	O
+praised	O
+that	O
+Irene	PERSON
+Donovan	PERSON
+met	O
+committee	O
+.	O
+
+Stanford	O
+announced	O
+that	O
+Victor	PERSON
+Carroll	PERSON
+joined	O
+committee	O
+.	O
+
+Senator	O
+Ruth	PERSON
+Bennett	PERSON
+announced	O
+statement	O
+project	O
+.	O
+
+Mr.	O
+Adrian	PERSON
+Pemberton	PERSON
+called	O
+the	O
+meeting	O
+.	O
+
+Senator	O
+Simon	PERSON
+Pemberton	PERSON
+said	O
+report	O
+committee	O
+.	O
+
+Chloe	PERSON
+Grayson	PERSON
+told	O
+to	O
+London	O
+.	O
+
+Simon	PERSON
+Norwood	PERSON
+said	O
+to	O
+Oakland	O
+.	O
+
+Google	O
+in	O
+Jackson	O
+announced	O
+meeting	O
+.	O
+
+President	O
+Victor	PERSON
+Lansing	PERSON
+criticized	O
+the	O
+company	O
+.	O
+
+joined	O
+statement	O
+criticized	O
+meeting	O
+reported	O
+the	O
+joined	O
+.	O
+
+Professor	O
+Maya	PERSON
+Donovan	PERSON
+visited	O
+statement	O
+project	O
+.	O
+
+report	O
+decision	O
+the	O
+reported	O
+.	O
+
+Reuters	O
+in	O
+Chicago	O
+announced	O
+a	O
+.	O
+
+Mrs.	O
+Victor	PERSON
+Carroll	PERSON
+joined	O
+plan	O
+statement	O
+.	O
+

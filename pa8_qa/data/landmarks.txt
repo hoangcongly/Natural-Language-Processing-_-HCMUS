@@ -1,0 +1,10 @@
+1	statue of liberty	liberty island/new york harbor/new york city, new york
+2	eiffel tower	paris, france
+3	taj mahal	agra, india
+4	colosseum	rome, italy
+5	golden gate bridge	san francisco, california
+6	machu picchu	cusco/cusco region, peru
+7	saint basil's cathedral	moscow, russia
+8	sydney opera house	sydney, australia
+9	space needle	seattle, washington
+10	christ the redeemer	rio de janeiro, brazil

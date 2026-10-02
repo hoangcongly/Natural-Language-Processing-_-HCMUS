@@ -1,0 +1,67 @@
+# S1.gr — grammar tiếng Anh "thật" của bạn.
+#
+# MỤC TIÊU: sinh ra ĐÚNG VÀ CHỈ ĐÚNG những câu tiếng Anh hợp ngữ pháp.
+#
+# Đây là grammar khởi tạo tối giản (giống bản starter của đề). Nó chỉ phủ
+# được một tập con rất nhỏ của tiếng Anh. Việc của bạn là mở rộng nó.
+#
+# Định dạng:  weight <TAB> parent <TAB> child1 child2 ...
+
+# --- Hai luật BẮT BUỘC ----------------------------------------------------
+# Tỉ lệ giữa hai trọng số này quyết định perplexity cuối cùng. Xem README.
+1	START	S1
+1	START	S2
+
+# --- Câu ------------------------------------------------------------------
+1	S1	S Punc
+
+1	S	NP VP
+
+# --- Cụm danh từ ----------------------------------------------------------
+1	NP	Det Nbar
+1	NP	Proper
+
+1	Nbar	Noun
+1	Nbar	Adj Nbar
+1	Nbar	Nbar PP
+
+# --- Cụm động từ ----------------------------------------------------------
+1	VP	VerbT NP
+
+# --- Cụm giới từ ----------------------------------------------------------
+1	PP	Prep NP
+
+# ==========================================================================
+# TODO: MỞ RỘNG TỪ ĐÂY
+# ==========================================================================
+#
+# Quy trình: parse dev.sen -> xem câu nào rơi xuống S2 -> thêm luật vào S1
+# để bắt nó -> generate để phát hiện luật sai -> lặp lại.
+#
+# Các hiện tượng ngữ pháp bạn sẽ cần:
+#
+#   - Câu có động từ "to be":      Arthur is the king .
+#     (cần tag riêng cho is/are/was/were — chúng không phải VerbT)
+#
+#   - Bổ ngữ tính từ:              the king is weary .
+#
+#   - Liên từ:                     Arthur and Guinevere ride .
+#     (Conj nối được NP với NP, VP với VP, S với S)
+#
+#   - Câu hỏi Yes/No:              does Arthur ride ?
+#
+#   - Câu hỏi Wh-:                 who rides the horse ?
+#
+#   - Phủ định:                    Arthur does not ride .
+#
+#   - Nội động từ:                 Arthur rides .
+#     (khác VerbT: KHÔNG có tân ngữ — cần tag VerbI riêng)
+#
+#   - Mệnh đề quan hệ:             the knight that rides the horse ...
+#
+#   - Bổ ngữ mệnh đề:              Arthur suggests that Guinevere rides .
+#
+# ⚠️ SAU MỖI LẦN THÊM LUẬT, CHẠY:
+#       python3 pcfg_tool.py generate -n 30 *.gr
+#    Nếu thấy câu vô nghĩa được sinh ra, grammar của bạn quá lỏng — nó
+#    đang phí xác suất cho những câu không bao giờ xuất hiện trong test set.

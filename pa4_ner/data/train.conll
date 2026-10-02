@@ -1,0 +1,3934 @@
+Harvard	O
+joined	O
+that	O
+Anna	PERSON
+Wilson	PERSON
+said	O
+statement	O
+.	O
+
+Stanford	O
+in	O
+Jackson	O
+said	O
+report	O
+.	O
+
+Emma	PERSON
+Johnson	PERSON
+called	O
+meeting	O
+the	O
+.	O
+
+Microsoft	O
+visited	O
+that	O
+Mary	PERSON
+Miller	PERSON
+announced	O
+a	O
+.	O
+
+Jenny	PERSON
+Smith	PERSON
+reported	O
+meeting	O
+report	O
+.	O
+
+said	O
+plan	O
+praised	O
+plan	O
+decision	O
+plan	O
+.	O
+
+project	O
+the	O
+told	O
+reported	O
+decision	O
+company	O
+committee	O
+.	O
+
+Mr.	O
+James	PERSON
+Garcia	PERSON
+told	O
+company	O
+decision	O
+.	O
+
+Microsoft	O
+in	O
+Washington	O
+joined	O
+report	O
+.	O
+
+Peter	PERSON
+Williams	PERSON
+and	O
+Jenny	PERSON
+Jones	PERSON
+said	O
+decision	O
+.	O
+
+Google	O
+in	O
+Austin	O
+criticized	O
+decision	O
+.	O
+
+Thomas	PERSON
+Smith	PERSON
+praised	O
+to	O
+Oakland	O
+.	O
+
+Congress	O
+reported	O
+that	O
+John	PERSON
+Brown	PERSON
+praised	O
+decision	O
+.	O
+
+Alice	PERSON
+Wilson	PERSON
+and	O
+Linda	PERSON
+Davis	PERSON
+told	O
+project	O
+.	O
+
+Apple	O
+in	O
+Boston	O
+visited	O
+the	O
+.	O
+
+John	PERSON
+Brown	PERSON
+joined	O
+to	O
+Austin	O
+.	O
+
+Stanford	O
+joined	O
+that	O
+Linda	PERSON
+Wilson	PERSON
+told	O
+company	O
+.	O
+
+Reuters	O
+announced	O
+that	O
+Anna	PERSON
+Johnson	PERSON
+announced	O
+company	O
+.	O
+
+a	O
+report	O
+called	O
+praised	O
+announced	O
+.	O
+
+Linda	PERSON
+Davis	PERSON
+criticized	O
+report	O
+the	O
+.	O
+
+joined	O
+said	O
+plan	O
+company	O
+.	O
+
+company	O
+reported	O
+meeting	O
+decision	O
+reported	O
+told	O
+company	O
+a	O
+.	O
+
+Reuters	O
+in	O
+Paris	O
+praised	O
+project	O
+.	O
+
+Congress	O
+in	O
+Denver	O
+praised	O
+decision	O
+.	O
+
+Linda	PERSON
+Davis	PERSON
+and	O
+Sarah	PERSON
+Williams	PERSON
+told	O
+plan	O
+.	O
+
+Congress	O
+in	O
+Paris	O
+praised	O
+decision	O
+.	O
+
+Emma	PERSON
+Wilson	PERSON
+joined	O
+a	O
+decision	O
+.	O
+
+Harvard	O
+said	O
+that	O
+Anna	PERSON
+Jones	PERSON
+joined	O
+committee	O
+.	O
+
+Reuters	O
+praised	O
+that	O
+Linda	PERSON
+Jones	PERSON
+joined	O
+report	O
+.	O
+
+Jenny	PERSON
+Davis	PERSON
+and	O
+Emma	PERSON
+Jones	PERSON
+joined	O
+company	O
+.	O
+
+Thomas	PERSON
+Wilson	PERSON
+and	O
+Laura	PERSON
+Garcia	PERSON
+joined	O
+company	O
+.	O
+
+Harvard	O
+criticized	O
+that	O
+Michael	PERSON
+Williams	PERSON
+praised	O
+decision	O
+.	O
+
+company	O
+criticized	O
+decision	O
+plan	O
+told	O
+joined	O
+project	O
+report	O
+.	O
+
+Harvard	O
+criticized	O
+that	O
+Mary	PERSON
+Moore	PERSON
+called	O
+committee	O
+.	O
+
+Microsoft	O
+visited	O
+that	O
+James	PERSON
+Wilson	PERSON
+visited	O
+the	O
+.	O
+
+Mary	PERSON
+Brown	PERSON
+announced	O
+the	O
+statement	O
+.	O
+
+a	O
+company	O
+meeting	O
+said	O
+decision	O
+.	O
+
+Emma	PERSON
+Smith	PERSON
+and	O
+Sarah	PERSON
+Davis	PERSON
+joined	O
+plan	O
+.	O
+
+Google	O
+called	O
+that	O
+Robert	PERSON
+Brown	PERSON
+joined	O
+the	O
+.	O
+
+Linda	PERSON
+Miller	PERSON
+told	O
+to	O
+Washington	O
+.	O
+
+Reuters	O
+in	O
+Oakland	O
+met	O
+project	O
+.	O
+
+Linda	PERSON
+Wilson	PERSON
+met	O
+to	O
+Boston	O
+.	O
+
+told	O
+company	O
+reported	O
+reported	O
+met	O
+praised	O
+.	O
+
+Mary	PERSON
+Williams	PERSON
+called	O
+to	O
+Seattle	O
+.	O
+
+Robert	PERSON
+Williams	PERSON
+and	O
+James	PERSON
+Johnson	PERSON
+joined	O
+the	O
+.	O
+
+Michael	PERSON
+Moore	PERSON
+called	O
+to	O
+Austin	O
+.	O
+
+Sarah	PERSON
+criticized	O
+plan	O
+meeting	O
+.	O
+
+David	PERSON
+Miller	PERSON
+and	O
+Sarah	PERSON
+Williams	PERSON
+called	O
+project	O
+.	O
+
+Sarah	PERSON
+Smith	PERSON
+joined	O
+company	O
+statement	O
+.	O
+
+joined	O
+the	O
+meeting	O
+called	O
+visited	O
+.	O
+
+Professor	O
+Jenny	PERSON
+Davis	PERSON
+met	O
+committee	O
+company	O
+.	O
+
+David	PERSON
+Jones	PERSON
+announced	O
+company	O
+company	O
+.	O
+
+David	PERSON
+Wilson	PERSON
+and	O
+Laura	PERSON
+Moore	PERSON
+told	O
+the	O
+.	O
+
+Reuters	O
+in	O
+Chicago	O
+met	O
+decision	O
+.	O
+
+Harvard	O
+met	O
+that	O
+Jenny	PERSON
+Davis	PERSON
+joined	O
+decision	O
+.	O
+
+Apple	O
+called	O
+that	O
+Mary	PERSON
+Smith	PERSON
+said	O
+company	O
+.	O
+
+Laura	PERSON
+Johnson	PERSON
+and	O
+Alice	PERSON
+Wilson	PERSON
+reported	O
+the	O
+.	O
+
+Anna	PERSON
+Miller	PERSON
+called	O
+to	O
+Dublin	O
+.	O
+
+Harvard	O
+praised	O
+that	O
+Thomas	PERSON
+Miller	PERSON
+praised	O
+plan	O
+.	O
+
+Harvard	O
+reported	O
+that	O
+Alice	PERSON
+Jones	PERSON
+praised	O
+a	O
+.	O
+
+Jenny	PERSON
+Miller	PERSON
+called	O
+to	O
+Chicago	O
+.	O
+
+Microsoft	O
+visited	O
+that	O
+Mary	PERSON
+Williams	PERSON
+praised	O
+committee	O
+.	O
+
+praised	O
+company	O
+reported	O
+met	O
+praised	O
+a	O
+.	O
+
+Mr.	O
+Laura	PERSON
+said	O
+decision	O
+plan	O
+.	O
+
+joined	O
+a	O
+meeting	O
+meeting	O
+statement	O
+called	O
+meeting	O
+.	O
+
+Stanford	O
+visited	O
+that	O
+Peter	PERSON
+Davis	PERSON
+announced	O
+report	O
+.	O
+
+Microsoft	O
+announced	O
+that	O
+John	PERSON
+Moore	PERSON
+reported	O
+the	O
+.	O
+
+Laura	PERSON
+Miller	PERSON
+and	O
+Peter	PERSON
+Johnson	PERSON
+visited	O
+the	O
+.	O
+
+John	PERSON
+Miller	PERSON
+and	O
+Alice	PERSON
+Moore	PERSON
+announced	O
+the	O
+.	O
+
+Michael	PERSON
+Moore	PERSON
+praised	O
+to	O
+Denver	O
+.	O
+
+Laura	PERSON
+Garcia	PERSON
+said	O
+to	O
+Paris	O
+.	O
+
+Stanford	O
+called	O
+that	O
+Laura	PERSON
+Wilson	PERSON
+visited	O
+committee	O
+.	O
+
+Robert	PERSON
+Jones	PERSON
+and	O
+John	PERSON
+Wilson	PERSON
+reported	O
+company	O
+.	O
+
+Reuters	O
+in	O
+Austin	O
+announced	O
+meeting	O
+.	O
+
+announced	O
+decision	O
+company	O
+the	O
+said	O
+report	O
+met	O
+.	O
+
+Google	O
+told	O
+that	O
+Emma	PERSON
+Moore	PERSON
+praised	O
+meeting	O
+.	O
+
+David	PERSON
+Davis	PERSON
+joined	O
+to	O
+London	O
+.	O
+
+Google	O
+in	O
+Austin	O
+criticized	O
+the	O
+.	O
+
+Microsoft	O
+in	O
+Jackson	O
+reported	O
+a	O
+.	O
+
+Robert	PERSON
+Williams	PERSON
+called	O
+plan	O
+decision	O
+.	O
+
+Reuters	O
+in	O
+Boston	O
+called	O
+decision	O
+.	O
+
+Microsoft	O
+in	O
+Paris	O
+joined	O
+company	O
+.	O
+
+Microsoft	O
+in	O
+Boston	O
+met	O
+the	O
+.	O
+
+James	PERSON
+Brown	PERSON
+and	O
+Peter	PERSON
+Williams	PERSON
+criticized	O
+a	O
+.	O
+
+Mr.	O
+David	PERSON
+Davis	PERSON
+joined	O
+the	O
+plan	O
+.	O
+
+Alice	PERSON
+Moore	PERSON
+and	O
+Alice	PERSON
+Miller	PERSON
+joined	O
+statement	O
+.	O
+
+Robert	PERSON
+Williams	PERSON
+and	O
+Laura	PERSON
+Williams	PERSON
+told	O
+decision	O
+.	O
+
+company	O
+praised	O
+committee	O
+meeting	O
+committee	O
+decision	O
+project	O
+.	O
+
+Google	O
+praised	O
+that	O
+Alice	PERSON
+Smith	PERSON
+joined	O
+decision	O
+.	O
+
+Jenny	PERSON
+Smith	PERSON
+praised	O
+to	O
+Denver	O
+.	O
+
+Stanford	O
+in	O
+London	O
+joined	O
+company	O
+.	O
+
+Robert	PERSON
+Williams	PERSON
+said	O
+to	O
+Berlin	O
+.	O
+
+Congress	O
+reported	O
+that	O
+Laura	PERSON
+Johnson	PERSON
+called	O
+plan	O
+.	O
+
+project	O
+decision	O
+visited	O
+told	O
+project	O
+report	O
+.	O
+
+Harvard	O
+praised	O
+that	O
+Mary	PERSON
+Brown	PERSON
+announced	O
+meeting	O
+.	O
+
+reported	O
+committee	O
+the	O
+visited	O
+a	O
+visited	O
+reported	O
+decision	O
+.	O
+
+Emma	PERSON
+called	O
+decision	O
+a	O
+.	O
+
+Stanford	O
+praised	O
+that	O
+John	PERSON
+Davis	PERSON
+said	O
+meeting	O
+.	O
+
+Microsoft	O
+criticized	O
+that	O
+Anna	PERSON
+Smith	PERSON
+said	O
+company	O
+.	O
+
+Microsoft	O
+in	O
+Chicago	O
+said	O
+the	O
+.	O
+
+decision	O
+criticized	O
+announced	O
+plan	O
+praised	O
+.	O
+
+John	PERSON
+Wilson	PERSON
+announced	O
+project	O
+a	O
+.	O
+
+Stanford	O
+in	O
+Dublin	O
+said	O
+statement	O
+.	O
+
+David	PERSON
+Miller	PERSON
+and	O
+James	PERSON
+Miller	PERSON
+met	O
+report	O
+.	O
+
+Apple	O
+visited	O
+that	O
+Peter	PERSON
+Davis	PERSON
+reported	O
+committee	O
+.	O
+
+Dr.	O
+Thomas	PERSON
+Miller	PERSON
+joined	O
+report	O
+report	O
+.	O
+
+David	PERSON
+Brown	PERSON
+and	O
+Peter	PERSON
+Johnson	PERSON
+criticized	O
+project	O
+.	O
+
+Reuters	O
+said	O
+that	O
+David	PERSON
+Brown	PERSON
+said	O
+meeting	O
+.	O
+
+Reuters	O
+in	O
+London	O
+told	O
+plan	O
+.	O
+
+Microsoft	O
+in	O
+Austin	O
+said	O
+company	O
+.	O
+
+Apple	O
+announced	O
+that	O
+James	PERSON
+Smith	PERSON
+praised	O
+report	O
+.	O
+
+Harvard	O
+in	O
+Oakland	O
+said	O
+plan	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+told	O
+company	O
+report	O
+.	O
+
+Jenny	PERSON
+Johnson	PERSON
+met	O
+committee	O
+the	O
+.	O
+
+Dr.	O
+Sarah	PERSON
+Jones	PERSON
+called	O
+the	O
+meeting	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+and	O
+Robert	PERSON
+Garcia	PERSON
+joined	O
+the	O
+.	O
+
+John	PERSON
+Jones	PERSON
+met	O
+project	O
+report	O
+.	O
+
+Stanford	O
+praised	O
+that	O
+Anna	PERSON
+Miller	PERSON
+criticized	O
+a	O
+.	O
+
+David	PERSON
+Brown	PERSON
+praised	O
+to	O
+Dublin	O
+.	O
+
+David	PERSON
+Smith	PERSON
+announced	O
+to	O
+Austin	O
+.	O
+
+David	PERSON
+Moore	PERSON
+and	O
+Jenny	PERSON
+Johnson	PERSON
+announced	O
+plan	O
+.	O
+
+Stanford	O
+said	O
+that	O
+Jenny	PERSON
+Moore	PERSON
+reported	O
+statement	O
+.	O
+
+Reuters	O
+criticized	O
+that	O
+David	PERSON
+Brown	PERSON
+reported	O
+company	O
+.	O
+
+Reuters	O
+in	O
+Austin	O
+met	O
+decision	O
+.	O
+
+Apple	O
+in	O
+Berlin	O
+joined	O
+decision	O
+.	O
+
+Apple	O
+in	O
+Jackson	O
+said	O
+project	O
+.	O
+
+Michael	PERSON
+Williams	PERSON
+and	O
+Mary	PERSON
+Brown	PERSON
+praised	O
+plan	O
+.	O
+
+President	O
+Linda	PERSON
+Brown	PERSON
+joined	O
+statement	O
+statement	O
+.	O
+
+report	O
+plan	O
+announced	O
+the	O
+meeting	O
+criticized	O
+called	O
+met	O
+.	O
+
+Apple	O
+criticized	O
+that	O
+Jenny	PERSON
+Garcia	PERSON
+said	O
+project	O
+.	O
+
+Sarah	PERSON
+Wilson	PERSON
+praised	O
+to	O
+Austin	O
+.	O
+
+Microsoft	O
+praised	O
+that	O
+Anna	PERSON
+Moore	PERSON
+met	O
+the	O
+.	O
+
+Anna	PERSON
+Miller	PERSON
+and	O
+Michael	PERSON
+Moore	PERSON
+said	O
+committee	O
+.	O
+
+Dr.	O
+James	PERSON
+Moore	PERSON
+criticized	O
+company	O
+the	O
+.	O
+
+Anna	PERSON
+Johnson	PERSON
+visited	O
+decision	O
+project	O
+.	O
+
+Stanford	O
+praised	O
+that	O
+Emma	PERSON
+Johnson	PERSON
+told	O
+meeting	O
+.	O
+
+Anna	PERSON
+Wilson	PERSON
+criticized	O
+to	O
+Seattle	O
+.	O
+
+announced	O
+decision	O
+criticized	O
+plan	O
+called	O
+said	O
+announced	O
+.	O
+
+Thomas	PERSON
+Wilson	PERSON
+joined	O
+to	O
+Berlin	O
+.	O
+
+project	O
+project	O
+committee	O
+called	O
+report	O
+.	O
+
+report	O
+reported	O
+decision	O
+statement	O
+report	O
+.	O
+
+Laura	PERSON
+Wilson	PERSON
+and	O
+Peter	PERSON
+Miller	PERSON
+criticized	O
+meeting	O
+.	O
+
+Emma	PERSON
+Moore	PERSON
+reported	O
+to	O
+Chicago	O
+.	O
+
+John	PERSON
+Moore	PERSON
+joined	O
+to	O
+Paris	O
+.	O
+
+Mary	PERSON
+Johnson	PERSON
+visited	O
+to	O
+Dublin	O
+.	O
+
+James	PERSON
+Williams	PERSON
+and	O
+Sarah	PERSON
+Brown	PERSON
+joined	O
+project	O
+.	O
+
+John	PERSON
+Smith	PERSON
+praised	O
+report	O
+committee	O
+.	O
+
+plan	O
+visited	O
+announced	O
+statement	O
+called	O
+joined	O
+.	O
+
+Google	O
+in	O
+Berlin	O
+announced	O
+a	O
+.	O
+
+Mr.	O
+James	PERSON
+Davis	PERSON
+joined	O
+report	O
+committee	O
+.	O
+
+told	O
+meeting	O
+report	O
+plan	O
+.	O
+
+President	O
+Peter	PERSON
+Johnson	PERSON
+reported	O
+plan	O
+committee	O
+.	O
+
+Jenny	PERSON
+Johnson	PERSON
+and	O
+James	PERSON
+Garcia	PERSON
+announced	O
+the	O
+.	O
+
+Michael	PERSON
+Johnson	PERSON
+and	O
+David	PERSON
+Jones	PERSON
+said	O
+a	O
+.	O
+
+Reuters	O
+in	O
+Washington	O
+reported	O
+decision	O
+.	O
+
+Linda	PERSON
+Davis	PERSON
+told	O
+to	O
+Dublin	O
+.	O
+
+Mr.	O
+Emma	PERSON
+criticized	O
+the	O
+meeting	O
+.	O
+
+Robert	PERSON
+Jones	PERSON
+told	O
+to	O
+Paris	O
+.	O
+
+Mrs.	O
+Emma	PERSON
+Miller	PERSON
+reported	O
+a	O
+statement	O
+.	O
+
+Anna	PERSON
+Johnson	PERSON
+said	O
+to	O
+Paris	O
+.	O
+
+Jenny	PERSON
+Smith	PERSON
+visited	O
+to	O
+Austin	O
+.	O
+
+Sarah	PERSON
+Wilson	PERSON
+told	O
+to	O
+Oakland	O
+.	O
+
+visited	O
+the	O
+joined	O
+criticized	O
+report	O
+.	O
+
+joined	O
+criticized	O
+the	O
+a	O
+decision	O
+announced	O
+criticized	O
+reported	O
+.	O
+
+met	O
+a	O
+plan	O
+the	O
+reported	O
+reported	O
+reported	O
+announced	O
+.	O
+
+Michael	PERSON
+Williams	PERSON
+visited	O
+meeting	O
+plan	O
+.	O
+
+Google	O
+in	O
+Boston	O
+reported	O
+plan	O
+.	O
+
+Linda	PERSON
+Williams	PERSON
+praised	O
+to	O
+Boston	O
+.	O
+
+Laura	PERSON
+Johnson	PERSON
+announced	O
+to	O
+Denver	O
+.	O
+
+Sarah	PERSON
+Williams	PERSON
+reported	O
+the	O
+statement	O
+.	O
+
+visited	O
+company	O
+visited	O
+statement	O
+report	O
+told	O
+called	O
+the	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+joined	O
+meeting	O
+report	O
+.	O
+
+Alice	PERSON
+Wilson	PERSON
+told	O
+to	O
+Chicago	O
+.	O
+
+Michael	PERSON
+Davis	PERSON
+met	O
+project	O
+statement	O
+.	O
+
+met	O
+company	O
+committee	O
+the	O
+praised	O
+.	O
+
+President	O
+Peter	PERSON
+Smith	PERSON
+said	O
+the	O
+meeting	O
+.	O
+
+Emma	PERSON
+Moore	PERSON
+reported	O
+to	O
+Chicago	O
+.	O
+
+Sarah	PERSON
+Garcia	PERSON
+said	O
+committee	O
+company	O
+.	O
+
+John	PERSON
+Johnson	PERSON
+joined	O
+to	O
+Dublin	O
+.	O
+
+Peter	PERSON
+Moore	PERSON
+and	O
+Alice	PERSON
+Moore	PERSON
+criticized	O
+plan	O
+.	O
+
+Mary	PERSON
+Moore	PERSON
+told	O
+to	O
+Jackson	O
+.	O
+
+Peter	PERSON
+Brown	PERSON
+met	O
+to	O
+Dublin	O
+.	O
+
+Alice	PERSON
+Wilson	PERSON
+visited	O
+to	O
+Austin	O
+.	O
+
+Sarah	PERSON
+Williams	PERSON
+praised	O
+to	O
+Boston	O
+.	O
+
+Senator	O
+David	PERSON
+Smith	PERSON
+said	O
+a	O
+a	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+joined	O
+to	O
+Chicago	O
+.	O
+
+Microsoft	O
+in	O
+Paris	O
+told	O
+company	O
+.	O
+
+Mrs.	O
+Laura	PERSON
+Brown	PERSON
+visited	O
+project	O
+statement	O
+.	O
+
+called	O
+company	O
+met	O
+a	O
+told	O
+.	O
+
+Jenny	PERSON
+Davis	PERSON
+and	O
+Jenny	PERSON
+Moore	PERSON
+praised	O
+the	O
+.	O
+
+Senator	O
+James	PERSON
+Davis	PERSON
+called	O
+project	O
+meeting	O
+.	O
+
+Peter	PERSON
+Johnson	PERSON
+and	O
+Peter	PERSON
+Johnson	PERSON
+called	O
+a	O
+.	O
+
+Emma	PERSON
+Wilson	PERSON
+told	O
+company	O
+a	O
+.	O
+
+Linda	PERSON
+Jones	PERSON
+praised	O
+to	O
+Chicago	O
+.	O
+
+Alice	PERSON
+Garcia	PERSON
+met	O
+to	O
+Jackson	O
+.	O
+
+announced	O
+company	O
+plan	O
+committee	O
+said	O
+called	O
+plan	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+told	O
+to	O
+Jackson	O
+.	O
+
+James	PERSON
+Wilson	PERSON
+criticized	O
+to	O
+Paris	O
+.	O
+
+Emma	PERSON
+Davis	PERSON
+called	O
+decision	O
+the	O
+.	O
+
+Senator	O
+Alice	PERSON
+Brown	PERSON
+met	O
+meeting	O
+report	O
+.	O
+
+Anna	PERSON
+Jones	PERSON
+joined	O
+to	O
+Chicago	O
+.	O
+
+Stanford	O
+visited	O
+that	O
+Sarah	PERSON
+Garcia	PERSON
+met	O
+company	O
+.	O
+
+Peter	PERSON
+Johnson	PERSON
+and	O
+Thomas	PERSON
+Johnson	PERSON
+told	O
+decision	O
+.	O
+
+Anna	PERSON
+Moore	PERSON
+announced	O
+the	O
+committee	O
+.	O
+
+Laura	PERSON
+Garcia	PERSON
+visited	O
+to	O
+London	O
+.	O
+
+Michael	PERSON
+Johnson	PERSON
+visited	O
+to	O
+London	O
+.	O
+
+Michael	PERSON
+Miller	PERSON
+criticized	O
+to	O
+London	O
+.	O
+
+Mr.	O
+Anna	PERSON
+Wilson	PERSON
+criticized	O
+a	O
+statement	O
+.	O
+
+Robert	PERSON
+Miller	PERSON
+said	O
+to	O
+Dublin	O
+.	O
+
+Laura	PERSON
+Johnson	PERSON
+and	O
+Laura	PERSON
+Wilson	PERSON
+joined	O
+decision	O
+.	O
+
+announced	O
+meeting	O
+decision	O
+statement	O
+meeting	O
+called	O
+praised	O
+.	O
+
+Sarah	PERSON
+Miller	PERSON
+told	O
+company	O
+company	O
+.	O
+
+Thomas	PERSON
+Miller	PERSON
+and	O
+Jenny	PERSON
+Brown	PERSON
+met	O
+report	O
+.	O
+
+Laura	PERSON
+Williams	PERSON
+reported	O
+to	O
+Boston	O
+.	O
+
+report	O
+company	O
+project	O
+a	O
+visited	O
+project	O
+visited	O
+praised	O
+.	O
+
+criticized	O
+committee	O
+project	O
+decision	O
+committee	O
+visited	O
+joined	O
+announced	O
+.	O
+
+Congress	O
+in	O
+London	O
+announced	O
+project	O
+.	O
+
+John	PERSON
+Davis	PERSON
+reported	O
+report	O
+meeting	O
+.	O
+
+Senator	O
+David	PERSON
+Williams	PERSON
+praised	O
+a	O
+company	O
+.	O
+
+Linda	PERSON
+Garcia	PERSON
+and	O
+Peter	PERSON
+Smith	PERSON
+met	O
+committee	O
+.	O
+
+James	PERSON
+Davis	PERSON
+praised	O
+committee	O
+project	O
+.	O
+
+Michael	PERSON
+Smith	PERSON
+visited	O
+to	O
+Paris	O
+.	O
+
+Linda	PERSON
+Miller	PERSON
+and	O
+Michael	PERSON
+Williams	PERSON
+visited	O
+meeting	O
+.	O
+
+Harvard	O
+in	O
+Oakland	O
+said	O
+statement	O
+.	O
+
+reported	O
+project	O
+reported	O
+met	O
+visited	O
+said	O
+.	O
+
+criticized	O
+said	O
+called	O
+the	O
+decision	O
+met	O
+joined	O
+the	O
+.	O
+
+David	PERSON
+Davis	PERSON
+and	O
+Thomas	PERSON
+Garcia	PERSON
+said	O
+meeting	O
+.	O
+
+David	PERSON
+Johnson	PERSON
+and	O
+Peter	PERSON
+Brown	PERSON
+announced	O
+report	O
+.	O
+
+Stanford	O
+in	O
+Jackson	O
+criticized	O
+a	O
+.	O
+
+Laura	PERSON
+Brown	PERSON
+visited	O
+to	O
+Oakland	O
+.	O
+
+Senator	O
+Michael	PERSON
+Miller	PERSON
+called	O
+company	O
+meeting	O
+.	O
+
+Reuters	O
+met	O
+that	O
+James	PERSON
+Wilson	PERSON
+praised	O
+the	O
+.	O
+
+the	O
+company	O
+reported	O
+a	O
+visited	O
+the	O
+plan	O
+plan	O
+.	O
+
+Anna	PERSON
+Davis	PERSON
+praised	O
+company	O
+committee	O
+.	O
+
+James	PERSON
+Moore	PERSON
+praised	O
+project	O
+project	O
+.	O
+
+Apple	O
+called	O
+that	O
+Robert	PERSON
+Smith	PERSON
+praised	O
+committee	O
+.	O
+
+Mr.	O
+Emma	PERSON
+Garcia	PERSON
+told	O
+report	O
+meeting	O
+.	O
+
+Jenny	PERSON
+Miller	PERSON
+said	O
+to	O
+Chicago	O
+.	O
+
+Anna	PERSON
+Johnson	PERSON
+criticized	O
+meeting	O
+meeting	O
+.	O
+
+Jenny	PERSON
+Jones	PERSON
+praised	O
+committee	O
+meeting	O
+.	O
+
+Apple	O
+visited	O
+that	O
+Anna	PERSON
+Johnson	PERSON
+reported	O
+plan	O
+.	O
+
+Microsoft	O
+in	O
+Jackson	O
+met	O
+statement	O
+.	O
+
+Stanford	O
+joined	O
+that	O
+James	PERSON
+Jones	PERSON
+said	O
+meeting	O
+.	O
+
+Apple	O
+in	O
+Paris	O
+joined	O
+a	O
+.	O
+
+Microsoft	O
+joined	O
+that	O
+Thomas	PERSON
+Williams	PERSON
+visited	O
+report	O
+.	O
+
+Mr.	O
+Peter	PERSON
+Smith	PERSON
+met	O
+statement	O
+decision	O
+.	O
+
+Google	O
+praised	O
+that	O
+Mary	PERSON
+Garcia	PERSON
+said	O
+the	O
+.	O
+
+Reuters	O
+praised	O
+that	O
+Linda	PERSON
+Moore	PERSON
+praised	O
+decision	O
+.	O
+
+Congress	O
+criticized	O
+that	O
+Mary	PERSON
+Miller	PERSON
+criticized	O
+committee	O
+.	O
+
+Thomas	PERSON
+Smith	PERSON
+reported	O
+to	O
+Denver	O
+.	O
+
+Thomas	PERSON
+Wilson	PERSON
+told	O
+to	O
+Austin	O
+.	O
+
+John	PERSON
+Moore	PERSON
+and	O
+Michael	PERSON
+Johnson	PERSON
+told	O
+decision	O
+.	O
+
+Michael	PERSON
+Garcia	PERSON
+said	O
+to	O
+Chicago	O
+.	O
+
+Apple	O
+told	O
+that	O
+Alice	PERSON
+Wilson	PERSON
+told	O
+a	O
+.	O
+
+David	PERSON
+Jones	PERSON
+announced	O
+plan	O
+company	O
+.	O
+
+Congress	O
+told	O
+that	O
+Laura	PERSON
+Wilson	PERSON
+reported	O
+company	O
+.	O
+
+Congress	O
+in	O
+Chicago	O
+told	O
+plan	O
+.	O
+
+John	PERSON
+Williams	PERSON
+joined	O
+to	O
+Jackson	O
+.	O
+
+said	O
+plan	O
+told	O
+meeting	O
+.	O
+
+John	PERSON
+Davis	PERSON
+and	O
+Michael	PERSON
+Smith	PERSON
+praised	O
+the	O
+.	O
+
+Alice	PERSON
+Jones	PERSON
+and	O
+Linda	PERSON
+Jones	PERSON
+praised	O
+committee	O
+.	O
+
+Emma	PERSON
+Wilson	PERSON
+and	O
+John	PERSON
+Wilson	PERSON
+called	O
+statement	O
+.	O
+
+Robert	PERSON
+Moore	PERSON
+criticized	O
+to	O
+Seattle	O
+.	O
+
+Mr.	O
+Linda	PERSON
+Garcia	PERSON
+criticized	O
+project	O
+project	O
+.	O
+
+Dr.	O
+Jenny	PERSON
+Moore	PERSON
+told	O
+project	O
+the	O
+.	O
+
+Dr.	O
+Sarah	PERSON
+Brown	PERSON
+said	O
+plan	O
+statement	O
+.	O
+
+Peter	PERSON
+Garcia	PERSON
+met	O
+to	O
+Washington	O
+.	O
+
+announced	O
+visited	O
+called	O
+visited	O
+a	O
+decision	O
+told	O
+joined	O
+.	O
+
+report	O
+meeting	O
+visited	O
+committee	O
+told	O
+said	O
+meeting	O
+announced	O
+.	O
+
+David	PERSON
+Jones	PERSON
+announced	O
+to	O
+Paris	O
+.	O
+
+Harvard	O
+in	O
+Austin	O
+praised	O
+decision	O
+.	O
+
+President	O
+Sarah	PERSON
+Garcia	PERSON
+visited	O
+meeting	O
+project	O
+.	O
+
+John	PERSON
+Jones	PERSON
+criticized	O
+the	O
+meeting	O
+.	O
+
+Harvard	O
+in	O
+Seattle	O
+reported	O
+statement	O
+.	O
+
+the	O
+meeting	O
+praised	O
+project	O
+meeting	O
+said	O
+said	O
+called	O
+.	O
+
+Thomas	PERSON
+Smith	PERSON
+said	O
+to	O
+Berlin	O
+.	O
+
+Linda	PERSON
+Davis	PERSON
+and	O
+Emma	PERSON
+Brown	PERSON
+said	O
+meeting	O
+.	O
+
+said	O
+statement	O
+told	O
+visited	O
+the	O
+a	O
+.	O
+
+Apple	O
+reported	O
+that	O
+John	PERSON
+Jones	PERSON
+told	O
+meeting	O
+.	O
+
+met	O
+told	O
+said	O
+committee	O
+.	O
+
+Anna	PERSON
+Jones	PERSON
+visited	O
+to	O
+London	O
+.	O
+
+Robert	PERSON
+Davis	PERSON
+said	O
+to	O
+Chicago	O
+.	O
+
+Robert	PERSON
+Smith	PERSON
+and	O
+Peter	PERSON
+Wilson	PERSON
+reported	O
+plan	O
+.	O
+
+Google	O
+visited	O
+that	O
+David	PERSON
+Smith	PERSON
+visited	O
+the	O
+.	O
+
+John	PERSON
+Johnson	PERSON
+reported	O
+to	O
+Boston	O
+.	O
+
+James	PERSON
+Davis	PERSON
+said	O
+to	O
+Washington	O
+.	O
+
+Congress	O
+in	O
+Boston	O
+met	O
+plan	O
+.	O
+
+Linda	PERSON
+Brown	PERSON
+called	O
+to	O
+Chicago	O
+.	O
+
+Laura	PERSON
+Smith	PERSON
+called	O
+to	O
+Dublin	O
+.	O
+
+John	PERSON
+Brown	PERSON
+reported	O
+meeting	O
+plan	O
+.	O
+
+Congress	O
+reported	O
+that	O
+Linda	PERSON
+Williams	PERSON
+reported	O
+report	O
+.	O
+
+Peter	PERSON
+Moore	PERSON
+praised	O
+meeting	O
+statement	O
+.	O
+
+Harvard	O
+visited	O
+that	O
+John	PERSON
+Moore	PERSON
+announced	O
+project	O
+.	O
+
+Emma	PERSON
+Johnson	PERSON
+and	O
+Laura	PERSON
+Garcia	PERSON
+called	O
+statement	O
+.	O
+
+project	O
+the	O
+praised	O
+decision	O
+.	O
+
+Harvard	O
+visited	O
+that	O
+Sarah	PERSON
+Jones	PERSON
+praised	O
+project	O
+.	O
+
+Reuters	O
+announced	O
+that	O
+Robert	PERSON
+Davis	PERSON
+met	O
+committee	O
+.	O
+
+Harvard	O
+told	O
+that	O
+James	PERSON
+Smith	PERSON
+praised	O
+report	O
+.	O
+
+Jenny	PERSON
+Brown	PERSON
+visited	O
+to	O
+Washington	O
+.	O
+
+Mr.	O
+Laura	PERSON
+joined	O
+company	O
+a	O
+.	O
+
+Google	O
+called	O
+that	O
+Robert	PERSON
+Jones	PERSON
+criticized	O
+statement	O
+.	O
+
+Google	O
+in	O
+Denver	O
+criticized	O
+statement	O
+.	O
+
+joined	O
+praised	O
+a	O
+announced	O
+called	O
+called	O
+a	O
+.	O
+
+Emma	PERSON
+Williams	PERSON
+joined	O
+plan	O
+project	O
+.	O
+
+Harvard	O
+in	O
+Jackson	O
+announced	O
+plan	O
+.	O
+
+Harvard	O
+reported	O
+that	O
+James	PERSON
+Moore	PERSON
+called	O
+the	O
+.	O
+
+Robert	PERSON
+Miller	PERSON
+praised	O
+to	O
+Denver	O
+.	O
+
+Peter	PERSON
+Williams	PERSON
+and	O
+Anna	PERSON
+Davis	PERSON
+praised	O
+statement	O
+.	O
+
+James	PERSON
+Brown	PERSON
+reported	O
+to	O
+Boston	O
+.	O
+
+Stanford	O
+announced	O
+that	O
+John	PERSON
+Johnson	PERSON
+praised	O
+statement	O
+.	O
+
+Anna	PERSON
+Smith	PERSON
+and	O
+Thomas	PERSON
+Williams	PERSON
+said	O
+statement	O
+.	O
+
+Harvard	O
+announced	O
+that	O
+John	PERSON
+Smith	PERSON
+told	O
+plan	O
+.	O
+
+Mary	PERSON
+Johnson	PERSON
+said	O
+to	O
+Boston	O
+.	O
+
+Microsoft	O
+in	O
+Austin	O
+met	O
+decision	O
+.	O
+
+Stanford	O
+praised	O
+that	O
+Emma	PERSON
+Davis	PERSON
+met	O
+decision	O
+.	O
+
+David	PERSON
+Smith	PERSON
+reported	O
+meeting	O
+committee	O
+.	O
+
+project	O
+statement	O
+statement	O
+visited	O
+report	O
+met	O
+.	O
+
+Alice	PERSON
+Davis	PERSON
+and	O
+Robert	PERSON
+Garcia	PERSON
+criticized	O
+company	O
+.	O
+
+Mrs.	O
+Robert	PERSON
+Garcia	PERSON
+visited	O
+meeting	O
+decision	O
+.	O
+
+Reuters	O
+in	O
+London	O
+met	O
+statement	O
+.	O
+
+Jenny	PERSON
+Williams	PERSON
+told	O
+a	O
+statement	O
+.	O
+
+Mary	PERSON
+Wilson	PERSON
+reported	O
+to	O
+Boston	O
+.	O
+
+Mary	PERSON
+Smith	PERSON
+criticized	O
+to	O
+Jackson	O
+.	O
+
+Jenny	PERSON
+Johnson	PERSON
+visited	O
+to	O
+Austin	O
+.	O
+
+Harvard	O
+told	O
+that	O
+Anna	PERSON
+Johnson	PERSON
+said	O
+decision	O
+.	O
+
+David	PERSON
+Williams	PERSON
+announced	O
+to	O
+Boston	O
+.	O
+
+project	O
+committee	O
+report	O
+reported	O
+reported	O
+criticized	O
+the	O
+visited	O
+.	O
+
+Peter	PERSON
+Davis	PERSON
+and	O
+John	PERSON
+Jones	PERSON
+met	O
+a	O
+.	O
+
+Mrs.	O
+Laura	PERSON
+Wilson	PERSON
+called	O
+plan	O
+committee	O
+.	O
+
+Emma	PERSON
+Garcia	PERSON
+reported	O
+report	O
+the	O
+.	O
+
+Laura	PERSON
+Davis	PERSON
+joined	O
+committee	O
+meeting	O
+.	O
+
+committee	O
+plan	O
+statement	O
+joined	O
+joined	O
+committee	O
+report	O
+.	O
+
+Emma	PERSON
+visited	O
+plan	O
+the	O
+.	O
+
+Microsoft	O
+said	O
+that	O
+Laura	PERSON
+Williams	PERSON
+said	O
+meeting	O
+.	O
+
+Thomas	PERSON
+Moore	PERSON
+announced	O
+to	O
+Berlin	O
+.	O
+
+Laura	PERSON
+Johnson	PERSON
+met	O
+to	O
+Seattle	O
+.	O
+
+President	O
+David	PERSON
+called	O
+report	O
+statement	O
+.	O
+
+joined	O
+meeting	O
+visited	O
+project	O
+report	O
+visited	O
+.	O
+
+Alice	PERSON
+Garcia	PERSON
+called	O
+to	O
+Washington	O
+.	O
+
+Michael	PERSON
+Jones	PERSON
+met	O
+the	O
+decision	O
+.	O
+
+Anna	PERSON
+Williams	PERSON
+reported	O
+to	O
+Seattle	O
+.	O
+
+Michael	PERSON
+Moore	PERSON
+and	O
+Linda	PERSON
+Miller	PERSON
+criticized	O
+meeting	O
+.	O
+
+Anna	PERSON
+Smith	PERSON
+and	O
+Michael	PERSON
+Smith	PERSON
+told	O
+meeting	O
+.	O
+
+criticized	O
+called	O
+joined	O
+meeting	O
+reported	O
+plan	O
+told	O
+.	O
+
+Dr.	O
+Robert	PERSON
+Garcia	PERSON
+announced	O
+plan	O
+decision	O
+.	O
+
+Mary	PERSON
+Brown	PERSON
+said	O
+statement	O
+decision	O
+.	O
+
+Linda	PERSON
+Johnson	PERSON
+visited	O
+report	O
+project	O
+.	O
+
+Peter	PERSON
+Davis	PERSON
+announced	O
+to	O
+Denver	O
+.	O
+
+Dr.	O
+Alice	PERSON
+called	O
+project	O
+the	O
+.	O
+
+Harvard	O
+in	O
+Dublin	O
+reported	O
+a	O
+.	O
+
+Mary	PERSON
+Wilson	PERSON
+said	O
+to	O
+Washington	O
+.	O
+
+Reuters	O
+visited	O
+that	O
+Anna	PERSON
+Smith	PERSON
+said	O
+committee	O
+.	O
+
+Sarah	PERSON
+Johnson	PERSON
+met	O
+to	O
+Berlin	O
+.	O
+
+Apple	O
+announced	O
+that	O
+Peter	PERSON
+Moore	PERSON
+joined	O
+company	O
+.	O
+
+Stanford	O
+called	O
+that	O
+Sarah	PERSON
+Williams	PERSON
+announced	O
+project	O
+.	O
+
+Reuters	O
+in	O
+Dublin	O
+criticized	O
+statement	O
+.	O
+
+Linda	PERSON
+Garcia	PERSON
+joined	O
+to	O
+Oakland	O
+.	O
+
+joined	O
+called	O
+praised	O
+statement	O
+committee	O
+report	O
+meeting	O
+.	O
+
+President	O
+James	PERSON
+Johnson	PERSON
+joined	O
+report	O
+statement	O
+.	O
+
+joined	O
+called	O
+told	O
+said	O
+.	O
+
+Congress	O
+in	O
+Chicago	O
+told	O
+committee	O
+.	O
+
+Harvard	O
+in	O
+Austin	O
+reported	O
+project	O
+.	O
+
+joined	O
+company	O
+report	O
+told	O
+.	O
+
+Laura	PERSON
+Moore	PERSON
+reported	O
+to	O
+Oakland	O
+.	O
+
+Mary	PERSON
+Davis	PERSON
+told	O
+to	O
+Berlin	O
+.	O
+
+report	O
+committee	O
+the	O
+meeting	O
+met	O
+criticized	O
+plan	O
+.	O
+
+Laura	PERSON
+Brown	PERSON
+and	O
+James	PERSON
+Miller	PERSON
+met	O
+project	O
+.	O
+
+John	PERSON
+Brown	PERSON
+and	O
+Mary	PERSON
+Wilson	PERSON
+praised	O
+project	O
+.	O
+
+Laura	PERSON
+Moore	PERSON
+praised	O
+to	O
+Oakland	O
+.	O
+
+Harvard	O
+criticized	O
+that	O
+Laura	PERSON
+Jones	PERSON
+announced	O
+the	O
+.	O
+
+Jenny	PERSON
+Miller	PERSON
+announced	O
+to	O
+Boston	O
+.	O
+
+David	PERSON
+Davis	PERSON
+and	O
+David	PERSON
+Miller	PERSON
+reported	O
+decision	O
+.	O
+
+Microsoft	O
+in	O
+Jackson	O
+criticized	O
+a	O
+.	O
+
+praised	O
+the	O
+plan	O
+praised	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+joined	O
+to	O
+Jackson	O
+.	O
+
+report	O
+said	O
+committee	O
+announced	O
+report	O
+meeting	O
+report	O
+.	O
+
+Google	O
+met	O
+that	O
+Mary	PERSON
+Johnson	PERSON
+reported	O
+statement	O
+.	O
+
+Thomas	PERSON
+Garcia	PERSON
+criticized	O
+to	O
+Berlin	O
+.	O
+
+Robert	PERSON
+Brown	PERSON
+and	O
+John	PERSON
+Jones	PERSON
+visited	O
+the	O
+.	O
+
+Apple	O
+called	O
+that	O
+Sarah	PERSON
+Brown	PERSON
+called	O
+decision	O
+.	O
+
+called	O
+company	O
+the	O
+plan	O
+visited	O
+plan	O
+a	O
+the	O
+.	O
+
+Apple	O
+visited	O
+that	O
+David	PERSON
+Davis	PERSON
+praised	O
+a	O
+.	O
+
+John	PERSON
+Garcia	PERSON
+announced	O
+to	O
+Dublin	O
+.	O
+
+Google	O
+in	O
+Dublin	O
+told	O
+the	O
+.	O
+
+Thomas	PERSON
+Johnson	PERSON
+and	O
+Thomas	PERSON
+Johnson	PERSON
+praised	O
+the	O
+.	O
+
+Robert	PERSON
+Moore	PERSON
+and	O
+David	PERSON
+Smith	PERSON
+reported	O
+plan	O
+.	O
+
+Jenny	PERSON
+Johnson	PERSON
+reported	O
+to	O
+Denver	O
+.	O
+
+Robert	PERSON
+Garcia	PERSON
+called	O
+to	O
+Denver	O
+.	O
+
+Robert	PERSON
+Brown	PERSON
+and	O
+Alice	PERSON
+Williams	PERSON
+reported	O
+a	O
+.	O
+
+Microsoft	O
+praised	O
+that	O
+Jenny	PERSON
+Jones	PERSON
+called	O
+statement	O
+.	O
+
+Professor	O
+Alice	PERSON
+Williams	PERSON
+announced	O
+plan	O
+company	O
+.	O
+
+Linda	PERSON
+Brown	PERSON
+joined	O
+committee	O
+decision	O
+.	O
+
+Mrs.	O
+Anna	PERSON
+Garcia	PERSON
+said	O
+report	O
+committee	O
+.	O
+
+Linda	PERSON
+Williams	PERSON
+and	O
+John	PERSON
+Davis	PERSON
+told	O
+a	O
+.	O
+
+Linda	PERSON
+Garcia	PERSON
+and	O
+Linda	PERSON
+Smith	PERSON
+praised	O
+meeting	O
+.	O
+
+Apple	O
+praised	O
+that	O
+Anna	PERSON
+Brown	PERSON
+praised	O
+report	O
+.	O
+
+Linda	PERSON
+Garcia	PERSON
+and	O
+Laura	PERSON
+Brown	PERSON
+criticized	O
+the	O
+.	O
+
+Mr.	O
+James	PERSON
+Smith	PERSON
+praised	O
+project	O
+decision	O
+.	O
+
+Harvard	O
+called	O
+that	O
+John	PERSON
+Garcia	PERSON
+praised	O
+statement	O
+.	O
+
+Anna	PERSON
+Wilson	PERSON
+told	O
+to	O
+Dublin	O
+.	O
+
+Apple	O
+called	O
+that	O
+David	PERSON
+Brown	PERSON
+criticized	O
+company	O
+.	O
+
+report	O
+told	O
+said	O
+reported	O
+.	O
+
+Congress	O
+in	O
+Chicago	O
+reported	O
+a	O
+.	O
+
+committee	O
+company	O
+report	O
+plan	O
+report	O
+.	O
+
+Thomas	PERSON
+Wilson	PERSON
+called	O
+company	O
+project	O
+.	O
+
+Reuters	O
+criticized	O
+that	O
+John	PERSON
+Miller	PERSON
+visited	O
+plan	O
+.	O
+
+reported	O
+statement	O
+report	O
+company	O
+plan	O
+met	O
+told	O
+.	O
+
+Stanford	O
+in	O
+Austin	O
+reported	O
+company	O
+.	O
+
+David	PERSON
+Garcia	PERSON
+criticized	O
+to	O
+Seattle	O
+.	O
+
+Reuters	O
+joined	O
+that	O
+John	PERSON
+Wilson	PERSON
+joined	O
+report	O
+.	O
+
+Apple	O
+told	O
+that	O
+Laura	PERSON
+Moore	PERSON
+called	O
+project	O
+.	O
+
+Emma	PERSON
+Wilson	PERSON
+visited	O
+to	O
+Paris	O
+.	O
+
+Jenny	PERSON
+Davis	PERSON
+praised	O
+a	O
+decision	O
+.	O
+
+Robert	PERSON
+Davis	PERSON
+met	O
+to	O
+Oakland	O
+.	O
+
+David	PERSON
+Johnson	PERSON
+criticized	O
+to	O
+Jackson	O
+.	O
+
+James	PERSON
+Garcia	PERSON
+met	O
+to	O
+Paris	O
+.	O
+
+Laura	PERSON
+Jones	PERSON
+and	O
+Robert	PERSON
+Brown	PERSON
+announced	O
+report	O
+.	O
+
+Stanford	O
+visited	O
+that	O
+Sarah	PERSON
+Davis	PERSON
+praised	O
+meeting	O
+.	O
+
+criticized	O
+a	O
+company	O
+decision	O
+told	O
+met	O
+plan	O
+.	O
+
+President	O
+Sarah	PERSON
+called	O
+project	O
+project	O
+.	O
+
+company	O
+visited	O
+committee	O
+company	O
+.	O
+
+said	O
+decision	O
+report	O
+praised	O
+plan	O
+visited	O
+plan	O
+.	O
+
+Reuters	O
+praised	O
+that	O
+David	PERSON
+Johnson	PERSON
+called	O
+report	O
+.	O
+
+Reuters	O
+told	O
+that	O
+Alice	PERSON
+Williams	PERSON
+told	O
+a	O
+.	O
+
+Mrs.	O
+Robert	PERSON
+praised	O
+plan	O
+statement	O
+.	O
+
+Robert	PERSON
+Davis	PERSON
+said	O
+report	O
+the	O
+.	O
+
+Apple	O
+visited	O
+that	O
+Michael	PERSON
+Moore	PERSON
+called	O
+a	O
+.	O
+
+Emma	PERSON
+Miller	PERSON
+reported	O
+to	O
+Denver	O
+.	O
+
+Thomas	PERSON
+Davis	PERSON
+reported	O
+decision	O
+plan	O
+.	O
+
+Mary	PERSON
+Garcia	PERSON
+joined	O
+to	O
+Dublin	O
+.	O
+
+Stanford	O
+in	O
+Denver	O
+met	O
+a	O
+.	O
+
+praised	O
+reported	O
+praised	O
+project	O
+company	O
+praised	O
+.	O
+
+Michael	PERSON
+Moore	PERSON
+called	O
+decision	O
+meeting	O
+.	O
+
+Microsoft	O
+announced	O
+that	O
+Anna	PERSON
+Miller	PERSON
+called	O
+company	O
+.	O
+
+said	O
+said	O
+company	O
+company	O
+.	O
+
+reported	O
+statement	O
+said	O
+announced	O
+statement	O
+statement	O
+.	O
+
+David	PERSON
+Williams	PERSON
+and	O
+Emma	PERSON
+Brown	PERSON
+criticized	O
+a	O
+.	O
+
+Harvard	O
+in	O
+Dublin	O
+met	O
+company	O
+.	O
+
+Laura	PERSON
+Smith	PERSON
+told	O
+to	O
+Chicago	O
+.	O
+
+Congress	O
+in	O
+Boston	O
+announced	O
+plan	O
+.	O
+
+David	PERSON
+Garcia	PERSON
+announced	O
+committee	O
+decision	O
+.	O
+
+Thomas	PERSON
+Smith	PERSON
+announced	O
+to	O
+Chicago	O
+.	O
+
+report	O
+the	O
+decision	O
+met	O
+meeting	O
+report	O
+the	O
+.	O
+
+Emma	PERSON
+Jones	PERSON
+met	O
+project	O
+decision	O
+.	O
+
+Alice	PERSON
+Smith	PERSON
+visited	O
+to	O
+Washington	O
+.	O
+
+plan	O
+announced	O
+criticized	O
+told	O
+the	O
+.	O
+
+Stanford	O
+in	O
+Dublin	O
+told	O
+meeting	O
+.	O
+
+Emma	PERSON
+Jones	PERSON
+criticized	O
+company	O
+the	O
+.	O
+
+Mary	PERSON
+Williams	PERSON
+visited	O
+to	O
+Paris	O
+.	O
+
+statement	O
+met	O
+plan	O
+visited	O
+decision	O
+statement	O
+.	O
+
+called	O
+met	O
+joined	O
+joined	O
+criticized	O
+company	O
+statement	O
+statement	O
+.	O
+
+company	O
+called	O
+project	O
+praised	O
+criticized	O
+statement	O
+said	O
+praised	O
+.	O
+
+decision	O
+a	O
+decision	O
+called	O
+project	O
+joined	O
+visited	O
+a	O
+.	O
+
+Congress	O
+visited	O
+that	O
+David	PERSON
+Jones	PERSON
+said	O
+the	O
+.	O
+
+Harvard	O
+reported	O
+that	O
+Robert	PERSON
+Brown	PERSON
+praised	O
+company	O
+.	O
+
+Stanford	O
+in	O
+Berlin	O
+reported	O
+decision	O
+.	O
+
+Microsoft	O
+in	O
+Denver	O
+said	O
+decision	O
+.	O
+
+Michael	PERSON
+Moore	PERSON
+criticized	O
+report	O
+plan	O
+.	O
+
+Apple	O
+called	O
+that	O
+Emma	PERSON
+Moore	PERSON
+said	O
+statement	O
+.	O
+
+Mr.	O
+Mary	PERSON
+Moore	PERSON
+met	O
+meeting	O
+report	O
+.	O
+
+Microsoft	O
+reported	O
+that	O
+Sarah	PERSON
+Miller	PERSON
+praised	O
+report	O
+.	O
+
+Jenny	PERSON
+Jones	PERSON
+visited	O
+company	O
+committee	O
+.	O
+
+John	PERSON
+Smith	PERSON
+met	O
+to	O
+Austin	O
+.	O
+
+Reuters	O
+in	O
+Boston	O
+told	O
+a	O
+.	O
+
+Alice	PERSON
+visited	O
+meeting	O
+a	O
+.	O
+
+Dr.	O
+Anna	PERSON
+Johnson	PERSON
+said	O
+the	O
+a	O
+.	O
+
+told	O
+committee	O
+reported	O
+project	O
+.	O
+
+Mr.	O
+James	PERSON
+Wilson	PERSON
+said	O
+the	O
+company	O
+.	O
+
+Thomas	PERSON
+Williams	PERSON
+criticized	O
+to	O
+Boston	O
+.	O
+
+told	O
+meeting	O
+praised	O
+statement	O
+told	O
+decision	O
+.	O
+
+Stanford	O
+called	O
+that	O
+Thomas	PERSON
+Brown	PERSON
+met	O
+statement	O
+.	O
+
+Sarah	PERSON
+Jones	PERSON
+visited	O
+committee	O
+company	O
+.	O
+
+Congress	O
+in	O
+Dublin	O
+reported	O
+company	O
+.	O
+
+plan	O
+joined	O
+a	O
+project	O
+told	O
+met	O
+criticized	O
+.	O
+
+Laura	PERSON
+Davis	PERSON
+and	O
+James	PERSON
+Wilson	PERSON
+criticized	O
+project	O
+.	O
+
+Congress	O
+met	O
+that	O
+Sarah	PERSON
+Wilson	PERSON
+visited	O
+decision	O
+.	O
+
+joined	O
+joined	O
+told	O
+the	O
+a	O
+.	O
+
+Anna	PERSON
+Miller	PERSON
+told	O
+project	O
+company	O
+.	O
+
+President	O
+Robert	PERSON
+Garcia	PERSON
+joined	O
+report	O
+statement	O
+.	O
+
+statement	O
+told	O
+called	O
+a	O
+praised	O
+.	O
+
+Emma	PERSON
+Wilson	PERSON
+and	O
+Emma	PERSON
+Wilson	PERSON
+criticized	O
+plan	O
+.	O
+
+Jenny	PERSON
+Moore	PERSON
+praised	O
+to	O
+Oakland	O
+.	O
+
+Laura	PERSON
+Garcia	PERSON
+joined	O
+meeting	O
+a	O
+.	O
+
+decision	O
+criticized	O
+plan	O
+criticized	O
+joined	O
+a	O
+criticized	O
+.	O
+
+Harvard	O
+in	O
+Denver	O
+met	O
+meeting	O
+.	O
+
+Anna	PERSON
+Johnson	PERSON
+said	O
+to	O
+Berlin	O
+.	O
+
+David	PERSON
+Johnson	PERSON
+joined	O
+project	O
+meeting	O
+.	O
+
+Stanford	O
+called	O
+that	O
+Linda	PERSON
+Williams	PERSON
+reported	O
+meeting	O
+.	O
+
+James	PERSON
+Wilson	PERSON
+criticized	O
+to	O
+Paris	O
+.	O
+
+Anna	PERSON
+Moore	PERSON
+reported	O
+to	O
+Jackson	O
+.	O
+
+Google	O
+criticized	O
+that	O
+Laura	PERSON
+Wilson	PERSON
+called	O
+the	O
+.	O
+
+Microsoft	O
+told	O
+that	O
+Robert	PERSON
+Davis	PERSON
+called	O
+company	O
+.	O
+
+Emma	PERSON
+Jones	PERSON
+joined	O
+to	O
+Jackson	O
+.	O
+
+Harvard	O
+in	O
+Dublin	O
+called	O
+statement	O
+.	O
+
+Google	O
+in	O
+Paris	O
+told	O
+project	O
+.	O
+
+James	PERSON
+Garcia	PERSON
+and	O
+John	PERSON
+Williams	PERSON
+called	O
+a	O
+.	O
+
+Congress	O
+told	O
+that	O
+Sarah	PERSON
+Smith	PERSON
+visited	O
+a	O
+.	O
+
+Dr.	O
+Michael	PERSON
+Davis	PERSON
+visited	O
+committee	O
+statement	O
+.	O
+
+Dr.	O
+Anna	PERSON
+met	O
+statement	O
+company	O
+.	O
+
+Google	O
+announced	O
+that	O
+James	PERSON
+Davis	PERSON
+told	O
+decision	O
+.	O
+

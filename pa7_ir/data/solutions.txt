@@ -1,0 +1,91 @@
+Query: separation of church and state
+Boolean: dawn eric_brighteyes fair_margaret long_odds love_eternal maiwas_revenge montezumas_daughter moon_of_israel only_a_dream the_lady_of_blossholme the_peoples_of_the_mist the_yellow_god wisdoms_daughter
+TFIDF-probe-doc: dawn
+  tfidf[separation] = 1.463994
+  tfidf[of] = 0.000000
+  tfidf[church] = 1.528362
+  tfidf[and] = 0.000000
+  tfidf[state] = 1.528362
+Cosine:
+  the_peoples_of_the_mist	0.558397
+  dawn	0.558019
+  only_a_dream	0.515762
+  the_yellow_god	0.489964
+  love_eternal	0.489045
+  moon_of_israel	0.474363
+  eric_brighteyes	0.473887
+  wisdoms_daughter	0.453259
+  long_odds	0.448008
+  the_lady_of_blossholme	0.438441
+
+Query: priestess ritual sacrifice
+Boolean: allan_quatermain allans_wife cleopatra jess maiwas_revenge mary_of_marion_isle moon_of_israel pearl_maiden red_eve she_and_allan smith_and_the_pharaohs the_blue_curtains the_ghost_kings the_virgin_of_the_sun when_the_world_shook
+TFIDF-probe-doc: allan_quatermain
+  tfidf[priestess] = 1.310137
+  tfidf[ritual] = 1.251792
+  tfidf[sacrifice] = 1.251792
+Cosine:
+  the_blue_curtains	0.450958
+  the_ghost_kings	0.434152
+  smith_and_the_pharaohs	0.431147
+  allans_wife	0.388438
+  red_eve	0.388419
+  moon_of_israel	0.380868
+  allan_quatermain	0.375493
+  cleopatra	0.370628
+  she_and_allan	0.368514
+  mary_of_marion_isle	0.361611
+
+Query: demon versus man
+Boolean: 
+TFIDF-probe-doc: a_tale_of_three_lions
+  tfidf[demon] = 0.000000
+  tfidf[versus] = 0.000000
+  tfidf[man] = 0.000000
+Cosine:
+  swallow	0.222485
+  red_eve	0.194693
+  heu_heu	0.189237
+  belshazzar	0.185042
+  black_heart_white_heart	0.179433
+  pearl_maiden	0.179295
+  fair_margaret	0.171882
+  the_ancient_allan	0.145825
+  a_tale_of_three_lions	0.000000
+  allan_quatermain	0.000000
+
+Query: african marriage queen
+Boolean: cleopatra marie morning_star queen_sheba_ring the_wanderers_necklace
+TFIDF-probe-doc: cleopatra
+  tfidf[african] = 1.070343
+  tfidf[marriage] = 1.193515
+  tfidf[queen] = 1.213470
+Cosine:
+  morning_star	0.389153
+  marie	0.387593
+  child_of_storm	0.374750
+  doctor_therne	0.373411
+  the_wanderers_necklace	0.371964
+  cleopatra	0.353091
+  queen_sheba_ring	0.333862
+  hunter_quatermains_story	0.320307
+  the_mahatma_and_the_hare	0.305140
+  finished	0.290595
+
+Query: zulu king
+Boolean: montezumas_daughter she_and_allan the_ancient_allan the_ghost_kings the_holy_flower the_ivory_child the_virgin_of_the_sun the_witchs_head the_wizard the_worlds_desire when_the_world_shook
+TFIDF-probe-doc: montezumas_daughter
+  tfidf[zulu] = 1.695304
+  tfidf[king] = 1.557466
+Cosine:
+  the_holy_flower	0.402443
+  the_worlds_desire	0.367002
+  the_witchs_head	0.322534
+  the_ghost_kings	0.320354
+  she_and_allan	0.302868
+  the_ivory_child	0.286602
+  the_ancient_allan	0.282449
+  montezumas_daughter	0.281758
+  the_virgin_of_the_sun	0.273768
+  when_the_world_shook	0.271038
+

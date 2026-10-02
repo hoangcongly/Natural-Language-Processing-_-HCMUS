@@ -1,0 +1,128 @@
+# Vocab.gr — luật Tag -> word.  VOCABULARY LÀ ĐÓNG.
+#
+# Đề bài: "Test set sẽ KHÔNG có từ lạ, và bạn KHÔNG được thêm từ (terminal)
+# mới vào grammar."  Bạn ĐƯỢC phép:
+#   - đổi trọng số
+#   - đổi tag của một từ
+#   - tạo tag mới
+#   - xoá luật
+# Chỉ không được thêm TỪ mới.
+#
+# ⚠️ Đề cảnh báo riêng: đừng đổi  Misc -> goes  thành  VerbT -> goes.
+#    "goes" không hành xử như VerbT khác. Bạn muốn S1 sinh ra
+#        Guinevere has the chalice .        (hợp lệ)
+#    nhưng KHÔNG sinh ra
+#        Guinevere goes the chalice .       (sai ngữ pháp)
+#    Đây là lý do bạn cần TẠO TAG MỚI.
+
+# --- Danh từ riêng --------------------------------------------------------
+1	Proper	Arthur
+1	Proper	Guinevere
+1	Proper	Lancelot
+1	Proper	Bedevere
+1	Proper	Zoot
+1	Proper	Dingo
+1	Proper	Patsy
+1	Proper	Uther Pendragon
+
+# --- Danh từ chung --------------------------------------------------------
+1	Noun	castle
+1	Noun	chalice
+1	Noun	coconut
+1	Noun	horse
+1	Noun	knight
+1	Noun	king
+1	Noun	quest
+1	Noun	swallow
+1	Noun	sovereign
+1	Noun	servant
+1	Noun	corner
+1	Noun	land
+1	Noun	horn
+1	Noun	master
+1	Noun	defeater
+
+# --- Động từ ngoại động (cần tân ngữ) ------------------------------------
+1	VerbT	has
+1	VerbT	covers
+1	VerbT	rides
+1	VerbT	drinks
+1	VerbT	carries
+1	VerbT	suggests
+
+# --- Mạo từ ---------------------------------------------------------------
+1	Det	a
+1	Det	the
+1	Det	every
+1	Det	this
+1	Det	each
+
+# --- Tính từ --------------------------------------------------------------
+1	Adj	tiny
+1	Adj	green
+1	Adj	weary
+1	Adj	horrific
+1	Adj	killer
+1	Adj	other
+
+# --- Giới từ --------------------------------------------------------------
+1	Prep	above
+1	Prep	across
+1	Prep	at
+1	Prep	below
+1	Prep	by
+1	Prep	for
+1	Prep	from
+1	Prep	into
+1	Prep	near
+1	Prep	of
+1	Prep	on
+1	Prep	over
+1	Prep	through
+1	Prep	with
+
+# --- Liên từ --------------------------------------------------------------
+1	Conj	and
+1	Conj	or
+
+# --- Dấu câu --------------------------------------------------------------
+1	Punc	.
+1	Punc	!
+1	Punc	?
+
+# --- Misc: những từ chưa được phân loại tử tế ------------------------------
+# ĐÂY LÀ CHỖ BẠN CẦN LÀM VIỆC. Hầu hết các từ dưới đây cần một tag riêng.
+1	Misc	goes
+1	Misc	is
+1	Misc	are
+1	Misc	was
+1	Misc	were
+1	Misc	do
+1	Misc	does
+1	Misc	did
+1	Misc	that
+1	Misc	who
+1	Misc	what
+1	Misc	where
+1	Misc	when
+1	Misc	not
+1	Misc	to
+1	Misc	so
+1	Misc	but
+1	Misc	if
+1	Misc	it
+1	Misc	he
+1	Misc	she
+1	Misc	they
+1	Misc	her
+1	Misc	his
+1	Misc	their
+1	Misc	no
+1	Misc	yes
+1	Misc	speak
+1	Misc	ride
+1	Misc	drink
+1	Misc	carry
+1	Misc	cover
+1	Misc	migrate
+1	Misc	.

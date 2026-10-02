@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+.experiments.jsonl
+
+# Data lớn — KHÔNG commit. Dùng data/README.md của từng PA để lấy lại.
+pa3_sentiment/data/imdb1/
+pa6_cky/data/masc/
+pa7_ir/data/RiderHaggard/raw/
+pa8_qa/data/small-wiki.xml
+*.tar.gz
+*.zip

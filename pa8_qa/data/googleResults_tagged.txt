@@ -1,0 +1,406 @@
+QUERY: statue of liberty
+Statue Of Liberty - Wikipedia
+The <em>Statue Of Liberty</em> is located in <LOCATION>New York City</LOCATION>, <LOCATION>New York</LOCATION>.
+https://example.org/statue-of-liberty/0
+
+Visiting the Statue Of Liberty | Travel Guide
+Standing in the heart of <LOCATION>New York City</LOCATION>, the <em>Statue Of Liberty</em> attracts millions of visitors each year.
+https://example.org/statue-of-liberty/1
+
+Statue Of Liberty Official Site
+Book your visit to the <em>Statue Of Liberty</em> in <LOCATION>New York City</LOCATION>. Opening hours and ticket prices.
+https://example.org/statue-of-liberty/2
+
+10 Facts About the Statue Of Liberty
+Designed by <PERSON>Joern Utzon</PERSON>, the <em>Statue Of Liberty</em> has become a symbol of <LOCATION>New York</LOCATION>.
+https://example.org/statue-of-liberty/3
+
+Statue Of Liberty Tickets and Tours
+The <em>Statue Of Liberty</em>, <LOCATION>New York City</LOCATION>: everything you need to know before you go.
+https://example.org/statue-of-liberty/4
+
+History of the Statue Of Liberty
+<ORGANIZATION>UNESCO</ORGANIZATION> manages the <em>Statue Of Liberty</em> site in <LOCATION>New York City</LOCATION>, <LOCATION>New York</LOCATION>.
+https://example.org/statue-of-liberty/5
+
+Statue Of Liberty - TripAdvisor
+Photos of the <em>Statue Of Liberty</em> taken from across <LOCATION>New York City</LOCATION>.
+https://example.org/statue-of-liberty/6
+
+How to get to the Statue Of Liberty
+Getting to the <em>Statue Of Liberty</em> from downtown <LOCATION>New York City</LOCATION> takes about 20 minutes.
+https://example.org/statue-of-liberty/7
+
+Statue Of Liberty photos and images
+Compare the <em>Statue Of Liberty</em> with landmarks in <LOCATION>Berlin</LOCATION> and <LOCATION>Madrid</LOCATION>.
+https://example.org/statue-of-liberty/8
+
+Statue Of Liberty | Britannica
+The <em>Statue Of Liberty</em> - reviews from travellers who also visited <LOCATION>Toronto</LOCATION>.
+https://example.org/statue-of-liberty/9
+
+QUERY: eiffel tower
+Eiffel Tower - Wikipedia
+The <em>Eiffel Tower</em> is located in <LOCATION>Paris</LOCATION>, <LOCATION>France</LOCATION>.
+https://example.org/eiffel-tower/0
+
+Visiting the Eiffel Tower | Travel Guide
+Standing in the heart of <LOCATION>Paris</LOCATION>, the <em>Eiffel Tower</em> attracts millions of visitors each year.
+https://example.org/eiffel-tower/1
+
+Eiffel Tower Official Site
+Book your visit to the <em>Eiffel Tower</em> in <LOCATION>Paris</LOCATION>. Opening hours and ticket prices.
+https://example.org/eiffel-tower/2
+
+10 Facts About the Eiffel Tower
+Designed by <PERSON>Frederic Bartholdi</PERSON>, the <em>Eiffel Tower</em> has become a symbol of <LOCATION>France</LOCATION>.
+https://example.org/eiffel-tower/3
+
+Eiffel Tower Tickets and Tours
+The <em>Eiffel Tower</em>, <LOCATION>Paris</LOCATION>: everything you need to know before you go.
+https://example.org/eiffel-tower/4
+
+History of the Eiffel Tower
+<ORGANIZATION>National Park Service</ORGANIZATION> manages the <em>Eiffel Tower</em> site in <LOCATION>Paris</LOCATION>, <LOCATION>France</LOCATION>.
+https://example.org/eiffel-tower/5
+
+Eiffel Tower - TripAdvisor
+Photos of the <em>Eiffel Tower</em> taken from across <LOCATION>Paris</LOCATION>.
+https://example.org/eiffel-tower/6
+
+How to get to the Eiffel Tower
+Getting to the <em>Eiffel Tower</em> from downtown <LOCATION>Paris</LOCATION> takes about 20 minutes.
+https://example.org/eiffel-tower/7
+
+Eiffel Tower photos and images
+Compare the <em>Eiffel Tower</em> with landmarks in <LOCATION>Berlin</LOCATION> and <LOCATION>Tokyo</LOCATION>.
+https://example.org/eiffel-tower/8
+
+Eiffel Tower | Britannica
+The <em>Eiffel Tower</em> - reviews from travellers who also visited <LOCATION>Cairo</LOCATION>.
+https://example.org/eiffel-tower/9
+
+QUERY: taj mahal
+Taj Mahal - Wikipedia
+The <em>Taj Mahal</em> is located in <LOCATION>Agra</LOCATION>, <LOCATION>India</LOCATION>.
+https://example.org/taj-mahal/0
+
+Visiting the Taj Mahal | Travel Guide
+Standing in the heart of <LOCATION>Agra</LOCATION>, the <em>Taj Mahal</em> attracts millions of visitors each year.
+https://example.org/taj-mahal/1
+
+Taj Mahal Official Site
+Book your visit to the <em>Taj Mahal</em> in <LOCATION>Agra</LOCATION>. Opening hours and ticket prices.
+https://example.org/taj-mahal/2
+
+10 Facts About the Taj Mahal
+Designed by <PERSON>Joern Utzon</PERSON>, the <em>Taj Mahal</em> has become a symbol of <LOCATION>India</LOCATION>.
+https://example.org/taj-mahal/3
+
+Taj Mahal Tickets and Tours
+The <em>Taj Mahal</em>, <LOCATION>Agra</LOCATION>: everything you need to know before you go.
+https://example.org/taj-mahal/4
+
+History of the Taj Mahal
+<ORGANIZATION>UNESCO</ORGANIZATION> manages the <em>Taj Mahal</em> site in <LOCATION>Agra</LOCATION>, <LOCATION>India</LOCATION>.
+https://example.org/taj-mahal/5
+
+Taj Mahal - TripAdvisor
+Photos of the <em>Taj Mahal</em> taken from across <LOCATION>Agra</LOCATION>.
+https://example.org/taj-mahal/6
+
+How to get to the Taj Mahal
+Getting to the <em>Taj Mahal</em> from downtown <LOCATION>Agra</LOCATION> takes about 20 minutes.
+https://example.org/taj-mahal/7
+
+Taj Mahal photos and images
+Compare the <em>Taj Mahal</em> with landmarks in <LOCATION>Cairo</LOCATION> and <LOCATION>Berlin</LOCATION>.
+https://example.org/taj-mahal/8
+
+Taj Mahal | Britannica
+The <em>Taj Mahal</em> - reviews from travellers who also visited <LOCATION>London</LOCATION>.
+https://example.org/taj-mahal/9
+
+QUERY: colosseum
+Colosseum - Wikipedia
+The <em>Colosseum</em> is located in <LOCATION>Rome</LOCATION>, <LOCATION>Italy</LOCATION>.
+https://example.org/colosseum/0
+
+Visiting the Colosseum | Travel Guide
+Standing in the heart of <LOCATION>Rome</LOCATION>, the <em>Colosseum</em> attracts millions of visitors each year.
+https://example.org/colosseum/1
+
+Colosseum Official Site
+Book your visit to the <em>Colosseum</em> in <LOCATION>Rome</LOCATION>. Opening hours and ticket prices.
+https://example.org/colosseum/2
+
+10 Facts About the Colosseum
+Designed by <PERSON>Joern Utzon</PERSON>, the <em>Colosseum</em> has become a symbol of <LOCATION>Italy</LOCATION>.
+https://example.org/colosseum/3
+
+Colosseum Tickets and Tours
+The <em>Colosseum</em>, <LOCATION>Rome</LOCATION>: everything you need to know before you go.
+https://example.org/colosseum/4
+
+History of the Colosseum
+<ORGANIZATION>Heritage Trust</ORGANIZATION> manages the <em>Colosseum</em> site in <LOCATION>Rome</LOCATION>, <LOCATION>Italy</LOCATION>.
+https://example.org/colosseum/5
+
+Colosseum - TripAdvisor
+Photos of the <em>Colosseum</em> taken from across <LOCATION>Rome</LOCATION>.
+https://example.org/colosseum/6
+
+How to get to the Colosseum
+Getting to the <em>Colosseum</em> from downtown <LOCATION>Rome</LOCATION> takes about 20 minutes.
+https://example.org/colosseum/7
+
+Colosseum photos and images
+Compare the <em>Colosseum</em> with landmarks in <LOCATION>Berlin</LOCATION> and <LOCATION>Tokyo</LOCATION>.
+https://example.org/colosseum/8
+
+Colosseum | Britannica
+The <em>Colosseum</em> - reviews from travellers who also visited <LOCATION>Toronto</LOCATION>.
+https://example.org/colosseum/9
+
+QUERY: golden gate bridge
+Golden Gate Bridge - Wikipedia
+The <em>Golden Gate Bridge</em> is located in <LOCATION>San Francisco</LOCATION>, <LOCATION>California</LOCATION>.
+https://example.org/golden-gate-bridge/0
+
+Visiting the Golden Gate Bridge | Travel Guide
+Standing in the heart of <LOCATION>San Francisco</LOCATION>, the <em>Golden Gate Bridge</em> attracts millions of visitors each year.
+https://example.org/golden-gate-bridge/1
+
+Golden Gate Bridge Official Site
+Book your visit to the <em>Golden Gate Bridge</em> in <LOCATION>San Francisco</LOCATION>. Opening hours and ticket prices.
+https://example.org/golden-gate-bridge/2
+
+10 Facts About the Golden Gate Bridge
+Designed by <PERSON>Joern Utzon</PERSON>, the <em>Golden Gate Bridge</em> has become a symbol of <LOCATION>California</LOCATION>.
+https://example.org/golden-gate-bridge/3
+
+Golden Gate Bridge Tickets and Tours
+The <em>Golden Gate Bridge</em>, <LOCATION>San Francisco</LOCATION>: everything you need to know before you go.
+https://example.org/golden-gate-bridge/4
+
+History of the Golden Gate Bridge
+<ORGANIZATION>National Park Service</ORGANIZATION> manages the <em>Golden Gate Bridge</em> site in <LOCATION>San Francisco</LOCATION>, <LOCATION>California</LOCATION>.
+https://example.org/golden-gate-bridge/5
+
+Golden Gate Bridge - TripAdvisor
+Photos of the <em>Golden Gate Bridge</em> taken from across <LOCATION>San Francisco</LOCATION>.
+https://example.org/golden-gate-bridge/6
+
+How to get to the Golden Gate Bridge
+Getting to the <em>Golden Gate Bridge</em> from downtown <LOCATION>San Francisco</LOCATION> takes about 20 minutes.
+https://example.org/golden-gate-bridge/7
+
+Golden Gate Bridge photos and images
+Compare the <em>Golden Gate Bridge</em> with landmarks in <LOCATION>London</LOCATION> and <LOCATION>Berlin</LOCATION>.
+https://example.org/golden-gate-bridge/8
+
+Golden Gate Bridge | Britannica
+The <em>Golden Gate Bridge</em> - reviews from travellers who also visited <LOCATION>London</LOCATION>.
+https://example.org/golden-gate-bridge/9
+
+QUERY: machu picchu
+Machu Picchu - Wikipedia
+The <em>Machu Picchu</em> is located in <LOCATION>Cusco</LOCATION>, <LOCATION>Peru</LOCATION>.
+https://example.org/machu-picchu/0
+
+Visiting the Machu Picchu | Travel Guide
+Standing in the heart of <LOCATION>Cusco</LOCATION>, the <em>Machu Picchu</em> attracts millions of visitors each year.
+https://example.org/machu-picchu/1
+
+Machu Picchu Official Site
+Book your visit to the <em>Machu Picchu</em> in <LOCATION>Cusco</LOCATION>. Opening hours and ticket prices.
+https://example.org/machu-picchu/2
+
+10 Facts About the Machu Picchu
+Designed by <PERSON>Frederic Bartholdi</PERSON>, the <em>Machu Picchu</em> has become a symbol of <LOCATION>Peru</LOCATION>.
+https://example.org/machu-picchu/3
+
+Machu Picchu Tickets and Tours
+The <em>Machu Picchu</em>, <LOCATION>Cusco</LOCATION>: everything you need to know before you go.
+https://example.org/machu-picchu/4
+
+History of the Machu Picchu
+<ORGANIZATION>National Park Service</ORGANIZATION> manages the <em>Machu Picchu</em> site in <LOCATION>Cusco</LOCATION>, <LOCATION>Peru</LOCATION>.
+https://example.org/machu-picchu/5
+
+Machu Picchu - TripAdvisor
+Photos of the <em>Machu Picchu</em> taken from across <LOCATION>Cusco</LOCATION>.
+https://example.org/machu-picchu/6
+
+How to get to the Machu Picchu
+Getting to the <em>Machu Picchu</em> from downtown <LOCATION>Cusco</LOCATION> takes about 20 minutes.
+https://example.org/machu-picchu/7
+
+Machu Picchu photos and images
+Compare the <em>Machu Picchu</em> with landmarks in <LOCATION>Madrid</LOCATION> and <LOCATION>London</LOCATION>.
+https://example.org/machu-picchu/8
+
+Machu Picchu | Britannica
+The <em>Machu Picchu</em> - reviews from travellers who also visited <LOCATION>London</LOCATION>.
+https://example.org/machu-picchu/9
+
+QUERY: saint basil's cathedral
+Saint Basil'S Cathedral - Wikipedia
+The <em>Saint Basil'S Cathedral</em> is located in <LOCATION>Moscow</LOCATION>, <LOCATION>Russia</LOCATION>.
+https://example.org/saint-basils-cathedral/0
+
+Visiting the Saint Basil'S Cathedral | Travel Guide
+Standing in the heart of <LOCATION>Moscow</LOCATION>, the <em>Saint Basil'S Cathedral</em> attracts millions of visitors each year.
+https://example.org/saint-basils-cathedral/1
+
+Saint Basil'S Cathedral Official Site
+Book your visit to the <em>Saint Basil'S Cathedral</em> in <LOCATION>Moscow</LOCATION>. Opening hours and ticket prices.
+https://example.org/saint-basils-cathedral/2
+
+10 Facts About the Saint Basil'S Cathedral
+Designed by <PERSON>Gustave Eiffel</PERSON>, the <em>Saint Basil'S Cathedral</em> has become a symbol of <LOCATION>Russia</LOCATION>.
+https://example.org/saint-basils-cathedral/3
+
+Saint Basil'S Cathedral Tickets and Tours
+The <em>Saint Basil'S Cathedral</em>, <LOCATION>Moscow</LOCATION>: everything you need to know before you go.
+https://example.org/saint-basils-cathedral/4
+
+History of the Saint Basil'S Cathedral
+<ORGANIZATION>City Council</ORGANIZATION> manages the <em>Saint Basil'S Cathedral</em> site in <LOCATION>Moscow</LOCATION>, <LOCATION>Russia</LOCATION>.
+https://example.org/saint-basils-cathedral/5
+
+Saint Basil'S Cathedral - TripAdvisor
+Photos of the <em>Saint Basil'S Cathedral</em> taken from across <LOCATION>Moscow</LOCATION>.
+https://example.org/saint-basils-cathedral/6
+
+How to get to the Saint Basil'S Cathedral
+Getting to the <em>Saint Basil'S Cathedral</em> from downtown <LOCATION>Moscow</LOCATION> takes about 20 minutes.
+https://example.org/saint-basils-cathedral/7
+
+Saint Basil'S Cathedral photos and images
+Compare the <em>Saint Basil'S Cathedral</em> with landmarks in <LOCATION>Toronto</LOCATION> and <LOCATION>Cairo</LOCATION>.
+https://example.org/saint-basils-cathedral/8
+
+QUERY: sydney opera house
+Sydney Opera House - Wikipedia
+The <em>Sydney Opera House</em> is located in <LOCATION>Sydney</LOCATION>, <LOCATION>Australia</LOCATION>.
+https://example.org/sydney-opera-house/0
+
+Visiting the Sydney Opera House | Travel Guide
+Standing in the heart of <LOCATION>Sydney</LOCATION>, the <em>Sydney Opera House</em> attracts millions of visitors each year.
+https://example.org/sydney-opera-house/1
+
+Sydney Opera House Official Site
+Book your visit to the <em>Sydney Opera House</em> in <LOCATION>Sydney</LOCATION>. Opening hours and ticket prices.
+https://example.org/sydney-opera-house/2
+
+10 Facts About the Sydney Opera House
+Designed by <PERSON>Joern Utzon</PERSON>, the <em>Sydney Opera House</em> has become a symbol of <LOCATION>Australia</LOCATION>.
+https://example.org/sydney-opera-house/3
+
+Sydney Opera House Tickets and Tours
+The <em>Sydney Opera House</em>, <LOCATION>Sydney</LOCATION>: everything you need to know before you go.
+https://example.org/sydney-opera-house/4
+
+History of the Sydney Opera House
+<ORGANIZATION>UNESCO</ORGANIZATION> manages the <em>Sydney Opera House</em> site in <LOCATION>Sydney</LOCATION>, <LOCATION>Australia</LOCATION>.
+https://example.org/sydney-opera-house/5
+
+Sydney Opera House - TripAdvisor
+Photos of the <em>Sydney Opera House</em> taken from across <LOCATION>Sydney</LOCATION>.
+https://example.org/sydney-opera-house/6
+
+How to get to the Sydney Opera House
+Getting to the <em>Sydney Opera House</em> from downtown <LOCATION>Sydney</LOCATION> takes about 20 minutes.
+https://example.org/sydney-opera-house/7
+
+Sydney Opera House photos and images
+Compare the <em>Sydney Opera House</em> with landmarks in <LOCATION>Cairo</LOCATION> and <LOCATION>Madrid</LOCATION>.
+https://example.org/sydney-opera-house/8
+
+Sydney Opera House | Britannica
+The <em>Sydney Opera House</em> - reviews from travellers who also visited <LOCATION>London</LOCATION>.
+https://example.org/sydney-opera-house/9
+
+QUERY: space needle
+Space Needle - Wikipedia
+The <em>Space Needle</em> is located in <LOCATION>Seattle</LOCATION>, <LOCATION>Washington</LOCATION>.
+https://example.org/space-needle/0
+
+Visiting the Space Needle | Travel Guide
+Standing in the heart of <LOCATION>Seattle</LOCATION>, the <em>Space Needle</em> attracts millions of visitors each year.
+https://example.org/space-needle/1
+
+Space Needle Official Site
+Book your visit to the <em>Space Needle</em> in <LOCATION>Seattle</LOCATION>. Opening hours and ticket prices.
+https://example.org/space-needle/2
+
+10 Facts About the Space Needle
+Designed by <PERSON>Paul Landowski</PERSON>, the <em>Space Needle</em> has become a symbol of <LOCATION>Washington</LOCATION>.
+https://example.org/space-needle/3
+
+Space Needle Tickets and Tours
+The <em>Space Needle</em>, <LOCATION>Seattle</LOCATION>: everything you need to know before you go.
+https://example.org/space-needle/4
+
+History of the Space Needle
+<ORGANIZATION>City Council</ORGANIZATION> manages the <em>Space Needle</em> site in <LOCATION>Seattle</LOCATION>, <LOCATION>Washington</LOCATION>.
+https://example.org/space-needle/5
+
+Space Needle - TripAdvisor
+Photos of the <em>Space Needle</em> taken from across <LOCATION>Seattle</LOCATION>.
+https://example.org/space-needle/6
+
+How to get to the Space Needle
+Getting to the <em>Space Needle</em> from downtown <LOCATION>Seattle</LOCATION> takes about 20 minutes.
+https://example.org/space-needle/7
+
+Space Needle photos and images
+Compare the <em>Space Needle</em> with landmarks in <LOCATION>Berlin</LOCATION> and <LOCATION>Toronto</LOCATION>.
+https://example.org/space-needle/8
+
+Space Needle | Britannica
+The <em>Space Needle</em> - reviews from travellers who also visited <LOCATION>Madrid</LOCATION>.
+https://example.org/space-needle/9
+
+QUERY: christ the redeemer
+Christ The Redeemer - Wikipedia
+The <em>Christ The Redeemer</em> is located in <LOCATION>Rio de Janeiro</LOCATION>, <LOCATION>Brazil</LOCATION>.
+https://example.org/christ-the-redeemer/0
+
+Visiting the Christ The Redeemer | Travel Guide
+Standing in the heart of <LOCATION>Rio de Janeiro</LOCATION>, the <em>Christ The Redeemer</em> attracts millions of visitors each year.
+https://example.org/christ-the-redeemer/1
+
+Christ The Redeemer Official Site
+Book your visit to the <em>Christ The Redeemer</em> in <LOCATION>Rio de Janeiro</LOCATION>. Opening hours and ticket prices.
+https://example.org/christ-the-redeemer/2
+
+10 Facts About the Christ The Redeemer
+Designed by <PERSON>Joseph Strauss</PERSON>, the <em>Christ The Redeemer</em> has become a symbol of <LOCATION>Brazil</LOCATION>.
+https://example.org/christ-the-redeemer/3
+
+Christ The Redeemer Tickets and Tours
+The <em>Christ The Redeemer</em>, <LOCATION>Rio de Janeiro</LOCATION>: everything you need to know before you go.
+https://example.org/christ-the-redeemer/4
+
+History of the Christ The Redeemer
+<ORGANIZATION>Heritage Trust</ORGANIZATION> manages the <em>Christ The Redeemer</em> site in <LOCATION>Rio de Janeiro</LOCATION>, <LOCATION>Brazil</LOCATION>.
+https://example.org/christ-the-redeemer/5
+
+Christ The Redeemer - TripAdvisor
+Photos of the <em>Christ The Redeemer</em> taken from across <LOCATION>Rio de Janeiro</LOCATION>.
+https://example.org/christ-the-redeemer/6
+
+How to get to the Christ The Redeemer
+Getting to the <em>Christ The Redeemer</em> from downtown <LOCATION>Rio de Janeiro</LOCATION> takes about 20 minutes.
+https://example.org/christ-the-redeemer/7
+
+Christ The Redeemer photos and images
+Compare the <em>Christ The Redeemer</em> with landmarks in <LOCATION>Berlin</LOCATION> and <LOCATION>Toronto</LOCATION>.
+https://example.org/christ-the-redeemer/8
+
+Christ The Redeemer | Britannica
+The <em>Christ The Redeemer</em> - reviews from travellers who also visited <LOCATION>Madrid</LOCATION>.
+https://example.org/christ-the-redeemer/9
+
