@@ -5,11 +5,14 @@ __pycache__/
 .venv/
 venv/
 .experiments.jsonl
+.ipynb_checkpoints/
+.vscode/
+.idea/
 
-# Data lớn — KHÔNG commit. Dùng data/README.md của từng PA để lấy lại.
-pa3_sentiment/data/imdb1/
-pa6_cky/data/masc/
-pa7_ir/data/RiderHaggard/raw/
-pa8_qa/data/small-wiki.xml
+# Large files - Stanford NLP
+Stanford_NLP/pa3_sentiment/data/imdb1/
+Stanford_NLP/pa6_cky/data/masc/
+Stanford_NLP/pa7_ir/data/RiderHaggard/raw/
+Stanford_NLP/pa8_qa/data/small-wiki.xml
 *.tar.gz
 *.zip
