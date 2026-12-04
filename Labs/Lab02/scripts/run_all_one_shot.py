@@ -595,7 +595,12 @@ def main() -> None:
 
     def _save_status() -> None:
         status_log["elapsed_total_min"] = round((time.perf_counter() - t_global) / 60.0, 2)
+        status_log["updated_utc"] = datetime.now(timezone.utc).isoformat()
         status_path.write_text(json.dumps(status_log, indent=2), encoding="utf-8")
+        # Mirror status + notebook log to HF after every step: molab only persists sidebar
+        # uploads, so this is what survives a 12h cut-off and what remote monitoring reads.
+        backup_artifacts_to_hf(args.hf_backup_repo, args.output_root, "_run", patterns=("run_all_status.json",))
+        backup_artifacts_to_hf(args.hf_backup_repo, args.output_root.parent, "_run", patterns=("run_all.log",))
 
     # Pre-flight HF backup repo check & restore any previous checkpoints before starting
     preflight_hf_backup(args.hf_backup_repo)

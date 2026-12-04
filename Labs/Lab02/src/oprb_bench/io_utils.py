@@ -103,12 +103,19 @@ class JsonlCheckpointWriter:
             path_in_repo = "/".join(
                 ["checkpoints", *([prefix] if prefix else []), self.jsonl_path.parent.name, self.jsonl_path.name]
             )
+            # Row count in the commit title lets progress be monitored remotely from the commit
+            # list alone, without downloading the (tens of MB) JSONL.
+            with self.jsonl_path.open("rb") as fh:
+                n_lines = sum(chunk.count(b"\n") for chunk in iter(lambda: fh.read(1 << 20), b""))
             api.upload_file(
                 path_or_fileobj=str(self.jsonl_path),
                 path_in_repo=path_in_repo,
                 repo_id=self.hf_backup_repo,
                 repo_type="dataset",
-                commit_message=f"Checkpoint {self.jsonl_path.parent.name} ({datetime.now(timezone.utc).isoformat()})",
+                commit_message=(
+                    f"Checkpoint {self.jsonl_path.parent.name} lines={n_lines} "
+                    f"({datetime.now(timezone.utc).isoformat()})"
+                ),
             )
             print(f"[BACKUP] Uploaded {self.jsonl_path.name} -> {self.hf_backup_repo}/{path_in_repo}")
         except Exception as exc:
