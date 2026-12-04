@@ -28,7 +28,19 @@ Bộ mã nguồn thực nghiệm, marimo notebooks cho **molab** (`molab.marimo.
 - `notebooks_molab/`: 5 notebook marimo độc lập theo từng nhóm thư viện (tránh xung đột pip trên `molab.marimo.io`).
 - `report/`: mã nguồn LaTeX báo cáo 2 cột đúng 3 trang A4.
 
-## 3. Quy trình chạy trên `molab.marimo.io` (tránh mất dữ liệu & xung đột thư viện)
+## 3. Chạy 1 lèo cả 8 mô hình trên `molab.marimo.io` (Khuyến nghị — 1 file, 1 nút bấm)
+
+Bạn chỉ cần upload **duy nhất 1 file** `notebooks_molab/RUN_ALL_8_MODELS.py` lên `molab.marimo.io`:
+1. Bật GPU **NVIDIA RTX Pro 6000 (96 GB VRAM)** trên header của molab.
+2. *(Khuyến nghị chống mất dữ liệu nếu phiên 12h bị reset)*: Tạo 1 Hugging Face Dataset repo **private** (ví dụ `hoangcongly/oprb-lab02-backups`), dán `HF_TOKEN` vào mục **Secrets** trên molab, và nhập tên repo vào ô HF Backup trong notebook.
+3. Chạy thử **Quick Smoke Test (5 pages/cat, ~10 phút)** trước để xác nhận 8/8 model chạy mượt (lưu riêng ở `lab02_outputs/smoke_test/`, không ảnh hưởng dữ liệu full).
+4. Đổi sang **Full Official Benchmark (ALL 9,000 pages, ~5–8 giờ)** và bấm **Start One-Shot Run**.
+   - Script tự tạo 3 `uv` virtualenv tách biệt trong `/tmp/oprb_envs/` (không xung đột pip giữa `paddle`, `surya`, `vllm`), chạy mỗi model trong 1 subprocess giải phóng sạch VRAM, tự động resume từ `.jsonl`, và tự chạy `analyze_results.py` + `build_qualitative.py` cuối phiên.
+5. Khi xong, tải duy nhất file **`lab02_all_results.zip`** (~150–300 MB) về giải nén vào `Labs/Lab02/` và biên dịch `cd report && make`.
+
+---
+
+## 4. Quy trình chạy lẻ từng notebook trên `molab.marimo.io` (tùy chọn dự phòng)
 
 ### Bước 0 — Đóng gói code mang lên molab
 Từ thư mục `Labs/Lab02/` trên máy Mac:

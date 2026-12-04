@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""One-shot unattended orchestrator for ALL 8 OPRB models using isolated uv venvs.
+
+Designed for molab.marimo.io (NVIDIA RTX Pro 6000, 96 GB VRAM, 12h max session):
+  - Creates 3 clean isolated environments under /tmp/oprb_envs/ (zero pip conflicts!).
+  - Runs each model in a separate subprocess (100% GPU VRAM cleanup between models).
+  - Fault-isolated: if 1 model fails, logs the error and continues the remaining models.
+  - Resumable: restores existing JSONL checkpoints (local or optional HF private dataset repo).
+  - Fast order: runs fastest models first, optionally accelerates PaddleOCR-VL-1.6 via vLLM server.
+  - Ends by running analyze_results.py + build_qualitative.py + packaging lab02_all_results.zip.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Fastest -> heaviest ordering to maximize completed results early
+DEFAULT_MODEL_SEQUENCE: List[str] = [
+    "tesseract",
+    "ppocr_v5",
+    "surya",
+    "glm_ocr",
+    "qwen2_5_vl_3b",
+    "deepseek_ocr_2",
+    "qwen3_vl_4b",
+    "paddleocr_vl_1_6",
+]
+
+CORE_PKGS = [
+    "huggingface_hub>=0.30.0",
+    "jiwer>=3.0.0",
+    "pandas>=2.0.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "Pillow>=10.0.0",
+    "tqdm>=4.66.0",
+]
+
+
+def _run_cmd(
+    cmd: List[str],
+    env: Optional[dict] = None,
+    check: bool = True,
+    cwd: Optional[Path] = None,
+) -> subprocess.CompletedProcess:
+    print(f"\n$ {' '.join(cmd)}", flush=True)
+    return subprocess.run(cmd, env=env, check=check, cwd=str(cwd) if cwd else None)
+
+
+def _find_uv() -> Optional[str]:
+    return shutil.which("uv")
+
+
+def _venv_python(venv_dir: Path) -> Path:
+    return venv_dir / "bin" / "python"
+
+
+def _pip_install(venv_dir: Path, pkgs: List[str], extra_args: Optional[List[str]] = None) -> None:
+    uv = _find_uv()
+    py = str(_venv_python(venv_dir))
+    extra = extra_args or []
+    if uv:
+        cmd = [uv, "pip", "install", "--python", py, *extra, *pkgs]
+    else:
+        cmd = [py, "-m", "pip", "install", "-q", *extra, *pkgs]
+    _run_cmd(cmd, check=True)
+
+
+def _ensure_venv(venv_dir: Path, python_spec: str = "3.12") -> Path:
+    py = _venv_python(venv_dir)
+    if py.exists():
+        return py
+    venv_dir.parent.mkdir(parents=True, exist_ok=True)
+    uv = _find_uv()
+    if uv:
+        # Try requested Python first, fall back to current interpreter
+        proc = subprocess.run(
+            [uv, "venv", "--python", python_spec, str(venv_dir)],
+            check=False,
+        )
+        if proc.returncode != 0:
+            _run_cmd([uv, "venv", str(venv_dir)], check=True)
+    else:
+        _run_cmd([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+    return py
+
+
+def ensure_env_vllm(envs_root: Path) -> Path:
+    venv_dir = envs_root / "env_vllm"
+    marker = venv_dir / ".ready_vllm"
+    py = _ensure_venv(venv_dir)
+    if not marker.exists():
+        print("\n=== Setting up isolated env_vllm (vLLM + Transformers + Core) ===", flush=True)
+        _pip_install(
+            venv_dir,
+            CORE_PKGS
+            + [
+                "vllm>=0.10.0",
+                "transformers>=4.53.0",
+                "accelerate>=1.0.0",
+                "qwen-vl-utils>=0.0.10",
+                "openai>=1.40.0",
+                "pytesseract>=0.3.13",
+            ],
+        )
+        marker.write_text("ok\n", encoding="utf-8")
+    return py
+
+
+def ensure_env_paddle(envs_root: Path) -> Path:
+    venv_dir = envs_root / "env_paddle"
+    marker = venv_dir / ".ready_paddle"
+    py = _ensure_venv(venv_dir)
+    if not marker.exists():
+        print("\n=== Setting up isolated env_paddle (PaddlePaddle GPU + PaddleOCR 3.6+) ===", flush=True)
+        _pip_install(venv_dir, CORE_PKGS + ["safetensors>=0.4.5", "openai>=1.40.0"])
+        # Try Blackwell CUDA 12.9 first, then CUDA 12.6, then default PyPI
+        installed_paddle = False
+        for idx_url in (
+            "https://www.paddlepaddle.org.cn/packages/stable/cu129/",
+            "https://www.paddlepaddle.org.cn/packages/stable/cu126/",
+        ):
+            try:
+                _pip_install(venv_dir, ["paddlepaddle-gpu"], extra_args=["--index-url", idx_url])
+                installed_paddle = True
+                break
+            except subprocess.CalledProcessError:
+                print(f"[WARN] paddlepaddle-gpu install failed for {idx_url}, trying fallback...", flush=True)
+        if not installed_paddle:
+            _pip_install(venv_dir, ["paddlepaddle"])
+        _pip_install(venv_dir, ["paddleocr[doc-parser]>=3.6.0"])
+        marker.write_text("ok\n", encoding="utf-8")
+    return py
+
+
+def ensure_env_surya(envs_root: Path) -> Path:
+    venv_dir = envs_root / "env_surya"
+    marker = venv_dir / ".ready_surya"
+    py = _ensure_venv(venv_dir)
+    if not marker.exists():
+        print("\n=== Setting up isolated env_surya (Surya OCR) ===", flush=True)
+        _pip_install(venv_dir, CORE_PKGS + ["surya-ocr>=0.13.0"])
+        marker.write_text("ok\n", encoding="utf-8")
+    return py
+
+
+def ensure_tesseract_binary() -> None:
+    if shutil.which("tesseract") is not None:
+        return
+    print("[SETUP] Installing tesseract-ocr system package...", flush=True)
+    subprocess.run(
+        ["bash", "-lc", "apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-eng"],
+        check=False,
+    )
+
+
+def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) -> None:
+    """Restore previously uploaded checkpoints from private HF dataset repo (enables seamless resume)."""
+    if not hf_backup_repo:
+        return
+    try:
+        from huggingface_hub import snapshot_download
+
+        print(f"[RESTORE] Checking existing checkpoints in {hf_backup_repo}...", flush=True)
+        tmp_dl = Path("/tmp/oprb_hf_restore")
+        snapshot_download(
+            repo_id=hf_backup_repo,
+            repo_type="dataset",
+            allow_patterns=["checkpoints/**"],
+            local_dir=str(tmp_dl),
+        )
+        ckpt_root = tmp_dl / "checkpoints"
+        if ckpt_root.exists():
+            for model_dir in ckpt_root.iterdir():
+                if not model_dir.is_dir():
+                    continue
+                target_dir = results_root / model_dir.name
+                target_dir.mkdir(parents=True, exist_ok=True)
+                for f in model_dir.glob("*.jsonl"):
+                    dst = target_dir / f.name
+                    if not dst.exists() or f.stat().st_size > dst.stat().st_size:
+                        shutil.copy2(f, dst)
+                        print(f"  -> Restored {model_dir.name}/{f.name}", flush=True)
+    except Exception as exc:
+        print(f"[WARN] HF restore skipped (non-fatal): {exc!r}", flush=True)
+
+
+def _start_vllm_server_for_paddle_vl(
+    vllm_py: Path, port: int = 8123, env: Optional[dict] = None
+) -> Optional[subprocess.Popen]:
+    """Launch a temporary local vLLM OpenAI server for PaddleOCR-VL-1.6 acceleration."""
+    cmd = [
+        str(vllm_py),
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        "PaddlePaddle/PaddleOCR-VL-1.6",
+        "--dtype",
+        "bfloat16",
+        "--trust-remote-code",
+        "--gpu-memory-utilization",
+        "0.75",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(port),
+    ]
+    print(f"\n[PADDLE-VL] Starting local vLLM backend on port {port}...", flush=True)
+    log_path = Path("/tmp/paddle_vl_vllm_server.log")
+    log_fh = log_path.open("w", encoding="utf-8")
+    proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT, env=env)
+    health_url = f"http://127.0.0.1:{port}/health"
+    deadline = time.time() + 240
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            print(f"[WARN] vLLM server exited early ({proc.returncode}); will use native PaddleOCRVL.", flush=True)
+            return None
+        try:
+            with urllib.request.urlopen(health_url, timeout=3) as resp:
+                if resp.status == 200:
+                    print("[PADDLE-VL] Local vLLM server is healthy!", flush=True)
+                    return proc
+        except Exception:
+            time.sleep(3)
+    print("[WARN] vLLM server startup timed out; terminating and falling back to native PaddleOCRVL.", flush=True)
+    proc.terminate()
+    return None
+
+
+def package_final_bundle(
+    results_root: Path,
+    report_dir: Path,
+    bundle_zip: Path,
+) -> Path:
+    """Create one clean downloadable zip (< 1 GB) containing all JSONLs, CSVs, plots, and LaTeX tables."""
+    import zipfile
+
+    bundle_zip = Path(bundle_zip)
+    bundle_zip.parent.mkdir(parents=True, exist_ok=True)
+    if bundle_zip.exists():
+        bundle_zip.unlink()
+
+    with zipfile.ZipFile(bundle_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for base, rel_prefix in (
+            (results_root, "results"),
+            (report_dir / "generated", "report/generated"),
+            (report_dir / "figures", "report/figures"),
+        ):
+            if not base.exists():
+                continue
+            for p in sorted(base.rglob("*")):
+                if not p.is_file():
+                    continue
+                # Skip redundant per-model .zip archives to keep the master bundle compact
+                if p.suffix.lower() == ".zip":
+                    continue
+                arcname = f"{rel_prefix}/{p.relative_to(base)}"
+                zf.write(p, arcname=arcname)
+
+    size_mb = bundle_zip.stat().st_size / (1024 * 1024)
+    print(f"\n[BUNDLE READY] {bundle_zip} ({size_mb:.1f} MB)", flush=True)
+    return bundle_zip
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run all 8 OPRB models end-to-end in isolated uv venvs.")
+    parser.add_argument("--models", nargs="+", default=DEFAULT_MODEL_SEQUENCE)
+    parser.add_argument("--data-root", type=Path, default=Path("/tmp/oprb_test"))
+    parser.add_argument("--envs-root", type=Path, default=Path("/tmp/oprb_envs"))
+    parser.add_argument("--output-root", type=Path, default=ROOT / "results")
+    parser.add_argument("--report-dir", type=Path, default=ROOT / "report")
+    parser.add_argument("--bundle-zip", type=Path, default=ROOT / "lab02_all_results.zip")
+    parser.add_argument("--max-samples-per-category", type=int, default=None, help="Set e.g. 5 for quick smoke test; omit for ALL 9,000.")
+    parser.add_argument("--latency-subset-size", type=int, default=300)
+    parser.add_argument("--skip-latency-bench", action="store_true")
+    parser.add_argument("--paddle-vl-vllm-server", action="store_true", help="Accelerate PaddleOCR-VL-1.6 via local vLLM server.")
+    parser.add_argument("--hf-backup-repo", type=str, default=None)
+    parser.add_argument("--hf-backup-every", type=int, default=500)
+    parser.add_argument("--dry-run", action="store_true", help="Print execution plan without installing/running.")
+    args = parser.parse_args()
+
+    # Keep Hugging Face / Paddle / Torch model caches on /tmp scratch disk (molab 1GB workspace limit)
+    base_env = os.environ.copy()
+    base_env.setdefault("HF_HOME", "/tmp/hf_cache")
+    base_env.setdefault("PADDLEX_HOME", "/tmp/paddlex_cache")
+    base_env.setdefault("PADDLE_HOME", "/tmp/paddle_cache")
+    base_env.setdefault("TORCH_HOME", "/tmp/torch_cache")
+    base_env.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+    model_env_map = {
+        "tesseract": "vllm",
+        "ppocr_v5": "paddle",
+        "paddleocr_vl_1_6": "paddle",
+        "surya": "surya",
+        "glm_ocr": "vllm",
+        "deepseek_ocr_2": "vllm",
+        "qwen2_5_vl_3b": "vllm",
+        "qwen3_vl_4b": "vllm",
+    }
+
+    if args.dry_run:
+        print("=== ONE-SHOT EXECUTION PLAN (DRY RUN) ===")
+        print(f"Data root:    {args.data_root}")
+        print(f"Envs root:    {args.envs_root}")
+        print(f"Output root:  {args.output_root}")
+        print(f"Max samples:  {args.max_samples_per_category or 'ALL 9,000'}")
+        print(f"Latency bench:{not args.skip_latency_bench} ({args.latency_subset_size} pages)")
+        for idx, m in enumerate(args.models, 1):
+            print(f"  {idx}. {m:18s} -> isolated env_{model_env_map[m]}")
+        print(f"Final bundle: {args.bundle_zip}")
+        return
+
+    t_global = time.perf_counter()
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    status_log: Dict[str, dict] = {
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "models_requested": args.models,
+        "max_samples_per_category": args.max_samples_per_category,
+        "steps": {},
+    }
+    status_path = args.output_root / "run_all_status.json"
+
+    def _save_status() -> None:
+        status_log["elapsed_total_min"] = round((time.perf_counter() - t_global) / 60.0, 2)
+        status_path.write_text(json.dumps(status_log, indent=2), encoding="utf-8")
+
+    # Optional restore from HF backup repo before starting
+    restore_hf_checkpoints(args.hf_backup_repo, args.output_root)
+
+    # 1. Core + vLLM environment (also runs prepare_dataset, tesseract, analyze_results)
+    py_vllm = ensure_env_vllm(args.envs_root)
+
+    # 2. Step 0: Download OPRB test set & compute Dataset Statistics + latency_subset.json
+    print("\n================ STEP 0: OPRB DATASET & STATS ================", flush=True)
+    t0 = time.perf_counter()
+    prep_cmd = [
+        str(py_vllm),
+        str(ROOT / "scripts" / "prepare_dataset.py"),
+        "--data-root",
+        str(args.data_root),
+        "--output-dir",
+        str(args.output_root / "dataset_stats"),
+        "--figure-dir",
+        str(args.report_dir / "figures"),
+        "--latency-subset-size",
+        str(args.latency_subset_size),
+    ]
+    _run_cmd(prep_cmd, env=base_env, check=True)
+    status_log["steps"]["prepare_dataset"] = {
+        "status": "ok",
+        "elapsed_min": round((time.perf_counter() - t0) / 60.0, 2),
+    }
+    _save_status()
+
+    # Lazy env creation only for environments actually needed by selected models
+    env_pythons: Dict[str, Path] = {"vllm": py_vllm}
+    if any(model_env_map[m] == "paddle" for m in args.models):
+        env_pythons["paddle"] = ensure_env_paddle(args.envs_root)
+    if any(model_env_map[m] == "surya" for m in args.models):
+        env_pythons["surya"] = ensure_env_surya(args.envs_root)
+    if "tesseract" in args.models:
+        ensure_tesseract_binary()
+
+    # 3. Run every model sequentially in its own isolated subprocess
+    for idx, model_key in enumerate(args.models, start=1):
+        print(f"\n================ [{idx}/{len(args.models)}] MODEL: {model_key} ================", flush=True)
+        t_m = time.perf_counter()
+        py_exec = env_pythons[model_env_map[model_key]]
+        server_proc = None
+        try:
+            cmd = [
+                str(py_exec),
+                str(ROOT / "scripts" / "run_model.py"),
+                "--model",
+                model_key,
+                "--data-root",
+                str(args.data_root),
+                "--output-root",
+                str(args.output_root),
+                "--skip-download",
+                "--no-zip",
+            ]
+            if args.max_samples_per_category is not None:
+                cmd.extend(["--max-samples-per-category", str(args.max_samples_per_category)])
+            if not args.skip_latency_bench:
+                cmd.extend(
+                    [
+                        "--run-latency-bench",
+                        "--latency-subset-file",
+                        str(args.output_root / "dataset_stats" / "latency_subset.json"),
+                    ]
+                )
+            if args.hf_backup_repo:
+                cmd.extend(
+                    [
+                        "--hf-backup-repo",
+                        args.hf_backup_repo,
+                        "--hf-backup-every",
+                        str(args.hf_backup_every),
+                    ]
+                )
+            if model_key == "paddleocr_vl_1_6" and args.paddle_vl_vllm_server:
+                server_proc = _start_vllm_server_for_paddle_vl(py_vllm, port=8123, env=base_env)
+                if server_proc is not None:
+                    cmd.extend(["--server-url", "http://127.0.0.1:8123/v1"])
+
+            _run_cmd(cmd, env=base_env, check=True)
+            status_log["steps"][model_key] = {
+                "status": "ok",
+                "elapsed_min": round((time.perf_counter() - t_m) / 60.0, 2),
+            }
+        except Exception as exc:
+            print(f"[FAILED] {model_key} failed ({exc!r}); continuing with next model!", flush=True)
+            status_log["steps"][model_key] = {
+                "status": "failed",
+                "error": repr(exc),
+                "elapsed_min": round((time.perf_counter() - t_m) / 60.0, 2),
+            }
+        finally:
+            if server_proc is not None:
+                server_proc.terminate()
+                try:
+                    server_proc.wait(timeout=15)
+                except Exception:
+                    server_proc.kill()
+            _save_status()
+
+    # 4. Run cross-model analysis, vector PDF plots, LaTeX tables, and qualitative visual strip
+    print("\n================ FINAL STEP: ANALYSIS, PLOTS & LATEX ================", flush=True)
+    t_an = time.perf_counter()
+    try:
+        _run_cmd(
+            [
+                str(py_vllm),
+                str(ROOT / "scripts" / "analyze_results.py"),
+                "--results-root",
+                str(args.output_root),
+                "--analysis-dir",
+                str(args.output_root / "analysis"),
+                "--report-dir",
+                str(args.report_dir),
+                "--dataset-stats",
+                str(args.output_root / "dataset_stats" / "dataset_stats.json"),
+            ],
+            env=base_env,
+            check=True,
+        )
+        _run_cmd(
+            [
+                str(py_vllm),
+                str(ROOT / "scripts" / "build_qualitative.py"),
+                "--candidates",
+                str(args.output_root / "analysis" / "qualitative_candidates.json"),
+                "--output",
+                str(args.report_dir / "figures" / "fig_qualitative_strip.pdf"),
+            ],
+            env=base_env,
+            check=False,
+        )
+        status_log["steps"]["analysis"] = {
+            "status": "ok",
+            "elapsed_min": round((time.perf_counter() - t_an) / 60.0, 2),
+        }
+    except Exception as exc:
+        status_log["steps"]["analysis"] = {"status": "failed", "error": repr(exc)}
+
+    # 5. Package single compact bundle ZIP (< 1 GB)
+    bundle = package_final_bundle(args.output_root, args.report_dir, args.bundle_zip)
+    status_log["finished_utc"] = datetime.now(timezone.utc).isoformat()
+    status_log["bundle_zip"] = str(bundle)
+    _save_status()
+
+    # Also upload master bundle to HF backup repo if configured
+    if args.hf_backup_repo and bundle.exists():
+        try:
+            _run_cmd(
+                [
+                    str(py_vllm),
+                    "-c",
+                    (
+                        "from huggingface_hub import HfApi; "
+                        f"HfApi().upload_file(path_or_fileobj={str(bundle)!r}, "
+                        f"path_in_repo='bundles/{bundle.name}', "
+                        f"repo_id={args.hf_backup_repo!r}, repo_type='dataset')"
+                    ),
+                ],
+                env=base_env,
+                check=False,
+            )
+            print(f"[BACKUP] Uploaded final bundle to {args.hf_backup_repo}/bundles/{bundle.name}", flush=True)
+        except Exception as exc:
+            print(f"[WARN] Could not upload final bundle to HF: {exc!r}", flush=True)
+
+    print("\n================ ALL DONE ================", flush=True)
+    print(json.dumps(status_log, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    main()
