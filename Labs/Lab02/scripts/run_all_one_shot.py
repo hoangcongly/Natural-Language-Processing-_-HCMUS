@@ -660,6 +660,9 @@ def main() -> None:
                         "--run-latency-bench",
                         "--latency-subset-file",
                         str(args.output_root / "dataset_stats" / "latency_subset.json"),
+                        # Same size as the shared subset (and as _model_already_complete expects)
+                        "--latency-subset-size",
+                        str(args.latency_subset_size),
                     ]
                 )
             if args.hf_backup_repo:

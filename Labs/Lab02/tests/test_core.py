@@ -252,6 +252,9 @@ def test_deepseek_eos_and_resume_skip_latency() -> None:
         )
         assert r2.load_calls == 0
         assert r2.pred_calls == 0
+        # Pure resume keeps backend metadata from the run that actually loaded the model
+        cfg = json.loads((out_dir / "run_config.json").read_text(encoding="utf-8"))
+        assert cfg["backend"] == "dummy"
 
         # A bench measured on a different subset size (e.g. smoke test) must NOT be reused
         r3 = _CountingDummyRunner()

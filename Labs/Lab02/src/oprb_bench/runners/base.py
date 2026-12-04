@@ -405,6 +405,12 @@ class BaseModelRunner(ABC):
             **_get_gpu_info(),
             **self.extra_config_metadata(),
         }
+        if not self.loaded and prev_cfg:
+            # Pure resume: this process never loaded the model, so backend-dependent fields
+            # (resolved backend, VRAM method, runner metadata) must come from the run that did.
+            for key in ("backend", "vram_measurement", *self.extra_config_metadata().keys()):
+                if key in prev_cfg:
+                    run_config[key] = prev_cfg[key]
         export_model_bundle(
             output_dir,
             results_df,

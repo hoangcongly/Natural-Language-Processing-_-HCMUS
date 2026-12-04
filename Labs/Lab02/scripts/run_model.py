@@ -92,7 +92,10 @@ def main() -> None:
         if args.latency_subset_file.exists():
             subset_ids = json.loads(args.latency_subset_file.read_text(encoding="utf-8"))
             latency_samples = [pair_map[sid] for sid in subset_ids if sid in pair_map]
-        if not latency_samples:
+        # The shared subset is drawn from all 9,000 pages: on a sampled run (smoke test) only a
+        # chance 0-2 of its pages overlap the evaluated ones. Rebuild unless it is fully usable.
+        target_n = min(args.latency_subset_size, len(pairs))
+        if not latency_samples or len(latency_samples) < target_n:
             subset_ids = build_stratified_latency_subset(
                 pairs, total_samples=min(args.latency_subset_size, len(pairs)), seed=args.seed
             )
