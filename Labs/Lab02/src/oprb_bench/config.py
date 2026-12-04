@@ -88,7 +88,7 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         hf_or_pkg_id="paddleocr (PP-OCRv5)",
         params_m=45.0,
         params_label="~45M",
-        default_precision="FP32/FP16",
+        default_precision="FP32",
         default_max_tokens=0,
         default_max_image_pixels=0,
         default_prompt="",
@@ -101,7 +101,7 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         short_name="Surya-OCR",
         family="OCR Model",
         paradigm="Transformer OCR + Layout",
-        hf_or_pkg_id="surya-ocr",
+        hf_or_pkg_id="surya-ocr==0.17.1",
         params_m=650.0,
         params_label="~650M",
         default_precision="BF16",
@@ -155,7 +155,9 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         default_precision="BF16",
         default_max_tokens=4096,
         default_max_image_pixels=1540 * 1540,
-        default_prompt="<image>\n<|grounding|>Convert the document to markdown.",
+        # Plain-text "Free OCR" mode: the grounding/markdown prompt emits <|det|>[[x1,y1,x2,y2]]
+        # box tokens that inflate raw CER/WER against plain DocBank GT.
+        default_prompt="<image>\nFree OCR.",
         outputs_markup=True,
         runner_group="vllm",
     ),

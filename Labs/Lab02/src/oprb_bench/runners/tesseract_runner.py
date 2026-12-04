@@ -94,6 +94,12 @@ class TesseractRunner(BaseModelRunner):
                 outputs.append(PredictionOutput(text=text, latency_sec=elapsed))
         return outputs
 
+    def measure_peak_vram_gib(self):
+        return None
+
+    def vram_measurement_method(self) -> str:
+        return "CPU-only (no GPU memory used)"
+
     def extra_config_metadata(self) -> dict:
         return {
             "tesseract_version": self.tesseract_version,

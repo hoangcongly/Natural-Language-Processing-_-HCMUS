@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+import re
 import time
 from typing import Any, List, Sequence
 
@@ -11,20 +13,43 @@ from ..config import get_model_spec
 from .base import BaseModelRunner, PredictionOutput, _sync_cuda
 
 
+_HTML_TAG = re.compile(r"<[^>]+>")
+
+
 def _extract_surya_text(page_pred: Any) -> str:
-    if hasattr(page_pred, "text_lines") and page_pred.text_lines:
-        return "\n".join(
-            str(line.text).strip()
-            for line in page_pred.text_lines
-            if getattr(line, "text", None) and str(line.text).strip()
-        )
-    if isinstance(page_pred, dict) and "text_lines" in page_pred:
-        return "\n".join(
-            str(line.get("text", "")).strip()
-            for line in page_pred["text_lines"]
-            if str(line.get("text", "")).strip()
-        )
-    return str(page_pred).strip()
+    """Return plain text from one Surya page prediction.
+
+    Supports v0.13-0.17 (`.text_lines`) and v0.20+ (`.blocks` carrying HTML). An unknown schema
+    raises instead of silently scoring the object's repr() as if it were OCR output, and a
+    page with no detected lines yields "" (previously it also fell through to repr()).
+    """
+    lines = getattr(page_pred, "text_lines", None)
+    if lines is None and isinstance(page_pred, dict):
+        lines = page_pred.get("text_lines")
+    if lines is not None:
+        out = []
+        for line in lines:
+            txt = line.get("text", "") if isinstance(line, dict) else getattr(line, "text", "")
+            if txt and str(txt).strip():
+                out.append(str(txt).strip())
+        return "\n".join(out)
+
+    blocks = getattr(page_pred, "blocks", None)
+    if blocks is None and isinstance(page_pred, dict):
+        blocks = page_pred.get("blocks")
+    if blocks is not None:
+        out = []
+        for blk in blocks:
+            if isinstance(blk, dict):
+                raw = blk.get("html") or blk.get("text") or ""
+            else:
+                raw = getattr(blk, "html", None) or getattr(blk, "text", None) or ""
+            txt = " ".join(html.unescape(_HTML_TAG.sub(" ", str(raw))).split())
+            if txt:
+                out.append(txt)
+        return "\n".join(out)
+
+    raise ValueError(f"Unrecognized Surya prediction schema: {type(page_pred).__name__}")
 
 
 class SuryaOCRRunner(BaseModelRunner):
@@ -38,7 +63,9 @@ class SuryaOCRRunner(BaseModelRunner):
         self._api_mode = "unknown"
 
     def load(self) -> None:
-        # 1. Modern Surya v2 / v2.5+ API (SuryaInferenceManager)
+        # 1. Surya >= 0.20 API (SuryaInferenceManager). NOTE: it spawns its own vLLM server via
+        #    Docker/Podman, which molab does not provide -> the orchestrator pins surya-ocr==0.17.1
+        #    so that path 2 below is used.
         try:
             from surya.inference import SuryaInferenceManager
             from surya.recognition import RecognitionPredictor

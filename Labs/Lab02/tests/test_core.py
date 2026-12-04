@@ -151,9 +151,42 @@ def test_dataset_and_analysis_pipeline() -> None:
         assert (report_dir / "figures" / "fig_robustness_combined.pdf").exists()
         assert (report_dir / "figures" / "fig_pareto_efficiency.pdf").exists()
         assert (analysis_dir / "qualitative_candidates.json").exists()
+        facts = (analysis_dir / "report_facts.md").read_text(encoding="utf-8")
+        assert "Overall ranking" in facts and "Pareto frontier" in facts
+        assert "weights_gib_est" in tables["overall"].columns
         print("ALL SYNTHETIC END-TO-END TESTS PASSED!")
+
+
+def test_surya_text_extraction_schemas() -> None:
+    from types import SimpleNamespace
+
+    from oprb_bench.runners.surya_runner import _extract_surya_text
+
+    v017 = SimpleNamespace(text_lines=[SimpleNamespace(text=" Hello "), SimpleNamespace(text="world")])
+    assert _extract_surya_text(v017) == "Hello\nworld"
+    assert _extract_surya_text(SimpleNamespace(text_lines=[])) == ""
+    v2 = SimpleNamespace(blocks=[SimpleNamespace(html="<p>Hello &amp; <b>world</b></p>")])
+    assert _extract_surya_text(v2) == "Hello & world"
+    try:
+        _extract_surya_text(object())
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unknown Surya schema must raise, not be scored as repr()")
+
+
+def test_vram_policy() -> None:
+    from oprb_bench.runners import create_runner
+
+    qwen = create_runner("qwen2_5_vl_3b")
+    qwen.backend = "vllm"
+    assert qwen.measure_peak_vram_gib() is None
+    assert "not measured" in qwen.vram_measurement_method()
+    assert create_runner("tesseract").measure_peak_vram_gib() is None
 
 
 if __name__ == "__main__":
     test_metrics_match_instructor_notebook()
     test_dataset_and_analysis_pipeline()
+    test_surya_text_extraction_schemas()
+    test_vram_policy()

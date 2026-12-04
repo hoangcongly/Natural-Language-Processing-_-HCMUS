@@ -28,6 +28,7 @@ class DeepSeekOCR2Runner(BaseModelRunner):
         self.sampling_params = None
         self.processor = None
         self.model = None
+        self.ngram_guard = False
 
     def load(self) -> None:
         model_id = self.spec.hf_or_pkg_id
@@ -62,6 +63,7 @@ class DeepSeekOCR2Runner(BaseModelRunner):
                     gpu_memory_utilization=self.gpu_memory_utilization,
                     trust_remote_code=True,
                 )
+                self.ngram_guard = bool(logits_processors)
                 if logits_processors:
                     llm_kwargs["logits_processors"] = logits_processors
 
@@ -160,6 +162,12 @@ class DeepSeekOCR2Runner(BaseModelRunner):
                 )
             )
         return results
+
+    def extra_config_metadata(self) -> dict:
+        return {
+            "ngram_repetition_guard": self.ngram_guard,
+            "prompt_mode": "Free OCR (plain text, no grounding boxes)",
+        }
 
     def unload(self) -> None:
         self.llm = None

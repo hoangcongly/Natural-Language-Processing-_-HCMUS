@@ -8,7 +8,7 @@ Bộ mã nguồn thực nghiệm, marimo notebooks cho **molab** (`molab.marimo.
 |---|---|---|---|---|
 | `tesseract` | Tesseract 5 (LSTM) | OCR Model (Classical) | ~15M (CPU) | `01_run_tesseract.py` |
 | `ppocr_v5` | PaddleOCR (PP-OCRv5) | OCR Model (2-Stage) | ~45M | `02_run_paddle_models.py` |
-| `surya` | Surya OCR | OCR Model (Transformer) | ~650M | `03_run_surya.py` |
+| `surya` | Surya OCR 0.17.1 | OCR Model (Transformer) | ~650M | `03_run_surya.py` |
 | `paddleocr_vl_1_6` | PaddleOCR-VL-1.6 (`PP-DocLayoutV3` + VLM) | Specialized OCR-VLM | 0.9B | `02_run_paddle_models.py` |
 | `glm_ocr` | GLM-OCR (`zai-org/GLM-OCR`) | Specialized OCR-VLM | 0.9B | `04_run_vllm_vlms.py` |
 | `deepseek_ocr_2` | DeepSeek-OCR-2 (`deepseek-ai/DeepSeek-OCR-2`) | Specialized OCR-VLM | 3.0B (MoE) | `04_run_vllm_vlms.py` |
@@ -33,10 +33,19 @@ Bộ mã nguồn thực nghiệm, marimo notebooks cho **molab** (`molab.marimo.
 Bạn chỉ cần upload **duy nhất 1 file** `notebooks_molab/RUN_ALL_8_MODELS.py` lên `molab.marimo.io`:
 1. Bật GPU **NVIDIA RTX Pro 6000 (96 GB VRAM)** trên header của molab.
 2. *(Khuyến nghị chống mất dữ liệu nếu phiên 12h bị reset)*: Tạo 1 Hugging Face Dataset repo **private** (ví dụ `hoangcongly/oprb-lab02-backups`), dán `HF_TOKEN` vào mục **Secrets** trên molab, và nhập tên repo vào ô HF Backup trong notebook.
-3. Chạy thử **Quick Smoke Test (5 pages/cat, ~10 phút)** trước để xác nhận 8/8 model chạy mượt (lưu riêng ở `lab02_outputs/smoke_test/`, không ảnh hưởng dữ liệu full).
-4. Đổi sang **Full Official Benchmark (ALL 9,000 pages, ~5–8 giờ)** và bấm **Start One-Shot Run**.
+3. Chạy thử **Quick Smoke Test (5 pages/cat, ~10 phút + thời gian cài môi trường lần đầu)** trước để xác nhận các model chạy mượt (lưu riêng ở `lab02_outputs/smoke_test/`, không ảnh hưởng dữ liệu full). Ô **Git branch / tag** cho phép chạy thử code của một branch trước khi merge vào `main`.
+   - Sau smoke test, mở `lab02_outputs/smoke_test/results/run_all_status.json`: mọi bước phải là `"ok"`. Model nào `"failed"` thì xem lý do trong `error` và trong `lab02_outputs/smoke_test/run_all.log`.
+4. Đổi sang **Full Official Benchmark (ALL 9,000 pages, ~5–8 giờ)** và bấm **Start One-Shot Run**. Giữ tab trình duyệt mở; tiến trình hiển thị ngay trong notebook (thanh tiến độ tqdm được rút gọn còn 1 dòng/phút) và log đầy đủ nằm ở `lab02_outputs/full_9000/run_all.log`.
    - Script tự tạo 3 `uv` virtualenv tách biệt trong `/tmp/oprb_envs/` (không xung đột pip giữa `paddle`, `surya`, `vllm`), chạy mỗi model trong 1 subprocess giải phóng sạch VRAM, tự động resume từ `.jsonl`, và tự chạy `analyze_results.py` + `build_qualitative.py` cuối phiên.
-5. Khi xong, tải duy nhất file **`lab02_all_results.zip`** (~150–300 MB) về giải nén vào `Labs/Lab02/` và biên dịch `cd report && make`.
+   - Chịu lỗi: nếu cài `env_paddle` / `env_surya` thất bại hoặc không cài được `tesseract` (không có root/sudo), chỉ các model liên quan bị đánh dấu `failed`, các model còn lại vẫn chạy.
+5. Khi xong, tải duy nhất file **`lab02_all_results.zip`** về giải nén vào `Labs/Lab02/` và biên dịch `cd report && make`. File `per_image_results.csv` không được đưa vào zip vì trùng nội dung với `per_image_results.jsonl`.
+6. Điền các đoạn `[TODO]` trong `report/main.tex` bằng số liệu trong **`results/analysis/report_facts.md`** (bảng xếp hạng, text vs non-text, phạt markup, reading order, theo nhóm/loại/mật độ occlusion, Pareto) và `results/analysis/qualitative_candidates.json` (ví dụ định tính).
+
+### Ghi chú kỹ thuật (đã xác minh với PyPI / Hugging Face / mã nguồn vLLM, 12/2026)
+- **Surya được ghim `surya-ocr==0.17.1` + `transformers<5`**: từ 0.20 trở đi Surya chuyển thành client cần Docker/Podman + NVIDIA Container Toolkit để tự dựng vLLM (molab không có) và trả về `.blocks` thay vì `.text_lines`.
+- **DeepSeek-OCR-2 dùng prompt `Free OCR.`** (văn bản thuần). Prompt `<|grounding|>` sinh token tọa độ `<|det|>[[...]]` làm CER/WER raw bị phạt oan. `NGramPerReqLogitsProcessor` không còn trong vLLM hiện tại; trạng thái được ghi ở `run_config.json` → `ngram_repetition_guard`.
+- **Peak VRAM** không được đo cho backend vLLM (vLLM cấp phát trước `gpu_memory_utilization` × VRAM cho KV-cache, nên mọi số đo đều ~80 GB và vô nghĩa). Phần Efficiency dùng số tham số và `weights_gib_est` (dung lượng trọng số ước tính).
+- `env_vllm` / `env_surya` được cài bằng `uv pip install --torch-backend auto` (chọn bản PyTorch hợp driver GPU), tự lùi về cài thường nếu bản `uv` không hỗ trợ.
 
 ---
 

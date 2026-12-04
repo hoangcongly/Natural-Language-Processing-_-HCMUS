@@ -53,7 +53,8 @@ def _():
         # Lab 02 — One-Shot Unattended Runner (All 8 Models × 9,000 OPRB Pages)
 
         Upload **ONLY this single notebook** to `molab.marimo.io`, attach **NVIDIA RTX Pro 6000 (96 GB VRAM)**,
-        and click **Start One-Shot Run**.
+        and click **Start One-Shot Run**. Keep this browser tab open while it runs: progress is
+        streamed below and the full log is written to `lab02_outputs/<mode>/run_all.log`.
 
         What happens automatically:
         1. Clones latest code from your GitHub repo (`{REPO_URL}`).
@@ -115,9 +116,14 @@ def _(mo):
         label="Private HF Dataset Repo for auto-backup every 500 pages (e.g. hoangcongly/oprb-lab02-backups; set HF_TOKEN in molab Secrets!)",
         full_width=True,
     )
+    repo_ref_ui = mo.ui.text(
+        value="main",
+        label="Git branch / tag of the Lab02 code to run (keep 'main' unless smoke-testing a branch)",
+        full_width=True,
+    )
     run_btn = mo.ui.run_button(label="Start One-Shot Run")
-    mo.vstack([mode_ui, models_ui, paddle_vllm_ui, latency_bench_ui, hf_repo_ui, run_btn])
-    return hf_repo_ui, latency_bench_ui, mode_ui, models_ui, paddle_vllm_ui, run_btn
+    mo.vstack([mode_ui, models_ui, paddle_vllm_ui, latency_bench_ui, hf_repo_ui, repo_ref_ui, run_btn])
+    return hf_repo_ui, latency_bench_ui, mode_ui, models_ui, paddle_vllm_ui, repo_ref_ui, run_btn
 
 
 @app.cell
@@ -136,6 +142,7 @@ def _(
     os,
     paddle_vllm_ui,
     pd,
+    repo_ref_ui,
     run_btn,
     subprocess,
     sys,
@@ -145,11 +152,22 @@ def _(
         mo.md("Configure options above (try **Quick Smoke Test** first!) and click **Start One-Shot Run**."),
     )
 
-    # 1. Clone or pull latest Lab02 code from GitHub into /tmp
+    import re as _re
+    import time as _time
+
+    # 1. Clone (or update) the requested branch/tag of the Lab02 code into /tmp
+    _ref = repo_ref_ui.value.strip() or "main"
     if (CLONE_DIR / ".git").exists():
-        subprocess.run(["git", "-C", str(CLONE_DIR), "pull", "--ff-only"], check=False)
+        subprocess.run(["git", "-C", str(CLONE_DIR), "fetch", "--depth", "1", "origin", _ref], check=True)
+        subprocess.run(["git", "-C", str(CLONE_DIR), "checkout", "--force", "FETCH_HEAD"], check=True)
     else:
-        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(CLONE_DIR)], check=True)
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", _ref, REPO_URL, str(CLONE_DIR)], check=True
+        )
+    _commit = subprocess.run(
+        ["git", "-C", str(CLONE_DIR), "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    print(f"Using code from {REPO_URL} @ {_ref} ({_commit})", flush=True)
 
     is_smoke = int(mode_ui.value) > 0
     run_dir = OUT_ROOT / ("smoke_test" if is_smoke else "full_9000")
@@ -183,7 +201,37 @@ def _(
         cmd.extend(["--hf-backup-repo", hf_repo_ui.value.strip()])
 
     print("Running command:\n", " ".join(cmd), flush=True)
-    proc = subprocess.run(cmd, env=os.environ.copy(), check=False)
+
+    # Stream child output into this cell (subprocess output is otherwise invisible in marimo)
+    # and into a log file. tqdm progress lines are throttled to one per minute.
+    run_dir.mkdir(parents=True, exist_ok=True)
+    log_path = run_dir / "run_all.log"
+    _env = os.environ.copy()
+    _env["PYTHONUNBUFFERED"] = "1"
+    _progress_re = _re.compile(r"\d+%\|")
+    _last_progress = 0.0
+    with log_path.open("a", encoding="utf-8") as _log_fh:
+        _proc = subprocess.Popen(
+            cmd,
+            env=_env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            bufsize=1,
+        )
+        for _line in _proc.stdout:
+            _log_fh.write(_line)
+            _log_fh.flush()
+            _s = _line.rstrip()
+            if not _s:
+                continue
+            if _progress_re.search(_s):
+                if _time.time() - _last_progress < 60:
+                    continue
+                _last_progress = _time.time()
+            print(_s, flush=True)
+        _returncode = _proc.wait()
 
     status_file = results_dir / "run_all_status.json"
     status_data = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
@@ -192,7 +240,8 @@ def _(
 
     views = [
         mo.md(
-            f"## One-Shot Run Finished (exit code `{proc.returncode}`)\n"
+            f"## One-Shot Run Finished (exit code `{_returncode}`)\n"
+            f"- **Full log:** `{log_path}`\n"
             f"- **Total wall time:** `{status_data.get('elapsed_total_min', '?')}` minutes\n"
             f"- **Master download bundle:** `{bundle_zip}` "
             f"({'EXISTS' if bundle_zip.exists() else 'MISSING'}) — download it from molab's file sidebar!"

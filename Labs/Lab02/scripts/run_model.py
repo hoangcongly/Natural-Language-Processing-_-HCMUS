@@ -108,6 +108,10 @@ def main() -> None:
             export_zip=not args.no_zip,
             latency_samples=latency_samples,
         )
+        if df.empty or "status" not in df.columns or "cer" not in df.columns:
+            raise SystemExit(
+                f"[FAILED] {spec.display_name}: no page was scored successfully (see errors above)."
+            )
         ok = df.loc[df["status"] == "ok"]
         print(
             f"[DONE] {spec.display_name}: ok={len(ok)}/{len(df)}, "

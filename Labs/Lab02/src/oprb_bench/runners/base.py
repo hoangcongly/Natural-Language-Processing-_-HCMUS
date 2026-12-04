@@ -147,6 +147,30 @@ class BaseModelRunner(ABC):
     def extra_config_metadata(self) -> dict:
         return {}
 
+    def measure_peak_vram_gib(self) -> Optional[float]:
+        """Peak VRAM attributable to this model, or None when it cannot be measured faithfully.
+
+        vLLM (offline engine or OpenAI server) pre-allocates gpu_memory_utilization x total VRAM
+        for its KV-cache pool inside a separate engine process, so neither torch counters nor
+        nvidia-smi reflect what the model needs (both would report ~80 GB on a 96 GB card).
+        Report None instead; the analysis characterizes memory by parameter count / weight size.
+        """
+        if "vllm" in str(self.backend).lower():
+            return None
+        return _get_peak_vram_gib()
+
+    def vram_measurement_method(self) -> str:
+        if "vllm" in str(self.backend).lower():
+            return "not measured (vLLM pre-allocates a fixed KV-cache pool)"
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                return "torch.cuda.max_memory_allocated (fallback: nvidia-smi memory.used)"
+        except ImportError:
+            pass
+        return "nvidia-smi device memory.used"
+
     def benchmark_single_image_latency(
         self,
         samples: Sequence[dict],
@@ -208,7 +232,8 @@ class BaseModelRunner(ABC):
             "single_img_latency_median_sec": float(np.median(arr)),
             "single_img_latency_p95_sec": float(np.percentile(arr, 95)),
             "mean_generated_tokens": float(np.mean(gen_tokens)) if gen_tokens else 0.0,
-            "peak_vram_gib": _get_peak_vram_gib(),
+            "peak_vram_gib": self.measure_peak_vram_gib(),
+            "vram_measurement": self.vram_measurement_method(),
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             **_get_gpu_info(),
         }
@@ -345,7 +370,8 @@ class BaseModelRunner(ABC):
             "prompt": self.prompt,
             "n_requested": int(len(samples)),
             "throughput_pages_per_sec": throughput,
-            "peak_vram_gib": _get_peak_vram_gib(),
+            "peak_vram_gib": self.measure_peak_vram_gib(),
+            "vram_measurement": self.vram_measurement_method(),
             "latency_benchmark": latency_bench,
             "overall_metrics": overall,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),

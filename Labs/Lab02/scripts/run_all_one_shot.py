@@ -48,6 +48,12 @@ CORE_PKGS = [
     "tqdm>=4.66.0",
 ]
 
+# Surya >= 0.20 became a thin client that needs Docker/Podman + NVIDIA Container Toolkit to
+# spawn its own vLLM server (unavailable inside molab) and returns `.blocks` instead of
+# `.text_lines`. 0.17.1 is the last release with the local PyTorch
+# FoundationPredictor/DetectionPredictor/RecognitionPredictor API used by surya_runner.py.
+SURYA_PKGS = ["surya-ocr==0.17.1", "transformers>=4.56.1,<5"]
+
 
 def _run_cmd(
     cmd: List[str],
@@ -67,12 +73,29 @@ def _venv_python(venv_dir: Path) -> Path:
     return venv_dir / "bin" / "python"
 
 
-def _pip_install(venv_dir: Path, pkgs: List[str], extra_args: Optional[List[str]] = None) -> None:
+def _pip_install(
+    venv_dir: Path,
+    pkgs: List[str],
+    extra_args: Optional[List[str]] = None,
+    torch_backend_auto: bool = False,
+) -> None:
+    """Install packages into an isolated venv (uv when available, pip otherwise).
+
+    torch_backend_auto=True lets uv pick the PyTorch wheel matching the installed NVIDIA
+    driver (the install method recommended by vLLM, important on Blackwell GPUs such as the
+    RTX Pro 6000). Older uv builds without --torch-backend fall back to a plain install.
+    """
     uv = _find_uv()
     py = str(_venv_python(venv_dir))
     extra = extra_args or []
     if uv:
         cmd = [uv, "pip", "install", "--python", py, *extra, *pkgs]
+        if torch_backend_auto:
+            try:
+                _run_cmd([*cmd[:3], "--torch-backend", "auto", *cmd[3:]], check=True)
+                return
+            except subprocess.CalledProcessError:
+                print("[WARN] uv --torch-backend auto failed; retrying plain install...", flush=True)
     else:
         cmd = [py, "-m", "pip", "install", "-q", *extra, *pkgs]
     _run_cmd(cmd, check=True)
@@ -114,6 +137,7 @@ def ensure_env_vllm(envs_root: Path) -> Path:
                 "openai>=1.40.0",
                 "pytesseract>=0.3.13",
             ],
+            torch_backend_auto=True,
         )
         marker.write_text("ok\n", encoding="utf-8")
     return py
@@ -147,23 +171,41 @@ def ensure_env_paddle(envs_root: Path) -> Path:
 
 def ensure_env_surya(envs_root: Path) -> Path:
     venv_dir = envs_root / "env_surya"
-    marker = venv_dir / ".ready_surya"
+    # Versioned marker: forces a reinstall over envs created with an unpinned surya-ocr
+    marker = venv_dir / ".ready_surya_0171"
     py = _ensure_venv(venv_dir)
     if not marker.exists():
-        print("\n=== Setting up isolated env_surya (Surya OCR) ===", flush=True)
-        _pip_install(venv_dir, CORE_PKGS + ["surya-ocr>=0.13.0"])
+        print("\n=== Setting up isolated env_surya (Surya OCR 0.17.1, local PyTorch) ===", flush=True)
+        _pip_install(venv_dir, CORE_PKGS + SURYA_PKGS, torch_backend_auto=True)
         marker.write_text("ok\n", encoding="utf-8")
     return py
 
 
-def ensure_tesseract_binary() -> None:
+def ensure_tesseract_binary() -> bool:
+    """Install the Tesseract 5 binary via apt-get (as root, or via passwordless sudo)."""
     if shutil.which("tesseract") is not None:
-        return
+        return True
     print("[SETUP] Installing tesseract-ocr system package...", flush=True)
-    subprocess.run(
-        ["bash", "-lc", "apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-eng"],
-        check=False,
+    for prefix in ("", "sudo -n "):
+        if prefix and shutil.which("sudo") is None:
+            continue
+        subprocess.run(
+            [
+                "bash",
+                "-lc",
+                f"{prefix}apt-get update -qq && "
+                f"{prefix}env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tesseract-ocr tesseract-ocr-eng",
+            ],
+            check=False,
+        )
+        if shutil.which("tesseract") is not None:
+            return True
+    print(
+        "[WARN] Could not install tesseract-ocr (no root / passwordless sudo). "
+        "The 'tesseract' model will be skipped; all other models still run.",
+        flush=True,
     )
+    return False
 
 
 def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) -> None:
@@ -197,6 +239,17 @@ def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) ->
         print(f"[WARN] HF restore skipped (non-fatal): {exc!r}", flush=True)
 
 
+def _print_log_tail(log_path: Path, n_lines: int = 40) -> None:
+    try:
+        lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        print(f"----- last {min(n_lines, len(lines))} lines of {log_path} -----", flush=True)
+        for line in lines[-n_lines:]:
+            print(line, flush=True)
+        print("-" * 60, flush=True)
+    except Exception:
+        pass
+
+
 def _start_vllm_server_for_paddle_vl(
     vllm_py: Path, port: int = 8123, env: Optional[dict] = None
 ) -> Optional[subprocess.Popen]:
@@ -222,10 +275,12 @@ def _start_vllm_server_for_paddle_vl(
     log_fh = log_path.open("w", encoding="utf-8")
     proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT, env=env)
     health_url = f"http://127.0.0.1:{port}/health"
-    deadline = time.time() + 240
+    # First launch downloads ~2 GB of weights and captures CUDA graphs: allow up to 15 min.
+    deadline = time.time() + 900
     while time.time() < deadline:
         if proc.poll() is not None:
             print(f"[WARN] vLLM server exited early ({proc.returncode}); will use native PaddleOCRVL.", flush=True)
+            _print_log_tail(log_path)
             return None
         try:
             with urllib.request.urlopen(health_url, timeout=3) as resp:
@@ -235,7 +290,12 @@ def _start_vllm_server_for_paddle_vl(
         except Exception:
             time.sleep(3)
     print("[WARN] vLLM server startup timed out; terminating and falling back to native PaddleOCRVL.", flush=True)
+    _print_log_tail(log_path)
     proc.terminate()
+    try:
+        proc.wait(timeout=30)
+    except Exception:
+        proc.kill()
     return None
 
 
@@ -266,6 +326,9 @@ def package_final_bundle(
                 # Skip redundant per-model .zip archives to keep the master bundle compact
                 if p.suffix.lower() == ".zip":
                     continue
+                # Same rows as per_image_results.jsonl (which analysis reads): halves the bundle
+                if p.name == "per_image_results.csv":
+                    continue
                 arcname = f"{rel_prefix}/{p.relative_to(base)}"
                 zf.write(p, arcname=arcname)
 
@@ -276,7 +339,7 @@ def package_final_bundle(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run all 8 OPRB models end-to-end in isolated uv venvs.")
-    parser.add_argument("--models", nargs="+", default=DEFAULT_MODEL_SEQUENCE)
+    parser.add_argument("--models", nargs="+", default=DEFAULT_MODEL_SEQUENCE, choices=DEFAULT_MODEL_SEQUENCE)
     parser.add_argument("--data-root", type=Path, default=Path("/tmp/oprb_test"))
     parser.add_argument("--envs-root", type=Path, default=Path("/tmp/oprb_envs"))
     parser.add_argument("--output-root", type=Path, default=ROOT / "results")
@@ -340,7 +403,18 @@ def main() -> None:
     restore_hf_checkpoints(args.hf_backup_repo, args.output_root)
 
     # 1. Core + vLLM environment (also runs prepare_dataset, tesseract, analyze_results)
-    py_vllm = ensure_env_vllm(args.envs_root)
+    t_env = time.perf_counter()
+    try:
+        py_vllm = ensure_env_vllm(args.envs_root)
+    except Exception as exc:
+        status_log["steps"]["env_vllm"] = {"status": "failed", "error": repr(exc)}
+        _save_status()
+        raise
+    status_log["steps"]["env_vllm"] = {
+        "status": "ok",
+        "elapsed_min": round((time.perf_counter() - t_env) / 60.0, 2),
+    }
+    _save_status()
 
     # 2. Step 0: Download OPRB test set & compute Dataset Statistics + latency_subset.json
     print("\n================ STEP 0: OPRB DATASET & STATS ================", flush=True)
@@ -357,29 +431,54 @@ def main() -> None:
         "--latency-subset-size",
         str(args.latency_subset_size),
     ]
-    _run_cmd(prep_cmd, env=base_env, check=True)
+    try:
+        _run_cmd(prep_cmd, env=base_env, check=True)
+    except Exception as exc:
+        status_log["steps"]["prepare_dataset"] = {"status": "failed", "error": repr(exc)}
+        _save_status()
+        raise
     status_log["steps"]["prepare_dataset"] = {
         "status": "ok",
         "elapsed_min": round((time.perf_counter() - t0) / 60.0, 2),
     }
     _save_status()
 
-    # Lazy env creation only for environments actually needed by selected models
+    # Lazy env creation only for environments actually needed by selected models.
+    # A failed optional env (paddle / surya) or a missing tesseract binary only skips the
+    # affected models instead of aborting the whole unattended 8-model run.
     env_pythons: Dict[str, Path] = {"vllm": py_vllm}
-    if any(model_env_map[m] == "paddle" for m in args.models):
-        env_pythons["paddle"] = ensure_env_paddle(args.envs_root)
-    if any(model_env_map[m] == "surya" for m in args.models):
-        env_pythons["surya"] = ensure_env_surya(args.envs_root)
+    env_errors: Dict[str, str] = {}
+    for group, setup_fn in (("paddle", ensure_env_paddle), ("surya", ensure_env_surya)):
+        if not any(model_env_map[m] == group for m in args.models):
+            continue
+        t_env = time.perf_counter()
+        try:
+            env_pythons[group] = setup_fn(args.envs_root)
+            status_log["steps"][f"env_{group}"] = {
+                "status": "ok",
+                "elapsed_min": round((time.perf_counter() - t_env) / 60.0, 2),
+            }
+        except Exception as exc:
+            env_errors[group] = repr(exc)
+            print(f"[FAILED] env_{group} setup failed ({exc!r}); its models will be skipped.", flush=True)
+            status_log["steps"][f"env_{group}"] = {"status": "failed", "error": repr(exc)}
+        _save_status()
+    tesseract_ok = True
     if "tesseract" in args.models:
-        ensure_tesseract_binary()
+        tesseract_ok = ensure_tesseract_binary()
 
     # 3. Run every model sequentially in its own isolated subprocess
     for idx, model_key in enumerate(args.models, start=1):
         print(f"\n================ [{idx}/{len(args.models)}] MODEL: {model_key} ================", flush=True)
         t_m = time.perf_counter()
-        py_exec = env_pythons[model_env_map[model_key]]
         server_proc = None
         try:
+            env_group = model_env_map[model_key]
+            if env_group not in env_pythons:
+                raise RuntimeError(f"env_{env_group} unavailable: {env_errors.get(env_group, 'setup failed')}")
+            if model_key == "tesseract" and not tesseract_ok:
+                raise RuntimeError("tesseract binary not installed (apt-get / sudo unavailable)")
+            py_exec = env_pythons[env_group]
             cmd = [
                 str(py_exec),
                 str(ROOT / "scripts" / "run_model.py"),

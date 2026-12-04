@@ -8,8 +8,9 @@
 #   "numpy>=1.26.0",
 #   "Pillow>=10.0.0",
 #   "tqdm>=4.66.0",
-#   "torch>=2.4.0",
-#   "surya-ocr>=0.13.0",
+#   "torch>=2.7.0",
+#   "transformers>=4.56.1,<5",
+#   "surya-ocr==0.17.1",
 # ]
 # ///
 

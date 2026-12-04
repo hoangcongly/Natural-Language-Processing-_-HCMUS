@@ -100,8 +100,8 @@ Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pag
 \section{Model Descriptions}
 All eight models are evaluated strictly zero-shot using public pretrained weights (no fine-tuning on OPRB), grouped into three paradigms (Table~\ref{tab:models}):
 \begin{itemize}
-  \item \textbf{Modular OCR Models:} \textbf{Tesseract 5}~\cite{smith2007tesseract} (classical LSTM baseline, CPU), \textbf{PaddleOCR PP-OCRv5}~\cite{cui2025paddleocr} (lightweight 2-stage detection+recognition), and \textbf{Surya OCR} (Transformer-based line recognition with reading-order modeling).
-  \item \textbf{Specialized OCR-VLMs ($\le 3\text{B}$):} \textbf{PaddleOCR-VL-1.6} (0.9B VLM paired with \texttt{PP-DocLayoutV3} polygonal layout parsing), \textbf{GLM-OCR} (0.9B CogViT+GLM decoder), and \textbf{DeepSeek-OCR-2} (3B MoE end-to-end full-page OCR with Visual Causal Flow and N-gram repetition control).
+  \item \textbf{Modular OCR Models:} \textbf{Tesseract 5}~\cite{smith2007tesseract} (classical LSTM baseline, CPU), \textbf{PaddleOCR PP-OCRv5}~\cite{cui2025paddleocr} (lightweight 2-stage detection+recognition), and \textbf{Surya OCR} v0.17 (Transformer-based text-line detection and recognition).
+  \item \textbf{Specialized OCR-VLMs ($\le 3\text{B}$):} \textbf{PaddleOCR-VL-1.6} (0.9B VLM paired with \texttt{PP-DocLayoutV3} polygonal layout parsing), \textbf{GLM-OCR} (0.9B CogViT+GLM decoder), and \textbf{DeepSeek-OCR-2} (3B MoE end-to-end full-page OCR with Visual Causal Flow, queried in its plain-text \texttt{Free OCR} mode).
   \item \textbf{General Lightweight VLMs ($\le 4\text{B}$):} \textbf{Qwen2.5-VL-3B-Instruct} (3B reference baseline from the assignment notebook) and \textbf{Qwen3-VL-4B-Instruct} (4B next-generation VLM with DeepStack feature fusion), both prompted identically to transcribe visible text verbatim without inventing unreadable tokens.
 \end{itemize}
 
@@ -118,7 +118,7 @@ All eight models are evaluated strictly zero-shot using public pretrained weight
 Model & Paradigm & Prec. & Max Tok. & Params \\
 \midrule
 Tesseract-5 & Classical LSTM OCR & FP32 & -- & $\sim$15M \\
-PP-OCRv5 & 2-Stage Modular OCR & FP16 & -- & $\sim$45M \\
+PP-OCRv5 & 2-Stage Modular OCR & FP32 & -- & $\sim$45M \\
 Surya-OCR & Transformer OCR & BF16 & -- & $\sim$650M \\
 \midrule
 PaddleOCR-VL-1.6 & Layout + Micro-VLM & BF16 & 4,096 & 0.9B \\
@@ -132,12 +132,13 @@ Qwen3-VL-4B & General VLM (Gen-3) & BF16 & 2,048 & 4.0B \\
 }
 \end{table}
 
-\textbf{Evaluation Protocol.} Following the reference notebook, GT transcripts join column-0 DocBank tokens with NFKC normalization, whitespace collapse, and casefolding. We report macro-averaged per-page \textbf{CER}, \textbf{WER}, order-insensitive bag-of-words \textbf{Token Precision/Recall/F1}, and \textbf{Inference Time}. Because specialized OCR-VLMs natively output Markdown/HTML markup while DocBank GT is plain text, we report both \emph{strict raw} scores and a \emph{Plain-Text} track applying identical markup stripping to all models. All GPU models run on an NVIDIA RTX Pro 6000 (96\,GB) in BF16; standardized single-image latency ($\text{batch}=1$, warm-up=3, CUDA-synchronized) and peak VRAM are measured on an identical 300-page stratified subset.
+\textbf{Evaluation Protocol.} Following the reference notebook, GT transcripts join column-0 DocBank tokens with NFKC normalization, whitespace collapse, and casefolding. We report macro-averaged per-page \textbf{CER}, \textbf{WER}, order-insensitive bag-of-words \textbf{Token Precision/Recall/F1}, and \textbf{Inference Time}. Because specialized OCR-VLMs natively output Markdown/HTML markup while DocBank GT is plain text, we report both \emph{strict raw} scores and a \emph{Plain-Text} track applying identical markup stripping to all models. All GPU models run on a single NVIDIA RTX Pro 6000 (96\,GB), VLMs in BF16; standardized single-image latency ($\text{batch}=1$, warm-up=3, CUDA-synchronized) is measured on an identical 300-page stratified subset. Because vLLM pre-allocates a fixed KV-cache pool, memory cost is characterized by parameter count and weight size rather than reserved VRAM.
 
 % =============================================================================
 % 4. EXPERIMENTAL RESULTS
 % =============================================================================
 \section{Experimental Results}
+% Every number needed for the [TODO] paragraphs below is listed in results/analysis/report_facts.md
 
 % Auto-generated main table spanning 2 columns on Page 2
 \IfFileExists{generated/table_main.tex}{\input{generated/table_main.tex}}{%
@@ -217,11 +218,11 @@ Figure~\ref{fig:qualitative} and the excerpts below present representative succe
 % 5. CONCLUSION
 % =============================================================================
 \section{Conclusion}
-Evaluating eight lightweight models ($\le 4\text{B}$) across all 9,000 OPRB test pages demonstrates that \textbf{specialized sub-billion to 3B OCR-VLMs} achieve the strongest balance of accuracy, occlusion resilience, and efficiency, outperforming both traditional OCR pipelines and larger general-purpose VLMs on degraded academic pages. Based on our experimental results, we recommend:
+Evaluating eight lightweight models ($\le 4\text{B}$) across all 9,000 OPRB test pages shows that \textit{[TODO: one-sentence verdict grounded in Table~\ref{tab:main_results} and \texttt{report\_facts.md}: which family wins on accuracy, which on occlusion robustness, which on speed]}. Based on our experimental results, we recommend:
 \begin{itemize}
   \item \textbf{Best Overall Accuracy \& Occlusion Robustness:} \textit{[TODO: Name top-scoring model from Table~\ref{tab:main_results}]}, excelling on see-through and multi-column layouts.
   \item \textbf{Best Accuracy--Efficiency Trade-off:} \textit{[TODO: Name top Pareto 0.9B OCR-VLM]}, delivering near-top accuracy at a fraction of 3B--4B VLM compute.
-  \item \textbf{Fastest / Zero-Hallucination Production Baseline:} \textbf{PP-OCRv5}, ideal when strict verbatim grounding and minimal latency outweigh partial-occlusion recovery.
+  \item \textbf{Fastest Production Baseline:} \textit{[TODO: fastest model with acceptable accuracy on the Pareto frontier of Fig.~\ref{fig:pareto}]}, ideal when strict verbatim grounding and minimal latency outweigh partial-occlusion recovery.
 \end{itemize}
 \textbf{Limitations.} DocBank annotation order approximates natural reading order on complex multi-column and equation-dense pages, inflating WER relative to bag-of-words F1; moreover, scoring against clean-page GT inherently penalizes models that faithfully refuse to guess fully whitened text.
 
