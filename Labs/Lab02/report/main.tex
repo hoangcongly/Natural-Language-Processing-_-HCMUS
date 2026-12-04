@@ -53,7 +53,7 @@
 \section{Introduction}
 Optical Character Recognition (OCR) on real-world archival and scanned scientific documents frequently degrades under physical artifacts such as ink blotches, scribbles, stamps, dust, burn marks, and correction fluid. While classical modular OCR engines detect and recognize text lines locally without language-level hallucination, recent compact Vision-Language Models (VLMs) and specialized sub-billion to 4B-parameter OCR-VLMs leverage global layout understanding and semantic priors to recover text across multi-column academic pages.
 
-In this study, we conduct a strictly zero-shot comparative benchmark of \textbf{eight lightweight pretrained models} ($\le 4\text{B}$ parameters) spanning three architectural paradigms---modular OCR pipelines, specialized OCR-VLMs, and general-purpose lightweight VLMs---on the complete \textbf{OPRB} (Occluded Pages Restoration Benchmark) test split (9,000 pages)~\cite{purkayastha2026docrevive}. We systematically investigate: (i) overall recognition accuracy and text-region vs.\ non-text-region sensitivity, (ii) robustness across six occlusion types grouped into three optical mechanisms and four area densities, (iii) formatting and reading-order effects separating raw metrics from content recognition, and (iv) the accuracy--size--latency Pareto frontier on unified GPU hardware.
+In this study, we conduct a strictly zero-shot comparative benchmark of \textbf{eight lightweight pretrained models} ($\le 4\text{B}$ parameters) spanning three architectural paradigms---modular OCR pipelines, specialized OCR-VLMs, and general-purpose lightweight VLMs---on the complete \textbf{OPRB} (Occluded Pages Restoration Benchmark) test split (9,000 pages)~\cite{purkayastha2026docrevive}. We systematically investigate: (i) overall recognition accuracy and text-region vs.\ non-text-region sensitivity, (ii) robustness across six occlusion types grouped into three optical mechanisms and three area densities, (iii) formatting and reading-order effects separating raw metrics from content recognition, and (iv) the accuracy--size--latency Pareto frontier on unified GPU hardware.
 
 % =============================================================================
 % 2. DATASET STATISTICS
@@ -74,14 +74,14 @@ Property & Value \\
 \midrule
 Total test pages (text / non-text) & 9,000 (6,000 / 3,000) \\
 Occlusion types (3 optical groups) & 6 (See-Through, Dark, Light) \\
-Occlusion density levels & 4 (0.5\%, 1.0\%, 2.0\%, 3.0\%) \\
+Occlusion density levels & 3 (0.5\%, 1.0\%, 2.0\%) \\
 GT tokens / page & \textit{[Run prepare\_dataset.py]} \\
 \bottomrule
 \end{tabular}
 \end{table}
 }
 
-Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pages (6,000) apply occlusions directly over text blocks (\texttt{text}), whereas 3,000 apply artifacts to non-text regions such as figures or margins (\texttt{nontext}), forming a controlled baseline for visual distraction. Following OPRB metadata, the six artifact types partition into three optical regimes: \textbf{See-Through} (\texttt{Through\_Stamp}, \texttt{Through\_Dust}; semi-transparent where faint strokes remain visible), \textbf{Dark Opaque} (\texttt{Black\_Ink}, \texttt{Black\_Scribble}; high-contrast black strokes that can trigger false detections), and \textbf{Light Opaque} (\texttt{White\_Whitener}, \texttt{White\_Burnt}; complete erasure of strokes), each evaluated at four area densities (0.5\%, 1.0\%, 2.0\%, 3.0\%). Figure~\ref{fig:occlusions} illustrates representative occluded pages.
+Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pages (6,000) apply occlusions directly over text blocks (\texttt{text}), whereas 3,000 apply artifacts to non-text regions such as figures or margins (\texttt{nontext}), forming a controlled baseline for visual distraction. Following OPRB metadata, the six artifact types partition into three optical regimes: \textbf{See-Through} (\texttt{Through\_Stamp}, \texttt{Through\_Dust}; semi-transparent where faint strokes remain visible), \textbf{Dark Opaque} (\texttt{Black\_Ink}, \texttt{Sim}---the test split's synthetic scribbles; high-contrast strokes that can trigger false detections), and \textbf{Light Opaque} (\texttt{White\_Whitener}, \texttt{White\_Burnt}; complete erasure of strokes). Four types are rendered at three area densities (0.5\%, 1.0\%, 2.0\%); \texttt{Sim} and \texttt{Through\_Stamp} file names carry no density label. Figure~\ref{fig:occlusions} illustrates representative occluded pages.
 
 \begin{figure}[t]
   \centering
@@ -132,7 +132,7 @@ Qwen3-VL-4B & General VLM (Gen-3) & BF16 & 2,048 & 4.0B \\
 }
 \end{table}
 
-\textbf{Evaluation Protocol.} Following the reference notebook, GT transcripts join column-0 DocBank tokens with NFKC normalization, whitespace collapse, and casefolding. We report macro-averaged per-page \textbf{CER}, \textbf{WER}, order-insensitive bag-of-words \textbf{Token Precision/Recall/F1}, and \textbf{Inference Time}. Because specialized OCR-VLMs natively output Markdown/HTML markup while DocBank GT is plain text, we report both \emph{strict raw} scores and a \emph{Plain-Text} track applying identical markup stripping to all models. All GPU models run on a single NVIDIA RTX Pro 6000 (96\,GB), VLMs in BF16; standardized single-image latency ($\text{batch}=1$, warm-up=3, CUDA-synchronized) is measured on an identical 300-page stratified subset. Because vLLM pre-allocates a fixed KV-cache pool, memory cost is characterized by parameter count and weight size rather than reserved VRAM.
+\textbf{Evaluation Protocol.} Following the reference notebook, GT transcripts join column-0 DocBank tokens with NFKC normalization, whitespace collapse, and casefolding (OPRB test GT rows have 10 tab-separated columns, so we relax the notebook's 11-column filter that would otherwise discard every row). We report macro-averaged per-page \textbf{CER}, \textbf{WER}, order-insensitive bag-of-words \textbf{Token Precision/Recall/F1}, and \textbf{Inference Time}. Because specialized OCR-VLMs natively output Markdown/HTML markup while DocBank GT is plain text, we report both \emph{strict raw} scores and a \emph{Plain-Text} track applying identical markup stripping to all models. All GPU models run on a single NVIDIA RTX Pro 6000 (96\,GB), VLMs in BF16; standardized single-image latency ($\text{batch}=1$, warm-up=3, CUDA-synchronized) is measured on an identical 300-page stratified subset. Because vLLM pre-allocates a fixed KV-cache pool, memory cost is characterized by parameter count and weight size rather than reserved VRAM.
 
 % =============================================================================
 % 4. EXPERIMENTAL RESULTS
@@ -166,9 +166,9 @@ Comparing \texttt{text}-region versus \texttt{nontext}-region occlusions ($\Delt
 Figure~\ref{fig:robustness} disaggregates \texttt{text}-region performance by optical occlusion regime and area density.
 \begin{itemize}
   \item \textbf{See-Through (\texttt{Through\_Stamp}, \texttt{Through\_Dust}):} \textit{[TODO: Discuss how VLM/OCR-VLM visual encoders read through semi-transparent stamps and dust markedly better than classical binarization/LSTM OCR.]}
-  \item \textbf{Dark Opaque (\texttt{Black\_Ink}, \texttt{Black\_Scribble}):} \textit{[TODO: Highlight precision drops in modular OCR detectors misclassifying scribbles/ink edges as spurious characters versus cleaner rejection by layout-aware OCR-VLMs.]}
+  \item \textbf{Dark Opaque (\texttt{Black\_Ink}, \texttt{Sim}):} \textit{[TODO: Highlight precision drops in modular OCR detectors misclassifying scribbles/ink edges as spurious characters versus cleaner rejection by layout-aware OCR-VLMs.]}
   \item \textbf{Light Opaque (\texttt{White\_Whitener}, \texttt{White\_Burnt}):} \textit{[TODO: Explain why completely erased strokes create a hard recall ceiling; contrast faithful non-invention in prompted general VLMs vs.\ occasional contextual inference or hallucination.]}
-  \item \textbf{Density Scaling (0.5\% $\rightarrow$ 3.0\%):} \textit{[TODO: Summarize the slope of degradation curves in Fig.~\ref{fig:robustness}(b) and note truncation/repetition rates on heavily degraded pages.]}
+  \item \textbf{Density Scaling (0.5\% $\rightarrow$ 2.0\%):} \textit{[TODO: Summarize the slope of degradation curves in Fig.~\ref{fig:robustness}(b) and note truncation/repetition rates on heavily degraded pages.]}
 \end{itemize}
 
 \begin{figure*}[t]
@@ -178,7 +178,7 @@ Figure~\ref{fig:robustness} disaggregates \texttt{text}-region performance by op
   }{%
     \fbox{\parbox{0.96\linewidth}{\centering\scriptsize\vspace{1.5cm}Run \texttt{scripts/analyze\_results.py} to generate \texttt{figures/fig\_robustness\_combined.pdf}.\vspace{1.5cm}}}%
   }
-  \caption{Robustness on OPRB \texttt{text}-region occlusions: (a) heatmap across the six occlusion types grouped into See-Through, Dark Opaque, and Light Opaque regimes; (b) degradation curves across four occlusion area densities (0.5\%--3.0\%).}
+  \caption{Robustness on OPRB \texttt{text}-region occlusions: (a) heatmap across the six occlusion types grouped into See-Through, Dark Opaque, and Light Opaque regimes; (b) degradation curves across three occlusion area densities (0.5\%--2.0\%; \texttt{Sim}/\texttt{Through\_Stamp} have no density label).}
   \label{fig:robustness}
 \end{figure*}
 
@@ -210,7 +210,7 @@ Figure~\ref{fig:qualitative} and the excerpts below present representative succe
 \end{figure}
 \begin{itemize}
   \item \textbf{Case 1 -- See-Through Recovery (\texttt{Through\_Stamp}):} \textit{[TODO: Insert short GT vs.\ Tesseract/PP-OCRv5 vs.\ top OCR-VLM snippet from \texttt{qualitative\_candidates.json}. Explain how global visual attention recovers faint words under semi-transparent stamps.]}
-  \item \textbf{Case 2 -- Dark Scribble Spurious Noise (\texttt{Black\_Scribble}):} \textit{[TODO: Show modular OCR inserting garbage symbols while layout-aware OCR-VLM / Qwen3-VL filters out strokes cleanly.]}
+  \item \textbf{Case 2 -- Dark Scribble Spurious Noise (\texttt{Sim}):} \textit{[TODO: Show modular OCR inserting garbage symbols while layout-aware OCR-VLM / Qwen3-VL filters out strokes cleanly.]}
   \item \textbf{Case 3 -- Complete Erasure \& Failure Mode (\texttt{White\_Whitener} / Repetition):} \textit{[TODO: Show opaque whitener erasing formulas/numbers (unrecoverable visually) plus one failure case of multi-column reading-order drift or autoregressive truncation.]}
 \end{itemize}
 

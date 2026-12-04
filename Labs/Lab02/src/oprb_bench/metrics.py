@@ -28,13 +28,20 @@ _RE_TABLE_PIPE = re.compile(r"\|")
 _RE_WS = re.compile(r"\s+")
 
 
+# OPRB test GT rows have 10 tab-separated columns (verified on all 9,000 test files):
+#   token, x0, y0, x1, y1, R, G, B, font, label
+# The reference notebook required >= 11 columns, which silently drops EVERY row of the OPRB
+# test GT (empty transcript -> every page fails). We keep its token logic but accept 10.
+_GT_MIN_FIELDS = 10
+
+
 def read_gt_tokens(gt_path: str) -> List[str]:
-    """Read OPRB/DocBank GT tokens from field 0 (exact logic from instructor notebook)."""
+    """Read OPRB/DocBank GT tokens from field 0 (reference-notebook logic, 10-column rows)."""
     tokens: List[str] = []
     with open(gt_path, "r", encoding="utf-8-sig", errors="replace") as file:
         for line in file:
             fields = line.rstrip("\r\n").split("\t")
-            if len(fields) >= 11 and fields[0].strip():
+            if len(fields) >= _GT_MIN_FIELDS and fields[0].strip():
                 tokens.append(fields[0].strip())
     return tokens
 
@@ -45,12 +52,13 @@ def read_gt_records(gt_path: str) -> List[Dict[str, str]]:
     with open(gt_path, "r", encoding="utf-8-sig", errors="replace") as file:
         for line in file:
             fields = line.rstrip("\r\n").split("\t")
-            if len(fields) >= 11 and fields[0].strip():
+            if len(fields) >= _GT_MIN_FIELDS and fields[0].strip():
                 records.append(
                     {
                         "token": fields[0].strip(),
-                        "font": fields[9].strip() if len(fields) > 9 else "",
-                        "category": fields[10].strip() if len(fields) > 10 else "",
+                        # font / label are always the last two columns
+                        "font": fields[-2].strip(),
+                        "category": fields[-1].strip(),
                     }
                 )
     return records

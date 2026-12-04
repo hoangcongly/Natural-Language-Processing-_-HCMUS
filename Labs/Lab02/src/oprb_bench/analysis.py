@@ -30,7 +30,7 @@ OCCLUSION_TYPE_ORDER = [
     "Through_Stamp",
     "Through_Dust",
     "Black_Ink",
-    "Black_Scribble",
+    "Sim",
     "White_Whitener",
     "White_Burnt",
 ]
@@ -342,10 +342,8 @@ def plot_robustness_combined(
     cbar.ax.tick_params(labelsize=7.2)
 
     # Panel (b): Density degradation curves (0.5% -> 3.0%)
+    # Only real area densities: Sim / Through_Stamp pages ("n/a") have no density label
     dens_present = [d for d in DENSITY_LABEL_ORDER if d in set(text_dens["density"])]
-    for d in sorted(set(text_dens["density"])):
-        if d not in dens_present:
-            dens_present.append(d)
 
     x_pos = np.arange(len(dens_present))
     linestyles = ["-", "--", "-.", ":"]
@@ -606,6 +604,11 @@ def generate_latex_tables(
         img = dataset_stats.get("image_dimensions", {})
         eq_pct = dataset_stats.get("pages_with_equation_pct", 0.0)
         tb_pct = dataset_stats.get("pages_with_table_pct", 0.0)
+        n_types = len(dataset_stats.get("occlusion_type_counts", {})) or 6
+        dens_counts = dataset_stats.get("occlusion_density_counts", {})
+        dens_levels = [d for d in DENSITY_LABEL_ORDER if d in dens_counts]
+        dens_str = ", ".join(d.replace("%", "\\%") for d in dens_levels)
+        n_no_dens = int(sum(v for k, v in dens_counts.items() if k not in dens_levels))
         ds_lines = [
             r"\begin{table}[t]",
             r"\centering",
@@ -618,8 +621,8 @@ def generate_latex_tables(
             r"Property & Value \\",
             r"\midrule",
             f"Total test pages (text / non-text) & {dataset_stats.get('total_pages', 9000):,} ({cat_counts.get('text', 6000):,} / {cat_counts.get('nontext', 3000):,}) \\\\",
-            r"Occlusion types (3 optical groups) & 6 (See-Through, Dark, Light) \\",
-            r"Occlusion density levels & 4 (0.5\%, 1.0\%, 2.0\%, 3.0\%) \\",
+            f"Occlusion types (3 optical groups) & {n_types} (See-Through, Dark, Light) \\\\",
+            f"Occlusion density levels & {len(dens_levels)} ({dens_str}); {n_no_dens:,} pages unlabeled \\\\",
             f"GT tokens / page (mean $\\pm$ std) & {tok.get('mean', 0):.1f} $\\pm$ {tok.get('std', 0):.1f} (med. {tok.get('median', 0):.0f}) \\\\",
             f"Pages containing equations / tables & {eq_pct:.1f}\\% / {tb_pct:.1f}\\% \\\\",
             f"Median image resolution (W $\\times$ H) & {img.get('width_median', 0)} $\\times$ {img.get('height_median', 0)} px \\\\",

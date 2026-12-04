@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 import tarfile
 from collections import Counter, defaultdict
@@ -18,6 +19,7 @@ from tqdm.auto import tqdm
 from .config import (
     DENSITY_LABEL_MAP,
     EXPECTED_COUNTS,
+    NO_DENSITY_LABEL,
     OCCLUSION_GROUP_MAP,
     OPRB_CATEGORIES,
     OPRB_REPO_ID,
@@ -78,11 +80,19 @@ def download_oprb_test(
     return data_root
 
 
+_DENSITY_RE = re.compile(r"^\d+p\d+pct$")
+STATS_VERSION = 2  # bump whenever parsing/statistics change, so stale dataset_stats.json is rebuilt
+
+
 def parse_occlusion_metadata(stem: str) -> Dict[str, str]:
-    """Parse OPRB filename: OcclusionType__density__batchId.tar_arXivId..."""
+    """Parse OPRB filename: OcclusionType__density__batchId.tar_arXivId...
+
+    `Sim__<batch>...` and `Through_Stamp__<batch>...` test files have no density segment;
+    they get density "n/a" instead of the paper id being mistaken for a density.
+    """
     parts = stem.split("__", 2)
     occ_type = parts[0] if parts else "unknown"
-    raw_density = parts[1] if len(parts) > 1 else "unknown"
+    raw_density = parts[1] if (len(parts) > 2 and _DENSITY_RE.match(parts[1])) else NO_DENSITY_LABEL
     occ_group = OCCLUSION_GROUP_MAP.get(occ_type, "Other")
     density_label = DENSITY_LABEL_MAP.get(raw_density, raw_density)
     return {
@@ -228,6 +238,7 @@ def compute_dataset_statistics(
     type_x_density = pd.crosstab(df["occlusion_type"], df["occlusion_density_label"], margins=True)
 
     stats = {
+        "stats_version": STATS_VERSION,
         "total_pages": int(len(df)),
         "category_counts": df["category"].value_counts().to_dict(),
         "occlusion_group_counts": df["occlusion_group"].value_counts().to_dict(),
@@ -254,6 +265,8 @@ def compute_dataset_statistics(
         "pages_with_equation_pct": float(100.0 * pages_with_equation / max(1, len(df))),
         "pages_with_table": int(pages_with_table),
         "pages_with_table_pct": float(100.0 * pages_with_table / max(1, len(df))),
+        "n_pages_empty_gt": int(sum(1 for n in word_counts if n == 0)),
+        "n_tiny_images_lt_64px": int(sum(1 for w, h in zip(widths, heights) if min(w, h) < 64)),
         "image_dimensions": {
             "width_median": int(np.median(widths)) if widths else 0,
             "height_median": int(np.median(heights)) if heights else 0,
@@ -290,7 +303,7 @@ def render_occlusion_showcase(
         "Through_Stamp",
         "Through_Dust",
         "Black_Ink",
-        "Black_Scribble",
+        "Sim",
         "White_Whitener",
         "White_Burnt",
     ]

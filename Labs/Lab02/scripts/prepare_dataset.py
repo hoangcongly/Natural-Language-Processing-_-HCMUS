@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from oprb_bench.dataset import (
+    STATS_VERSION,
     build_stratified_latency_subset,
     collect_test_pairs,
     compute_dataset_statistics,
@@ -50,7 +51,11 @@ def main() -> None:
     ):
         try:
             prev_lat = json.loads(latency_path.read_text(encoding="utf-8"))
-            if len(prev_lat) == min(args.latency_subset_size, len(pairs)):
+            prev_stats = json.loads(stats_file.read_text(encoding="utf-8"))
+            if (
+                len(prev_lat) == min(args.latency_subset_size, len(pairs))
+                and prev_stats.get("stats_version") == STATS_VERSION
+            ):
                 print(f"[REUSE] Existing dataset_stats.json, latency_subset.json ({len(prev_lat)}), and {grid_path.name}")
                 return
         except Exception:
@@ -75,7 +80,10 @@ def main() -> None:
     stats = compute_dataset_statistics(
         pairs, args.output_dir, inspect_image_dims=not args.skip_image_dims
     )
-    print(json.dumps(stats, indent=2))
+    # Compact console summary (full stats are in dataset_stats.json)
+    print(json.dumps({k: v for k, v in stats.items() if k != "docbank_token_categories"}, indent=2))
+    if stats.get("n_pages_empty_gt"):
+        print(f"[WARN] {stats['n_pages_empty_gt']} pages have an EMPTY ground truth after parsing!")
 
     # 2x3 Occlusion visual grid
     fig_path = render_occlusion_showcase(

@@ -14,12 +14,15 @@ OCCLUSION_GROUP_MAP: Dict[str, str] = {
     "Through_Stamp": "See-Through",
     "Through_Dust": "See-Through",
     "Black_Ink": "Dark Opaque",
-    "Black_Scribble": "Dark Opaque",
+    "Black_Scribble": "Dark Opaque",  # listed in the dataset card, absent from the test split
+    "Sim": "Dark Opaque",  # "Synthetic Scribble" per the OPRB card: the test split's scribble type
     "White_Whitener": "Light Opaque",
     "White_Burnt": "Light Opaque",
 }
 
+# The test split only has 0.5 / 1.0 / 2.0 %; Sim and Through_Stamp file names carry no density
 DENSITY_ORDER: List[str] = ["0p5pct", "1p0pct", "2p0pct", "3p0pct"]
+NO_DENSITY_LABEL = "n/a"
 DENSITY_LABEL_MAP: Dict[str, str] = {
     "0p5pct": "0.5%",
     "0.5pct": "0.5%",

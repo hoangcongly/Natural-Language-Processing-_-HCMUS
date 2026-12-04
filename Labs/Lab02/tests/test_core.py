@@ -48,7 +48,7 @@ def test_dataset_and_analysis_pipeline() -> None:
             "Through_Stamp",
             "Through_Dust",
             "Black_Ink",
-            "Black_Scribble",
+            "Sim",
             "White_Whitener",
             "White_Burnt",
         ]
@@ -61,24 +61,34 @@ def test_dataset_and_analysis_pipeline() -> None:
             (data_root / cat / "gt").mkdir(parents=True, exist_ok=True)
             for ot in occ_types:
                 for d in densities[:2]:
-                    stem = f"{ot}__{d}__batch0.tar_2001.00001.gz_paper_{idx}_ori"
+                    # Real OPRB convention: Sim / Through_Stamp names carry no density segment
+                    stem = (
+                        f"{ot}__1.tar_2001.0000{idx}.gz_paper_{idx}_ori"
+                        if ot in ("Sim", "Through_Stamp")
+                        else f"{ot}__{d}__1.tar_2001.0000{idx}.gz_paper_{idx}_ori"
+                    )
                     Image.new("RGB", (200, 260), color=(245, 245, 245)).save(
                         data_root / cat / "img" / f"{stem}.jpg"
                     )
+                    # Real OPRB GT: 10 tab-separated columns, CRLF line endings
                     gt_lines = [
-                        "Neural\t0\t0\t10\t10\t0\t0\t0\t0\tTimes\tparagraph",
-                        "models\t12\t0\t22\t10\t0\t0\t0\t0\tTimes\tparagraph",
-                        "recover\t24\t0\t34\t10\t0\t0\t0\t0\tTimes\tparagraph",
-                        "x=y+1\t36\t0\t46\t10\t0\t0\t0\t0\tCMR\tequation",
+                        "Neural\t0\t0\t10\t10\t0\t0\t0\tTimes\tparagraph",
+                        "models\t12\t0\t22\t10\t0\t0\t0\tTimes\tparagraph",
+                        "recover\t24\t0\t34\t10\t0\t0\t0\tTimes\tparagraph",
+                        "x=y+1\t36\t0\t46\t10\t0\t0\t0\tCMR\tequation",
                     ]
-                    (data_root / cat / "gt" / f"{stem}.txt").write_text(
-                        "\n".join(gt_lines) + "\n", encoding="utf-8"
+                    (data_root / cat / "gt" / f"{stem}.txt").write_bytes(
+                        ("\r\n".join(gt_lines) + "\r\n").encode("utf-8")
                     )
                     idx += 1
 
-        meta = parse_occlusion_metadata("Black_Scribble__2p0pct__batch1")
+        meta = parse_occlusion_metadata("Black_Ink__2p0pct__1.tar_1401.0001.gz_x_3_ori")
         assert meta["occlusion_group"] == "Dark Opaque"
         assert meta["occlusion_density_label"] == "2.0%"
+        meta = parse_occlusion_metadata("Sim__11.tar_1701.04874.gz_Cu_NaFeAs_Jan2017_6_ori")
+        assert meta["occlusion_type"] == "Sim" and meta["occlusion_group"] == "Dark Opaque"
+        assert meta["occlusion_density_label"] == "n/a"
+        assert parse_occlusion_metadata("Through_Stamp__110.tar_1507.04766.gz_x_1_ori")["occlusion_density_label"] == "n/a"
 
         pairs = collect_test_pairs(data_root)
         assert len(pairs) == 24
@@ -90,6 +100,8 @@ def test_dataset_and_analysis_pipeline() -> None:
         stats = compute_dataset_statistics(pairs, stats_dir)
         assert stats["total_pages"] == 24
         assert stats["pages_with_equation"] == 24
+        assert stats["n_pages_empty_gt"] == 0
+        assert stats["tokens_per_page"]["mean"] == 4.0
 
         grid_pdf = render_occlusion_showcase(pairs, tmp_path / "fig_grid.pdf")
         assert grid_pdf is not None and grid_pdf.exists()

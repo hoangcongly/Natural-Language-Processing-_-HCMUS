@@ -238,19 +238,28 @@ def _(
             text=True,
             errors="replace",
             bufsize=1,
+            start_new_session=True,  # own process group: an interrupt can stop the whole tree
         )
-        for _line in _proc.stdout:
-            _log_fh.write(_line)
-            _log_fh.flush()
-            _s = _line.rstrip()
-            if not _s:
-                continue
-            if _progress_re.search(_s):
-                if _time.time() - _last_progress < 60:
+        try:
+            for _line in _proc.stdout:
+                _log_fh.write(_line)
+                _log_fh.flush()
+                _s = _line.rstrip()
+                if not _s:
                     continue
-                _last_progress = _time.time()
-            print(_s, flush=True)
-        _returncode = _proc.wait()
+                if _progress_re.search(_s):
+                    if _time.time() - _last_progress < 60:
+                        continue
+                    _last_progress = _time.time()
+                print(_s, flush=True)
+            _returncode = _proc.wait()
+        finally:
+            if _proc.poll() is None:
+                # Cell interrupted: stop the orchestrator AND its model/vLLM subprocesses,
+                # otherwise they keep running and collide with the next run.
+                import signal as _signal
+
+                os.killpg(_proc.pid, _signal.SIGTERM)
 
     status_file = results_dir / "run_all_status.json"
     status_data = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
