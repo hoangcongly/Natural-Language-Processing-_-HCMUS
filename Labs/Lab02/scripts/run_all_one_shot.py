@@ -52,7 +52,37 @@ CORE_PKGS = [
 # spawn its own vLLM server (unavailable inside molab) and returns `.blocks` instead of
 # `.text_lines`. 0.17.1 is the last release with the local PyTorch
 # FoundationPredictor/DetectionPredictor/RecognitionPredictor API used by surya_runner.py.
-SURYA_PKGS = ["surya-ocr==0.17.1", "transformers>=4.56.1,<5"]
+# transformers 4.x refuses huggingface_hub >= 1.0 at import time (smoke test: found 2.5.0)
+SURYA_PKGS = ["surya-ocr==0.17.1", "transformers>=4.56.1,<5", "huggingface_hub>=0.34.0,<1.0"]
+
+# Imports surya + transformers exactly like surya_runner.py and prints which huggingface_hub
+# is really picked up (and from where), so a shadowing package is visible in the log.
+_SURYA_IMPORT_CHECK = (
+    "import importlib.metadata as m, huggingface_hub as h; "
+    "print('huggingface_hub', m.version('huggingface-hub'), h.__file__); "
+    "from surya.detection import DetectionPredictor; "
+    "from surya.foundation import FoundationPredictor; "
+    "from surya.recognition import RecognitionPredictor; "
+    "print('surya imports OK')"
+)
+
+
+def verify_surya_env(py: Path) -> List[str]:
+    """Return the interpreter flags that make env_surya import cleanly ([] or ['-I']).
+
+    `-I` (isolated mode) ignores PYTHON* variables, user site-packages and the script dir,
+    which protects the venv from packages leaking in from the notebook's environment.
+    """
+    proc = None
+    for flags in ([], ["-I"]):
+        proc = subprocess.run([str(py), *flags, "-c", _SURYA_IMPORT_CHECK], capture_output=True, text=True)
+        out = (proc.stdout + proc.stderr).strip()
+        print(f"[CHECK] env_surya imports (flags={flags or 'none'}): rc={proc.returncode}", flush=True)
+        print(out[-1500:], flush=True)
+        if proc.returncode == 0:
+            return flags
+    last = ((proc.stderr or proc.stdout).strip().splitlines() or ["unknown error"])[-1]
+    raise RuntimeError(f"env_surya import check failed: {last}")
 
 
 def _run_cmd(
@@ -210,7 +240,7 @@ def ensure_env_paddle(envs_root: Path) -> Path:
 def ensure_env_surya(envs_root: Path) -> Path:
     venv_dir = envs_root / "env_surya"
     # Versioned marker: forces a reinstall over envs created with an unpinned surya-ocr
-    marker = venv_dir / ".ready_surya_0171"
+    marker = venv_dir / ".ready_surya_0171_hub_lt1"
     py = _ensure_venv(venv_dir)
     if not marker.exists():
         print("\n=== Setting up isolated env_surya (Surya OCR 0.17.1, local PyTorch) ===", flush=True)
@@ -501,6 +531,18 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Print execution plan without installing/running.")
     args = parser.parse_args()
 
+    # The notebook's own packages must not leak into the isolated venvs: in the smoke test
+    # env_surya had huggingface_hub 0.36.2 installed yet imported 2.5.0. Drop variables that
+    # inject foreign site-packages for every child process (installers included).
+    leaked = {k: os.environ.pop(k) for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONUSERBASE") if k in os.environ}
+    os.environ["PYTHONNOUSERSITE"] = "1"
+    if leaked:
+        print(
+            "[ENV] Not passing these to the isolated venvs: "
+            + "; ".join(f"{k}={v[:200]}" for k, v in leaked.items()),
+            flush=True,
+        )
+
     # Keep Hugging Face / Paddle / Torch model caches on /tmp scratch disk (molab 1GB workspace limit)
     base_env = os.environ.copy()
     base_env.setdefault("HF_HOME", "/tmp/hf_cache")
@@ -610,13 +652,17 @@ def main() -> None:
     # A failed optional env (paddle / surya) or a missing tesseract binary only skips the
     # affected models instead of aborting the whole unattended 8-model run.
     env_pythons: Dict[str, Path] = {"vllm": py_vllm}
+    env_flags: Dict[str, List[str]] = {}
     env_errors: Dict[str, str] = {}
     for group, setup_fn in (("paddle", ensure_env_paddle), ("surya", ensure_env_surya)):
         if not any(model_env_map[m] == group for m in args.models):
             continue
         t_env = time.perf_counter()
         try:
-            env_pythons[group] = setup_fn(args.envs_root)
+            py_env = setup_fn(args.envs_root)
+            if group == "surya":
+                env_flags["surya"] = verify_surya_env(py_env)
+            env_pythons[group] = py_env  # only after the env is known to work
             status_log["steps"][f"env_{group}"] = {
                 "status": "ok",
                 "elapsed_min": round((time.perf_counter() - t_env) / 60.0, 2),
@@ -644,6 +690,7 @@ def main() -> None:
             py_exec = env_pythons[env_group]
             cmd = [
                 str(py_exec),
+                *env_flags.get(env_group, []),
                 str(ROOT / "scripts" / "run_model.py"),
                 "--model",
                 model_key,
