@@ -1,0 +1,76 @@
+\section{Dữ liệu, tài liệu nguồn và công cụ}
+\label{sec:data}
+
+\subsection{Bộ dữ liệu được phân công}
+Tệp \code{student\_020.json} chứa bốn bản ghi văn bia (Bảng~\ref{tab:dataset}), mỗi bản ghi có một hoặc nhiều mặt (\code{ky\_hieu}). Mỗi mặt tương ứng với một ảnh thác bản cần gán nhãn. Trường \code{source\_file} cho biết văn bia thuộc tập sách nào, dùng để tra PDF khi đối chiếu.
+
+\begin{table}[H]
+\centering\small
+\caption{Bộ dữ liệu \code{student\_020}: bốn văn bia, chín mặt thác bản}
+\label{tab:dataset}
+\begin{tabularx}{\textwidth}{c c X c c}
+\toprule
+Văn bia số & Tập & Tên bia & Niên đại & Các mặt (ảnh) \\
+\midrule
+6  & 1 & Hậu Phật bi kí / Khánh Quang tự 後佛碑記 / 慶光寺 & Phúc Thái 7 (1649) & 08456, 08457 \\
+26 & 2 & Diên Phúc thiền tự / Hậu Phật bi kí 延福禪寺 / 後佛碑記 & Long Đức 4 (1735) & \makecell{12867, 12884,\\ 12885, 12886} \\
+41 & 2 & Hậu Thần bi kí / Vạn đại di phương 后神碑記 / 萬代貽芳 & Cảnh Hưng 15 (1754) & 11508, 11509 \\
+69 & 2 & Bản thôn Hậu Thần bi 本村后神碑 & Cảnh Hưng 36 (1775) & 12231 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ảnh có độ phân giải cao (rộng 3606--3840\,px, cao 4802--8539\,px) và thường gồm cả phần không cần gán nhãn: lề giấy trắng, ghi chú viết tay bằng bút mực, con dấu và nhãn số hiệu của Viện Nghiên cứu Hán Nôm, hoa văn diềm bia. Thư mục ảnh được cấp còn có thêm một tệp \code{crop\_header.jpg} không thuộc danh sách phân công. Tệp này đã được loại khỏi dữ liệu tải lên Kaggle.
+
+\subsection{Tài liệu nguồn PDF và quy ước Phàm lệ}
+\label{sec:phamle}
+Hai tệp PDF là bản trích của Tập~1 (8 trang) và Tập~2 (21 trang). PDF dùng phông nhúng có bảng mã riêng, nên sao chép văn bản từ PDF chỉ cho ra ký tự rác. Đây cũng là lý do công cụ phải so khớp hình dạng glyph để suy ra Unicode, và kết quả suy ra có thể sai~\cite{tutorial2026}. Vì vậy mọi phép đối chiếu trong bài đều được làm \emph{bằng mắt} trên trang PDF đã render, không dựa vào văn bản sao chép.
+
+Mỗi tập có phần \emph{Phàm lệ} quy định cách ký hiệu. Bảng~\ref{tab:phamle} tổng hợp các quy ước liên quan và cách chuyển sang định dạng của công cụ.
+
+\begin{table}[H]
+\centering\small
+\caption{Quy ước trong Phàm lệ và cách xử lý tương ứng khi gán nhãn}
+\label{tab:phamle}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+Ký hiệu trong sách & Ý nghĩa theo Phàm lệ & Xử lý khi gán nhãn \\
+\midrule
+□ & Một chữ bị mờ mòn/mất & Giữ □ (U+25A1) trong nội dung; box tương ứng: \emph{damaged} + \emph{Unknown} \\
+〔\,〕 & Chữ do người đọc đoán định (Tập 2) & Xoá ngoặc; nếu có chữ bên trong thì bật \emph{Expert Prediction}; ngoặc rỗng là chữ mất, chuyển thành □ \\
+〇 (khuyên tròn) & Đánh dấu chữ được \emph{viết đài} & Giữ nguyên như PDF (tutorial không quy định riêng, đây là phán đoán của bài); nếu bia không khắc khuyên tròn thì đưa vào \emph{Excluded}, nếu bia có mà PDF không ghi thì là \emph{Missing Content} \\
+\{a+b\} & Chữ Nôm không có trong bộ gõ (Tập 2) & Thay bằng \code{@}; box tự bật \emph{Unavailable Font} \\
+Ảnh cắt dán & Tục tự/chữ khó không gõ được & Thay bằng \code{@} \\
+Chữ chính thể & Sách quy đổi tục tự, dị thể sang chính thể & Giữ chữ của PDF; ô nào trên bia khắc dị thể thì bật \emph{Suspicious} \\
+Số chú thích & Số mũ chỉ cước chú (vd.~\code{陸高³}) & Xoá (không phải chữ trên bia) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Công cụ SinoNom-Annotation}
+SinoNom-Annotation~\cite{sinonomannotation} là ứng dụng Gradio~\cite{gradio} gồm ba phần:
+\begin{enumerate*}[label=(\roman*)]
+  \item mô-đun trích xuất nội dung từ PDF (đã chạy sẵn, cho ra tệp JSON phân công);
+  \item mô-đun phát hiện ký tự kết hợp bộ định vị chữ dạng OCR và mô hình DINO phát hiện vùng hư hại của AutoHDR~\cite{autohdr}, kèm heuristic sắp thứ tự đọc;
+  \item giao diện kiểm tra, chỉnh sửa sáu bước (Hình~\ref{fig:ui}).
+\end{enumerate*}
+Theo khuyến nghị~\cite{tutorial2026}, công cụ được chạy bằng Kaggle Notebook \code{annotation-sinonom} với GPU T4 và Internet bật, rồi truy cập qua đường dẫn công khai \code{*.gradio.live}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{ui/step2_content.png}\caption{Bước 2 -- Content}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{ui/step3_bbox.png}\caption{Bước 3 -- Bounding Boxes \& Sort}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{ui/step4_status.png}\caption{Bước 4 -- Status \& Order}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{ui/step6_review.png}\caption{Bước 6 -- Review}\end{subfigure}
+\caption{Giao diện công cụ khi xử lý mặt bia 12884 (ảnh chụp từ phiên làm việc thực tế)}
+\label{fig:ui}
+\end{figure}
+
+\subsection{Định dạng dữ liệu đầu ra}
+Nút \ui{Download All} tạo tệp nén chứa ba mảng JSON:
+\begin{itemize}
+  \item \code{inscription\_content.json}: nội dung đã kiểm tra của từng mặt (tên bia, địa điểm, niên đại, nguyên văn, phiên âm, toát yếu);
+  \item \code{text\_annotations.json}: các mặt có số box \emph{bằng} số ký tự. Mỗi box có toạ độ \code{[x1,y1,x2,y2]} theo pixel ảnh gốc, nhãn, \code{status}, \code{damage\_level} và bốn cờ \code{unknown}, \code{unavailable\_font}, \code{expert\_prediction}, \code{suspicious}; kèm \code{image\_resize} và \code{crop} (toạ độ theo ảnh đã thu nhỏ để cạnh dài nhất không quá 4096\,px);
+  \item \code{source\_mismatches.json}: các mặt có chênh lệch nguồn (\code{missing\_text}, \code{extra\_text} hoặc \code{other}), thêm \code{source\_text}, \code{note}, \code{text\_sequence} và \code{excluded\_characters}.
+\end{itemize}
+Box ID chạy liên tục từ 1 theo thứ tự đọc. Chuỗi nhãn ghép theo Box ID chính là văn bản đọc được trên bia.

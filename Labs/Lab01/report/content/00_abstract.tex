@@ -1,0 +1,9 @@
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+
+Tư liệu văn bia Hán Nôm hiện chủ yếu tồn tại dưới dạng sách và bản quét PDF, trong đó ảnh thác bản và văn bản phiên âm chưa được liên kết ở mức ký tự nên chưa thể dùng trực tiếp để huấn luyện mô hình nhận dạng hay phục hồi chữ. Báo cáo này trình bày quá trình xây dựng dữ liệu có cấu trúc cho bộ phân công \code{\datasetid}: \NumImages{} mặt thác bản thuộc bốn văn bia Hậu thế kỉ XVII--XVIII, với nguồn đối chiếu là hai tập \emph{Tuyển tập tư liệu bia Hậu Việt Nam}~\cite{biahau1,biahau2}. Quy trình gồm sáu bước trên công cụ SinoNom-Annotation~\cite{sinonomannotation} chạy trên Kaggle (GPU): kiểm tra và chuẩn hoá nội dung trích xuất từ PDF, hiệu chỉnh bounding box do mô hình AutoHDR~\cite{autohdr} đề xuất, sắp thứ tự đọc, gán trạng thái nguyên vẹn/hư hại kèm các cờ đặc biệt, cắt vùng ảnh và xác minh cuối cùng. Toàn bộ quyết định chuẩn hoá đều bám theo tài liệu hướng dẫn~\cite{tutorial2026}, phần Phàm lệ của từng tập sách và các giải đáp của trợ giảng.
+
+Kết quả cuối cùng gồm \NumBoxes{} bounding box gắn với \NumChars{} ký tự nguồn: \NumNormal{} mặt khớp hoàn toàn với văn bản PDF và \NumMismatch{} mặt có chênh lệch nguồn đã được ghi nhận (bốn trường hợp \emph{Extra Content}, một trường hợp \emph{Missing Content}). Trong đó có \NumDamaged{} ký tự hư hại được phân ba mức và \NumSuspicious{} ký tự được đánh dấu \emph{Suspicious} do chữ khắc trên bia khác tự dạng (dị thể) hoặc khác chữ so với chữ in trong sách. Quá trình đối chiếu cũng phát hiện bước trích xuất PDF làm rơi hoặc đọc sai chữ ở 8 vị trí (讃 hai lần, 儷, 黎, 鄧, 叶, 爱処, 是) và hai bản nháp ban đầu bị lệch nhãn hàng loạt (lần lượt 219/313 và 86/122 box). Tất cả đã được sửa và kiểm chứng bằng bộ kiểm tra tự động: \NumChecksPassed/\NumChecks{} mục kiểm tra đều đạt.
+
+\medskip
+\noindent\textbf{Từ khoá:} Hán Nôm, văn bia, gán nhãn dữ liệu, bounding box, OCR, chuẩn hoá văn bản.

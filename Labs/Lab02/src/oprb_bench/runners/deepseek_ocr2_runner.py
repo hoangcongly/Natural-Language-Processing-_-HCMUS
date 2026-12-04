@@ -1,0 +1,168 @@
+"""Model 6: DeepSeek-OCR-2 (3B MoE, End-to-End Visual Causal Flow)."""
+
+from __future__ import annotations
+
+import time
+from typing import List, Sequence
+
+from PIL import Image
+
+from ..config import get_model_spec
+from .base import BaseModelRunner, PredictionOutput, _sync_cuda
+
+
+class DeepSeekOCR2Runner(BaseModelRunner):
+    """DeepSeek-OCR-2 (`deepseek-ai/DeepSeek-OCR-2`) with official vLLM NGramPerReqLogitsProcessor."""
+
+    def __init__(
+        self,
+        backend: str = "auto",  # "auto" | "vllm" | "transformers"
+        gpu_memory_utilization: float = 0.85,
+        max_num_seqs: int = 16,
+        **kwargs,
+    ) -> None:
+        super().__init__(spec=get_model_spec("deepseek_ocr_2"), backend=backend, **kwargs)
+        self.gpu_memory_utilization = gpu_memory_utilization
+        self.max_num_seqs = max_num_seqs
+        self.llm = None
+        self.sampling_params = None
+        self.processor = None
+        self.model = None
+
+    def load(self) -> None:
+        model_id = self.spec.hf_or_pkg_id
+        if self.backend in ("auto", "vllm"):
+            try:
+                from vllm import LLM, SamplingParams
+
+                logits_processors = []
+                extra_args = {}
+                try:
+                    from vllm.model_executor.models.deepseek_ocr import (
+                        NGramPerReqLogitsProcessor,
+                    )
+
+                    logits_processors = [NGramPerReqLogitsProcessor]
+                    extra_args = dict(
+                        ngram_size=30,
+                        window_size=90,
+                        whitelist_token_ids={128821, 128822},
+                    )
+                except ImportError:
+                    print(
+                        "[WARN] NGramPerReqLogitsProcessor not found in this vLLM build; proceeding without it."
+                    )
+
+                llm_kwargs = dict(
+                    model=model_id,
+                    dtype="bfloat16",
+                    enable_prefix_caching=False,
+                    mm_processor_cache_gb=0,
+                    max_num_seqs=self.max_num_seqs,
+                    gpu_memory_utilization=self.gpu_memory_utilization,
+                    trust_remote_code=True,
+                )
+                if logits_processors:
+                    llm_kwargs["logits_processors"] = logits_processors
+
+                self.llm = LLM(**llm_kwargs)
+                sp_kwargs = dict(
+                    temperature=0.0,
+                    max_tokens=self.max_new_tokens,
+                    skip_special_tokens=False,
+                )
+                if extra_args:
+                    sp_kwargs["extra_args"] = extra_args
+                self.sampling_params = SamplingParams(**sp_kwargs)
+                self.backend = "vllm"
+                print(f"[DeepSeek-OCR-2] Loaded {model_id} with vLLM (BF16)")
+                return
+            except Exception as exc:
+                if self.backend == "vllm":
+                    raise
+                print(
+                    f"[DeepSeek-OCR-2] vLLM init unavailable ({exc!r}); falling back to Transformers BF16."
+                )
+
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
+        self.model = AutoModelForImageTextToText.from_pretrained(
+            model_id,
+            torch_dtype=torch.bfloat16,
+            device_map="auto",
+            trust_remote_code=True,
+        )
+        self.model.eval()
+        self.backend = "transformers"
+        print(f"[DeepSeek-OCR-2] Loaded {model_id} with Transformers (BF16)")
+
+    def _predict_transformers_one(self, image_path: str) -> PredictionOutput:
+        import torch
+
+        _sync_cuda()
+        t0 = time.perf_counter()
+        with Image.open(image_path) as im:
+            rgb = im.convert("RGB")
+        inputs = self.processor(
+            images=rgb, text=self.prompt, return_tensors="pt"
+        ).to(self.model.device)
+        with torch.inference_mode():
+            gen_ids = self.model.generate(
+                **inputs,
+                do_sample=False,
+                max_new_tokens=self.max_new_tokens,
+            )
+        new_ids = gen_ids[0, inputs["input_ids"].shape[-1] :]
+        text = self.processor.decode(new_ids, skip_special_tokens=False).strip()
+        _sync_cuda()
+        elapsed = time.perf_counter() - t0
+        n_tok = int(new_ids.numel())
+        return PredictionOutput(
+            text=text,
+            latency_sec=elapsed,
+            generated_tokens=n_tok,
+            possibly_truncated=n_tok >= self.max_new_tokens,
+        )
+
+    def predict_one(self, image_path: str) -> PredictionOutput:
+        if self.backend == "transformers":
+            return self._predict_transformers_one(image_path)
+        return self.predict_batch([image_path])[0]
+
+    def predict_batch(self, image_paths: Sequence[str]) -> List[PredictionOutput]:
+        if self.backend == "transformers":
+            return [self._predict_transformers_one(p) for p in image_paths]
+
+        _sync_cuda()
+        t0 = time.perf_counter()
+        batch_inputs = []
+        for p in image_paths:
+            with Image.open(p) as im:
+                rgb = im.convert("RGB")
+            batch_inputs.append({"prompt": self.prompt, "multi_modal_data": {"image": rgb}})
+
+        outputs = self.llm.generate(batch_inputs, self.sampling_params, use_tqdm=False)
+        _sync_cuda()
+        per_img = (time.perf_counter() - t0) / max(1, len(image_paths))
+        results: List[PredictionOutput] = []
+        for out in outputs:
+            cand = out.outputs[0]
+            n_tok = len(cand.token_ids)
+            results.append(
+                PredictionOutput(
+                    text=cand.text.strip(),
+                    latency_sec=per_img,
+                    generated_tokens=n_tok,
+                    possibly_truncated=(cand.finish_reason == "length")
+                    or (n_tok >= self.max_new_tokens),
+                )
+            )
+        return results
+
+    def unload(self) -> None:
+        self.llm = None
+        self.model = None
+        self.processor = None
+        super().unload()

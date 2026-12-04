@@ -1,0 +1,61 @@
++(eval):3> python -m src.align.align 'Thánh Giáo' --dict work/dict/unihan_vi.tsv --dict work/dict/tonghop3_vi.tsv --patch 'docs/patches/GOI_Y_T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv' 'docs/patches/VT1_T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv' 'docs/patches/VT1_box_T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv'
+T1_Thánh Giáo Kinh Nguyện (có sửa chữa): 237 cặp trang (0 thiếu JSON, 0 mất do scan), 1789 câu, 702 hàng lệch, 0 âm tiết lạ, chi phí 1182, 3.53 giây
++(eval):3> echo 'exit=0'
+exit=0
++(eval):4> python -m src.package.run_book 'Thánh Giáo' --min 95
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/goi_y_T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv: 338 gợi ý, chờ quyết 0, chấp nhận 285, bác bỏ 53; /Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/patches/GOI_Y_T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv: 259 cột vá
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/T1_Thánh Giáo Kinh Nguyện (có sửa chữa).csv: 1053 dòng cần rà, 450 kết luận mồ côi ở cuối file
+T1_Thánh Giáo Kinh Nguyện (có sửa chữa): error_count=472 scored_nom_count=42000 similarity=98.88 yellow_nom/total_nom=865/42865 null_rows/total_rows=0/1789 chưa_có_kết_luận=0
++(eval):4> echo 'exit=0'
+exit=0
++(eval):5> python -m src.ppocr.validate 'work/T1_Thánh Giáo Kinh Nguyện (có sửa chữa)' --submit
+work/T1_Thánh Giáo Kinh Nguyện (có sửa chữa)/ch: 0 lỗi
+work/T1_Thánh Giáo Kinh Nguyện (có sửa chữa)/vi: 0 lỗi
+work/T1_Thánh Giáo Kinh Nguyện (có sửa chữa)/toc: 0 lỗi
+work/T1_Thánh Giáo Kinh Nguyện (có sửa chữa)/intro: 0 lỗi
++(eval):5> echo 'exit=0'
+exit=0
++(eval):6> python -m src.align.align 'Phần 1, Tập 1' --patch 'docs/patches/GOI_Y_T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1).csv' 'docs/patches/VT2_T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1).csv'
+T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1): 312 cặp trang (0 thiếu JSON, 0 mất do scan), 1899 câu, 1149 hàng lệch, 0 âm tiết lạ, chi phí 2621, 7.59 giây
++(eval):6> echo 'exit=0'
+exit=0
++(eval):7> python -m src.package.run_book 'Phần 1, Tập 1' --min 95
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/goi_y_T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1).csv: 601 gợi ý, chờ quyết 0, chấp nhận 571, bác bỏ 30; /Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/patches/GOI_Y_T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1).csv: 528 cột vá
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1).csv: 2634 dòng cần rà, 2591 kết luận mồ côi ở cuối file
+T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1): error_count=550 scored_nom_count=67019 similarity=99.18 yellow_nom/total_nom=2469/69488 null_rows/total_rows=0/1899 chưa_có_kết_luận=0
++(eval):7> echo 'exit=0'
+exit=0
++(eval):8> python -m src.ppocr.validate 'work/T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1)' --submit
+work/T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1)/ch: 0 lỗi
+work/T1_Sách Sấm Truyền Cũ (Phần 1, Tập 1)/vi: 0 lỗi
++(eval):8> echo 'exit=0'
+exit=0
++(eval):9> python -m src.align.align 'Phần 2, Tập 1' --dict work/dict/unihan_vi.tsv --dict work/dict/tonghop3_vi.tsv --patch docs/patches/VT3_P2T1_1_va_ra.csv docs/patches/VT3_P2T1_2_ya_va.csv docs/patches/VT3_P2T1_3_rava_conlai.csv docs/patches/VT3_P2T1_4_V3.csv docs/patches/VT3_P2T1_5_cot_276.csv
+T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1): 181 cặp trang (0 thiếu JSON, 0 mất do scan), 1082 câu, 819 hàng lệch, 0 âm tiết lạ, chi phí 2362, 3.62 giây
++(eval):9> echo 'exit=0'
+exit=0
++(eval):10> python -m src.package.run_book 'Phần 2, Tập 1' --min 95
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1).csv: 2177 dòng cần rà, 270 kết luận mồ côi ở cuối file
+T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1): error_count=1514 scored_nom_count=38674 similarity=96.09 yellow_nom/total_nom=1375/40049 null_rows/total_rows=0/1082 chưa_có_kết_luận=0
++(eval):10> echo 'exit=0'
+exit=0
++(eval):11> python -m src.ppocr.validate 'work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1)' --submit
+work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1)/ch: 0 lỗi
+work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 1)/vi: 0 lỗi
++(eval):11> echo 'exit=0'
+exit=0
++(eval):12> python -m src.align.align 'Phần 2, Tập 2' --dict work/dict/unihan_vi.tsv --dict work/dict/tonghop3_vi.tsv --patch 'docs/patches/GOI_Y_T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv' 'docs/patches/VT1_T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv' 'docs/patches/VT1_box_T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv' docs/patches/VT3_P2T2_1_va_ra.csv docs/patches/VT3_P2T2_2_ya_va.csv docs/patches/VT3_P2T2_3_rava_conlai.csv docs/patches/VT3_P2T2_4_V3.csv docs/patches/VT3_P2T2_5_xoa_khung_rac.csv
+T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2): 165 cặp trang (0 thiếu JSON, 0 mất do scan), 930 câu, 666 hàng lệch, 0 âm tiết lạ, chi phí 2230, 3.46 giây
++(eval):12> echo 'exit=0'
+exit=0
++(eval):13> python -m src.package.run_book 'Phần 2, Tập 2' --min 95
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/goi_y_T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv: 139 gợi ý, chờ quyết 0, chấp nhận 137, bác bỏ 2; /Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/patches/GOI_Y_T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv: 126 cột vá
+/Users/hoangcongly/Documents/Learning/NLP_HCMUS/Labs/Lab02/may_sach_3_8/nlp-nom-quocngu/docs/review/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2).csv: 2029 dòng cần rà, 121 kết luận mồ côi ở cuối file
+T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2): error_count=1545 scored_nom_count=36183 similarity=95.73 yellow_nom/total_nom=685/36868 null_rows/total_rows=0/930 chưa_có_kết_luận=0
++(eval):13> echo 'exit=0'
+exit=0
++(eval):14> python -m src.ppocr.validate 'work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2)' --submit
+work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2)/ch: 0 lỗi
+work/T1_Sách Sấm Truyền Cũ (Phần 2, Tập 2)/vi: 0 lỗi
++(eval):14> echo 'exit=0'
+exit=0

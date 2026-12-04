@@ -1,0 +1,153 @@
+% =============================================================================
+%  summary.pdf: bản tóm tắt 1 trang A4 nộp kèm 3 file JSON
+%  Biên dịch:  xelatex summary   (hoặc:  make)
+% =============================================================================
+\documentclass[10pt, a4paper]{article}
+
+\input{info}
+\usepackage{hcmus-report}
+\geometry{top=0.9cm, bottom=0.8cm, left=1.2cm, right=1.2cm, headheight=0pt, headsep=0pt, footskip=0pt}
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\titleformat{\section}{\normalsize\bfseries\color{hcmusblue}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\setlist{nosep, leftmargin=1.2em, topsep=1pt}
+\captionsetup{font=footnotesize, skip=2pt}
+\graphicspath{{figures/}}
+
+\newcommand{\stele}[1]{\includegraphics[height=3.55cm]{summary_#1.jpg}}
+
+\begin{document}
+\thispagestyle{empty}
+\hyphenation{Alignment Prediction Unavailable Verification Annotation Excluded Suspicious Content Missing Unknown Boxes}
+
+% ------------------------------------------------------------------ Đầu trang --
+\begin{minipage}[c]{0.07\linewidth}
+  \includegraphics[width=\linewidth]{hcmus-logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.915\linewidth}
+  {\footnotesize ĐẠI HỌC QUỐC GIA TP.HCM -- TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN -- KHOA CÔNG NGHỆ THÔNG TIN}\\[1pt]
+  {\large\bfseries\color{hcmusblue} SUMMARY LAB 01: GÁN NHÃN DỮ LIỆU CHO VĂN BIA CHỮ NÔM}\\[1pt]
+  {\small Môn: \coursename \;|\; Sinh viên: \studentname \;|\; MSSV: \studentid \;|\; Bộ dữ liệu: \code{\datasetid}}
+\end{minipage}
+
+\vspace{1pt}{\color{hcmusblue}\rule{\linewidth}{0.8pt}}
+
+\footnotesize
+% ------------------------------------------------------------------ 1. Kết quả --
+\section{Kết quả}
+Bộ dữ liệu của em gồm 9 ảnh thác bản thuộc 4 văn bia: bia số 6 ở Tập 1 và các bia số 26, 41, 69 ở Tập 2. Em đã gán nhãn xong cả 9 ảnh, tổng cộng 1836 box, đối chiếu với 1842 chữ trong phần Nguyên văn của PDF. 4 ảnh khớp với PDF nằm trong \mbox{\code{text\_annotations.json}}. 5 ảnh bị lệch nằm trong \mbox{\code{source\_mismatches.json}}, gồm 3 Extra Content, 1 Missing Content và 1 Other. Nội dung đã kiểm tra của cả 9 ảnh nằm trong \mbox{\code{inscription\_content.json}}.
+
+{\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}l c l r r c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+Ảnh & Bia số & Loại & Số chữ & Số box & Hư hại 1/2/3 & Suspicious & Ghi chú \\
+\midrule
+08456 & 6 & Extra & 323 & 319 & 6/0/0 & 9 & PDF ghi lặp chữ 約 và có 3 dấu 〇 mà bia không khắc \\
+08457 & 6 & Extra & 317 & 314 & 61/21/2 & 9 & PDF ghi lặp tên 阮文石; 8 cặp chữ nhỏ khắc song song, em vẽ mỗi chữ một box \\
+11508 & 41 & Other & 316 & 317 & -- & -- & Bia có 富貴, 康寧 mà PDF không ghi; PDF có chữ 子 và 2 dấu 〇 mà bia không khắc \\
+11509 & 41 & Khớp & 124 & 124 & 6/6/0 & 9 & Thêm box cho 2 chữ 一 nét mảnh bị sót; 1 chữ không có font, ghi là @ \\
+12231 & 69 & Missing & 300 & 301 & 16/8/0 & 27 & Bia có 1 dấu 〇 mà PDF không ghi; 3 chữ bị mất ghi là □, 2 chữ đoán định \\
+12867 & 26 & Extra & 235 & 234 & 5/2/0 & 19 & PDF có chữ 供 mà bia không khắc; thêm box cho 4 chữ trên trán bia \\
+12884 & 26 & Khớp & 74 & 74 & 8/0/0 & 7 & Cột chữ lớn nằm giữa các cột chữ nhỏ, em sắp lại thứ tự box \\
+12885 & 26 & Khớp & 92 & 92 & 16/1/0 & 3 & Xoá các box nằm trên chữ viết tay ở lề và vết bẩn \\
+12886 & 26 & Khớp & 61 & 61 & 0/0/0 & 1 & 4 chữ trên trán bia đọc từ giữa ra hai bên, em sắp lại thứ tự box \\
+\midrule
+\textbf{Tổng} & & & \textbf{1842} & \textbf{1836} & 118/38/2 & 84 & 4 ảnh khớp, 3 Extra, 1 Missing, 1 Other \\
+\bottomrule
+\end{tabularx}}
+{\scriptsize Số chữ: số chữ trong phần Nguyên văn của PDF, không tính dấu câu. Hư hại 1/2/3: số box damaged theo mức 1, 2, 3. Ảnh 11508 là Other nên không có số liệu trạng thái.\par}
+
+% ------------------------------------------------- 2. Ảnh bị lệch với PDF --------
+\section{Các ảnh bị lệch với PDF}
+\begin{minipage}[t]{0.173\linewidth}
+\vspace{0pt}
+\centering\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{cccc}
+\stele{08456_yue} & \stele{08457_shi} & \stele{12867_gong} & \stele{12231_miss} \\[-1pt]
+\scriptsize (a) & \scriptsize (b) & \scriptsize (c) & \scriptsize (d)
+\end{tabular}
+\captionof{figure}{Đoạn cột trên bia ở chỗ lệch}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.812\linewidth}
+\vspace{0pt}
+Trước khi chọn loại lệch, em dò lại hết box của ảnh và so từng chữ với PDF để chắc chỗ lệch không phải do thiếu hay thừa box. Box \textcolor{highlight}{\textbf{xanh dương}} trong Hình~1 và Hình~2 là chữ liên quan.
+\begin{enumerate}[label=(\alph*), leftmargin=1.5em]
+  \item 08456: PDF ghi 「誓約，約付與」 nhưng bia chỉ khắc 「誓約付與」, chữ 約 có một lần. Ba dấu 〇 trong PDF, đặt trước 佛 và hai lần trước 皇, thì bia không khắc mà chỉ đưa chữ sau lên đầu cột mới. Em chọn Extra Content và đưa 〇, 〇, 〇, 約 vào Excluded.
+  \item 08457: PDF ghi 「阮文石、阮文石、阮文年」, còn trên bia sau 阮文石 là 阮文年, nên 阮文石 chỉ có một lần. Em chọn Extra Content và đưa 阮, 文, 石 vào Excluded.
+  \item 12867: PDF ghi 「三等供田一所」, bia khắc 「叄等田一所」, giữa 等 và 田 không có 供. Em chọn Extra Content và đưa 供 vào Excluded.
+  \item 12231: bia có khắc dấu 〇 giữa 為本村 và 后神 nhưng PDF không ghi. Em chọn Missing Content và kéo ô MISS về box 142, là box của dấu 〇 đó.
+\end{enumerate}
+\textbf{Ảnh 11508 (Other).} Ảnh này vừa có chữ thừa vừa có chữ thiếu so với PDF: bia có 317 chữ, PDF có 316 chữ, 313 chữ khớp nhau. Các chỗ lệch ở Hình~2:
+(a) hai bên tiêu đề 后神碑記 trên trán bia có khắc 富貴 và 康寧 nhưng PDF không ghi, em vẽ thêm 4 box cho 4 chữ này;
+(b) PDF ghi 「壻子阮世家」, trên bia 壻 là chữ cuối cột, cột sau bắt đầu bằng 阮世家, không có 子;
+(c) PDF ghi 「我〇親父」 và 「〇親母」, bia không khắc 〇 mà viết hai cột bắt đầu bằng 親 cao hơn các cột khác.
+\end{minipage}
+
+\vspace{3pt}
+{\centering
+\begin{minipage}[b]{6.15cm}\centering
+\includegraphics[width=5.58cm]{summary_11508_thieu_pdf.png}\\[2pt]
+\includegraphics[width=6.15cm]{summary_11508_thieu_bia.jpg}\\[-1pt]
+{\scriptsize (a) Thiếu: bia có 富貴, 康寧, PDF không ghi}
+\end{minipage}\hfill
+\begin{minipage}[b]{3.6cm}\centering
+\includegraphics[width=3.59cm]{summary_11508_zi_pdf.png}\\[2pt]
+\includegraphics[width=1.57cm]{summary_11508_zi_bia.jpg}\\[-1pt]
+{\scriptsize (b) Thừa 子}
+\end{minipage}\hfill
+\begin{minipage}[b]{6.05cm}\centering
+\includegraphics[width=6.03cm]{summary_11508_dai_pdf.png}\\[2pt]
+\includegraphics[width=2.74cm]{summary_11508_dai_bia.jpg}\\[-1pt]
+{\scriptsize (c) Thừa 2 dấu 〇}
+\end{minipage}
+\captionof{figure}{Các chỗ lệch ở 11508, ảnh trên chụp PDF, ảnh dưới chụp bia}\par}
+
+% ------------------------------------------------------- 3. Cách làm, quy tắc --
+\section{Cách làm và quy tắc đã áp dụng}
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+Em chạy tool trên Kaggle và làm lần lượt 6 bước:
+\begin{enumerate}[label=\arabic*., leftmargin=1.3em]
+  \item Chọn ảnh, nhấn Start Verification rồi mở mặt bia đó trong PDF để đối chiếu.
+  \item Content Verification: so cả 6 mục với PDF từng chữ, kể cả dấu câu và chỗ xuống dòng, sửa lại những chỗ file JSON trích xuất bị sai.
+  \item Bounding box: xoá box nằm trên con dấu, hoa văn, chữ viết tay, vết bẩn, tách box bị gộp hai chữ và vẽ thêm box cho chữ bị sót. Ảnh có cột đều thì em dùng Sort Boxes, còn 12231, 12884, 12886 có bố cục đặc biệt nên em sắp lại thứ tự bằng tay theo PDF.
+  \item Gắn trạng thái intact hoặc damaged cho từng box rồi kiểm tra Character Alignment: chữ có trong PDF mà bia không có thì kéo xuống cuối thành Excluded, chữ bia có mà PDF không ghi thì dùng ô MISS.
+  \item Crop giữ lại trán bia và thân văn, bỏ lề giấy, viền hoa văn, con dấu và ghi chú bên ngoài.
+  \item Xem lại kết quả ở bước cuối rồi Save Annotation. Em tải file về nhiều lần nên cuối cùng gộp lại theo tutorial, ảnh nào lưu nhiều lần thì giữ bản mới nhất.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+Một số quy tắc em áp dụng theo tutorial và phàm lệ:
+\begin{itemize}
+  \item Chữ bị mất: ở ảnh 12231, chỗ chữ mất PDF để ngoặc vuông rỗng, em thay bằng □ và bật Unknown cho các box đó.
+  \item Chữ đoán định: chữ PDF để trong ngoặc thì em bỏ ngoặc và bật Expert Prediction.
+  \item Chữ không có font: PDF ghi dạng ghép \{虫+買\}, em thay bằng @ và bật Unavailable Font.
+  \item Suspicious: em đánh khi chữ khắc trên bia khác chữ in trong PDF, phần lớn là chữ dị thể, ví dụ bia khắc 竜 còn PDF in 龍. Cũng có chỗ bia khắc 青 mà PDF in 清.
+  \item Dấu 〇: em giữ trong nội dung giống PDF. Bia có khắc thì vẽ box, bia không khắc thì đưa vào Excluded, còn bia có mà PDF không ghi thì dùng ô MISS.
+  \item Hư hại: em chỉ xét độ rõ của chữ trên ảnh. Mức 1 là mờ nhưng vẫn đọc được, mức 2 là mất khoảng 40--70\% nét, mức 3 là gần như không còn nhận ra.
+  \item Nội dung: file JSON trích xuất có chỗ thiếu chữ, đọc sai chữ và còn lẫn số chú thích, ví dụ thiếu 讃, 黎, 鄧, đọc 是 thành 足. Em sửa lại hết theo PDF.
+\end{itemize}
+\end{minipage}
+
+% ------------------------------------------------- 4. Khó khăn, kiểm tra --------
+\section{Khó khăn và cách kiểm tra}
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+\begin{itemize}
+  \item PDF không copy được chữ Hán Nôm, copy ra bị lỗi font, nên em phải so nội dung bằng mắt, chữ nào khó thì phóng to để so từng nét.
+  \item File JSON trích xuất không hoàn toàn giống PDF nên em luôn lấy PDF làm chuẩn.
+  \item Box tự động sai khá nhiều: nhận nhầm con dấu, hoa văn, chữ viết tay thành chữ, gộp hai chữ nhỏ thành một box, bỏ sót chữ trên trán bia. Em phải soát lại cả ảnh chứ không chỉ phần thân văn.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\vspace{0pt}
+\begin{itemize}
+  \item Ảnh có bố cục đặc biệt thì Sort Boxes sắp sai thứ tự, em phải sắp lại bằng tay rồi đọc lại từ đầu cho khớp với PDF.
+  \item Trước khi nộp, em đọc lại nhãn của từng ảnh theo thứ tự box, so với PDF thêm một lần, và kiểm tra 3 file JSON sau khi gộp có đủ 9 ảnh.
+\end{itemize}
+\end{minipage}
+
+\end{document}

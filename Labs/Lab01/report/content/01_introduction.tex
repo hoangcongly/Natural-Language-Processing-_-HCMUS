@@ -1,0 +1,29 @@
+\section{Giới thiệu}
+\label{sec:intro}
+
+\subsection{Bối cảnh}
+Văn bia là nguồn sử liệu quan trọng về đời sống làng xã Việt Nam thời trung đại. Riêng loại \emph{bia Hậu} ghi lại việc dân làng bầu người công đức làm Hậu Phật hoặc Hậu Thần, kèm số tiền, ruộng cúng và lệ cúng giỗ. Các bộ sưu tập như \emph{Tuyển tập tư liệu bia Hậu Việt Nam}~\cite{biahau1,biahau2} đã cung cấp ảnh thác bản, nguyên văn chữ Hán Nôm, phiên âm và toát yếu cho từng bia. Tuy vậy, ảnh và văn bản mới chỉ đặt cạnh nhau trên trang sách: máy chưa biết chữ nào trong văn bản nằm ở vị trí nào trên ảnh, chữ đó còn rõ hay đã mờ, và văn bản trong sách có khớp hoàn toàn với mặt bia hay không.
+
+Để huấn luyện mô hình nhận dạng (OCR) hoặc phục hồi chữ Hán Nôm, ta cần dữ liệu gán nhãn \emph{mức ký tự}. Mỗi ký tự trên ảnh phải có một bounding box, một nhãn Unicode, một vị trí trong thứ tự đọc và một trạng thái bảo tồn. Bài thực hành này xây dựng loại dữ liệu đó cho một bộ ảnh cụ thể.
+
+\subsection{Mục tiêu}
+Theo tài liệu hướng dẫn~\cite{tutorial2026}, nhiệm vụ gồm bốn việc chính:
+\begin{enumerate}
+  \item kiểm tra và chuẩn hoá phần nội dung văn bia được trích xuất tự động từ PDF;
+  \item xác định bounding box cho từng chữ trên ảnh văn bia và sắp xếp theo thứ tự đọc;
+  \item gán nhãn chữ tương ứng với từng bounding box, kèm trạng thái nguyên vẹn/hư hại và các cờ đặc biệt;
+  \item cắt bỏ phần ảnh không chứa thông tin (crop).
+\end{enumerate}
+Kết quả nộp gồm ba tệp \code{text\_annotations.json}, \code{inscription\_content.json}, \code{source\_mismatches.json} và một báo cáo tóm tắt quy trình (tài liệu này).
+
+\subsection{Đóng góp}
+Ngoài việc hoàn thành gán nhãn cho đủ \NumImages{} mặt bia được phân công, báo cáo có các đóng góp sau:
+\begin{itemize}
+  \item Mô tả chi tiết quy trình đã thực hiện trên giao diện công cụ, kèm căn cứ (tutorial, Phàm lệ, giải đáp của trợ giảng) cho từng quy tắc chuẩn hoá và từng quyết định khó.
+  \item Đối chiếu trực quan PDF với ảnh văn bia cho mọi trường hợp chênh lệch nguồn và mọi chỗ sửa nội dung (Mục~\ref{sec:results}). Qua đó phát hiện 8 vị trí mà bước trích xuất JSON làm rơi hoặc đọc sai chữ so với PDF.
+  \item Phát hiện và sửa lỗi lệch nhãn hàng loạt trong bản nháp ban đầu của hai mặt bia 11508 và 11509, đồng thời hoàn thiện mặt 08457 (bản nháp mới dừng ở dạng ``Other'', chưa có nhãn).
+  \item Một bộ công cụ hậu kiểm viết theo hướng đối tượng (Phụ lục~\ref{app:tool}). Bộ công cụ gộp các lần \ui{Download All}, kiểm tra tính nhất quán của dữ liệu, rồi sinh tự động toàn bộ bảng số liệu và hình minh chứng trong báo cáo, nên số liệu trong báo cáo luôn khớp với JSON nộp bài.
+\end{itemize}
+
+\subsection{Cấu trúc báo cáo}
+Mục~\ref{sec:data} giới thiệu dữ liệu, tài liệu nguồn và công cụ. Mục~\ref{sec:method} trình bày quy trình sáu bước cùng các quy tắc áp dụng. Mục~\ref{sec:results} báo cáo kết quả định lượng và phân tích từng trường hợp đặc biệt. Mục~\ref{sec:discussion} thảo luận chất lượng dữ liệu nguồn, hành vi của mô hình phát hiện và các hạn chế. Mục~\ref{sec:conclusion} kết luận. Các phụ lục mô tả công cụ hậu kiểm, ảnh tổng quan của từng mặt bia và nguyên văn đã chuẩn hoá.

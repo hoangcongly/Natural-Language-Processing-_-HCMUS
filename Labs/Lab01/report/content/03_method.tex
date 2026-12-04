@@ -1,0 +1,106 @@
+\section{Quy trình gán nhãn}
+\label{sec:method}
+
+Hình~\ref{fig:pipeline} tóm tắt quy trình. Sáu bước đầu là sáu màn hình của công cụ và đều được thao tác trực tiếp trên giao diện web. Bước cuối là phần hậu kiểm ngoài công cụ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=4mm and 4mm,
+  stepnode/.style={rounded rectangle, draw=hcmusblue, fill=hcmusblue!6, minimum height=9mm, align=center, font=\small},
+  aux/.style={rectangle, draw=gray, dashed, fill=gray!5, minimum height=9mm, align=center, font=\small},
+  arr/.style={-{Latex[length=2mm]}, thick, hcmusblue}]
+\node[stepnode] (s1) {1. Chọn ảnh};
+\node[stepnode, right=of s1] (s2) {2. Kiểm tra\\nội dung};
+\node[stepnode, right=of s2] (s3) {3. Bounding box\\\& thứ tự đọc};
+\node[stepnode, right=of s3] (s4) {4. Trạng thái\\\& căn chỉnh};
+\node[stepnode, below=10mm of s4] (s5) {5. Crop};
+\node[stepnode, left=of s5] (s6) {6. Review\\\& Save};
+\node[aux, left=of s6] (s7) {Download All\\ \& gộp phiên};
+\node[aux, left=of s7] (s8) {Hậu kiểm tự động\\(Phụ lục~\ref{app:tool})};
+\node[aux, above=10mm of s2] (pdf) {PDF nguồn + Phàm lệ\\+ giải đáp trợ giảng};
+\draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5); \draw[arr] (s5) -- (s6); \draw[arr] (s6) -- (s7); \draw[arr] (s7) -- (s8);
+\draw[arr, dashed, gray] (pdf) -- (s2); \draw[arr, dashed, gray] (pdf.east) -| (s4.north);
+\draw[arr, dashed, gray] (s3.north) |- ([yshift=-2mm]pdf.east);
+\end{tikzpicture}
+\caption{Quy trình gán nhãn: sáu bước trên công cụ (nền xanh) và các bước hỗ trợ (khung nét đứt)}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Tổ chức phiên làm việc.} Việc gán nhãn chia làm hai phiên Kaggle. Phiên~1 (22/10/2026) xử lý lại bốn mặt 08456, 08457, 11508, 11509 từ bản nháp có sẵn. Phiên~2 (23/10/2026) xử lý năm mặt còn lại từ đầu. Mọi thao tác (chọn mục, sửa văn bản, kéo/thêm/xoá box, kéo thả ký tự, chọn trạng thái, kéo khung crop, lưu) đều làm trên giao diện web của công cụ. Ở các mặt có hàng trăm box, việc nhấp chuột được hỗ trợ bằng Playwright~\cite{playwright} để đặt toạ độ chính xác. Công cụ và dữ liệu không bị can thiệp ngoài giao diện. Sau mỗi phiên đều bấm \ui{Download All} để lưu bản sao, tránh mất dữ liệu khi phiên Kaggle kết thúc.
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 1 -- Chọn ảnh}
+Chọn ảnh trong danh sách rồi bấm \ui{Start Verification}. Hộp thoại \ui{History} cho biết ảnh nào đã có bản lưu (``Processed''). Đầu phiên~1, History cho thấy bốn ảnh đã được lưu từ bản nháp trước. Các ảnh này được mở lại và đi lần lượt qua đủ sáu bước như một ảnh mới.
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 2 -- Kiểm tra nội dung}
+\label{sec:step2}
+Ở bước này chỉ so nội dung trích xuất với PDF, \emph{chưa} nhìn ảnh văn bia~\cite{tutorial2026}. Mỗi mục (Tên bia, Địa điểm, Niên đại, Nguyên văn, Phiên âm, Toát yếu) được mở trong ô \ui{Content}, so với trang PDF đã render, sửa nếu cần, bấm \ui{Save change} rồi chuyển mục. Các quy tắc áp dụng:
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=2.2em]
+  \item \textbf{Giữ đúng chữ của PDF.} Văn bản phải giống hệt chữ in trong PDF, \emph{không} sửa theo mặt bia. Mọi khác biệt giữa sách và bia được xử lý ở Bước~3--4 (mismatch, Suspicious), không xử lý bằng cách sửa văn bản.
+  \item \textbf{Khôi phục chữ bị trích xuất làm rơi.} Nếu JSON thiếu hoặc sai một chữ có in trong PDF, gõ lại đúng chữ của PDF. Tutorial đã lưu ý khả năng này vì glyph được suy ra Unicode bằng so khớp hình dạng. Có 8 vị trí như vậy (Bảng~\ref{tab:edits}), mỗi vị trí đều có ảnh chụp PDF làm minh chứng (Mục~\ref{sec:restore}).
+  \item \textbf{Ký hiệu đặc biệt.} Áp dụng Bảng~\ref{tab:phamle}: chữ mất là □ (mỗi chữ một ký hiệu, áp dụng cho cả chữ Hán Nôm lẫn chữ Quốc ngữ như tutorial quy định, nên hai ngoặc rỗng ở Phiên âm 12231 cũng thành □); chữ thiếu phông hoặc Nôm ngoài bộ gõ là \code{@}; xoá mọi ngoặc đánh dấu (\code{［］}, \code{[\,]}, \code{〔〕}); giữ khuyên tròn 〇.
+  \item \textbf{Xoá số chú thích.} Ví dụ \code{陸高3}~$\to$~\code{陸高}, \code{提1吏}~$\to$~\code{提吏}. Công cụ đếm chữ số là ký tự, nên nếu giữ sẽ làm sai số lượng.
+  \item \textbf{Ngắt dòng theo đoạn của PDF.} JSON trích xuất xuống dòng theo \emph{dòng in} (có cả xuống dòng giữa câu, ví dụ \code{癸卯年七\textbackslash n月初七}). Tutorial yêu cầu xoá hoặc thêm dấu xuống hàng ``sao cho khớp với PDF nhất''. Bài hiểu dấu xuống hàng là ngắt đoạn của PDF, còn dòng in chỉ là chỗ ngắt tự động khi dàn trang, nên chỉ giữ \code{\textbackslash n} giữa tiêu đề và thân văn hoặc giữa các đoạn. Đoạn mới được xác định bằng thụt đầu dòng trong PDF, đo theo toạ độ dòng bằng PyMuPDF~\cite{pymupdf}. Với Phiên âm và Toát yếu, cách đo này được kiểm chứng cho cả 18 mục: số dòng in luôn bằng đúng số dòng trong JSON.
+  \item \textbf{Chuẩn hoá chữ Đ.} JSON dùng \code{Ð} (U+00D0, chữ Eth) thay cho \code{Đ} (U+0110) do ánh xạ phông. PDF in chữ Đ tiếng Việt, nên theo Bước~2 của tutorial (sửa nội dung tiếng Việt bị sai) các mục đã được thay đồng loạt. Tương tự, ký tự bộ thủ Khang Hi \code{⿈} (U+2FC8) trong JSON của 11508 được thay bằng chữ thống nhất \code{黃} (U+9EC3). Hai ký tự có hình dạng giống hệt nhau và PDF in chữ 黃.
+  \item \textbf{Không sửa dấu câu ngoài các trường hợp trên.} Công cụ bỏ qua dấu câu khi đếm và căn ký tự (theo chuẩn tách grapheme của Unicode~\cite{uax29}). Dấu câu chỉ được giữ đúng như PDF để nội dung trình bày đúng.
+\end{enumerate}
+
+Sau khi sửa, bấm \ui{Next}: nội dung được ghi nhận vào \code{inscription\_content} và trở thành \emph{nguồn} để căn ký tự ở các bước sau.
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 3 -- Bounding box và thứ tự đọc}
+\label{sec:step3}
+Khi vào Bước~3 lần đầu, công cụ chạy mô hình phát hiện (25--50 giây mỗi ảnh). Bảng tổng hợp \ui{Box-Content Validation} hiển thị số box, số ký tự và chênh lệch. Box được hiệu chỉnh theo các nguyên tắc sau:
+\begin{itemize}
+  \item \textbf{Phạm vi:} chỉ giữ box của chữ thuộc nội dung văn bia. Xoá box trên ghi chú viết tay ở lề, con dấu, nhãn số hiệu, hoa văn, vết nứt và vùng trống. Cách nhận biết: phần ảnh có chữ nhưng PDF không có nhãn tương ứng~\cite{tutorial2026}.
+  \item \textbf{Một box bao trọn đúng một chữ:} tách các box gộp hai chữ (đặc biệt các cặp chữ nhỏ khắc song song ở cuối cột), gộp các box chỉ phủ một mảnh chữ, và thêm box cho chữ bị bỏ sót bằng \ui{Alt + kéo chuột}. Chữ hay bị bỏ sót: chữ trên trán bia (chữ tối trên nền sáng) và các chữ một nét như 一.
+  \item \textbf{Thứ tự đọc:} trên bia, đọc từ trên xuống dưới, từ phải sang trái. \ui{Sort Boxes} cho kết quả đúng với bố cục cột đều. Với bố cục đặc biệt (trán bia đọc từ giữa ra, cột chữ nhỏ chen giữa hai cột lớn, cặp chữ song song), các box được quét chọn theo từng nhóm rồi dùng \ui{Sort Boxes} với \emph{số bắt đầu} tương ứng. Riêng trán bia 12231 phải nhập tay số thứ tự (ô \ui{Bounding Box Order \#}).
+  \item \textbf{Ghi nhận chênh lệch:} nếu sau khi hiệu chỉnh số box vẫn khác số ký tự, chọn \ui{Issue type} rồi bấm \ui{Confirm Mismatch}:
+  \emph{Missing Content} khi bia có chữ mà PDF không ghi; \emph{Extra Content} khi PDF có chữ mà bia không khắc; \emph{Other} khi xảy ra cả hai (không khuyến khích). Ghi chú được điền đủ cho mọi trường hợp, kể cả khi không bắt buộc.
+\end{itemize}
+Chênh lệch chỉ được kết luận sau khi đã soát ảnh để chắc chắn rằng nó không phải do bỏ sót box hoặc box thừa, đúng lưu ý ``cần phải thật sự cẩn trọng khi báo cáo là ảnh bị lỗi'' của tutorial. Trước khi lưu, thứ tự box được kiểm tra bằng cách ghép ảnh cắt của từng box theo thứ tự với nhãn dự kiến (hình ``lưới ô chữ'', ví dụ Hình~\ref{fig:pairs}).
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 4 -- Trạng thái và căn chỉnh ký tự}
+\label{sec:step4}
+\paragraph{Căn chỉnh.} Công cụ gán lần lượt từng ký tự nguồn cho các box theo thứ tự đọc. Với \emph{Extra Content}, kéo thẻ ký tự không có trên bia trong khung \ui{Character Assignment} xuống cuối danh sách, để thẻ đó được đánh dấu \emph{Excluded}. Với \emph{Missing Content}, công cụ tạo thẻ \code{MISS} ở cuối; kéo thẻ này về đúng vị trí của chữ có trên bia mà nguồn không ghi. Việc kéo thả được kiểm tra lại bằng cách đọc toàn bộ chuỗi thẻ sau khi thả.
+
+\paragraph{Trạng thái nguyên vẹn/hư hại.} Chọn từng box \emph{trên ảnh} (không chọn trên khung căn chỉnh) rồi đặt:
+\begin{itemize}
+  \item \textcolor{intact}{\textbf{intact}}: chữ rõ, đủ nét;
+  \item \textcolor{damaged}{\textbf{damaged}} kèm mức: \textbf{1} -- mờ nhưng vẫn đọc được gần như toàn bộ nét; \textbf{2} -- mất khoảng 40--70\% nét, phải quan sát kỹ mới nhận ra; \textbf{3} -- hỏng gần như hoàn toàn (khoảng 90\%), không thể nhận ra.
+\end{itemize}
+Chỉ xét độ rõ của nét khắc, không xét chữ đúng hay sai~\cite{tutorial2026}. Mô hình DINO tự gắn \emph{damaged} (chưa có mức) cho một số box. Tất cả các box này đều được xem lại: chuyển về \emph{intact} nếu chữ rõ (phần lớn trường hợp là vết loang trên nền giấy, không phải nét chữ hỏng), hoặc chọn mức nếu chữ hỏng thật.
+
+\paragraph{Cờ đặc biệt.}
+\begin{itemize}
+  \item \textbf{Unknown}: box mang nhãn □; công cụ bắt buộc box này ở trạng thái \emph{damaged}.
+  \item \textbf{Unavailable Font}: box mang nhãn \code{@}; cờ được công cụ tự khoá ở True.
+  \item \textbf{Expert Prediction}: chữ nằm trong 〔\,〕, tức chữ do người biên soạn đoán định (Phàm lệ Tập~2). Chỗ 「[為]」 ở 12231 là cùng dấu này, chỉ khác kiểu ngoặc. Trạng thái hư hại của box vẫn đánh theo ảnh: 𥸷 bị mòn (mức~1), còn 為 khắc rõ nên giữ \emph{intact}.
+  \item \textbf{Suspicious}: nguồn đủ về số lượng nhưng chữ trên bia khác chữ trong PDF. Phần lớn là dị thể: sách đã chính thể hoá theo Phàm lệ, còn bia khắc tục thể (竜/龍, 銭/錢, 壹/一, 貳/二, 叄/三, 拾/十, 陸/六, 肆/四, 宝/寶, 礼/禮, 証/證, 旹/時, 賛/讃\ldots). Một số ô bia khắc hẳn chữ khác (慈 thay 茲, 青 thay 清) cũng được đánh Suspicious. Theo trợ giảng, ô dùng ký hiệu lặp (khắc gọn thay cho chữ lặp lại) cũng được đánh Suspicious. Các cụm lặp trong bộ dữ liệu này (老老, 上上, 悠悠, 如如, 子子孫孫) đều được khắc đủ chữ, nên không cần đánh dấu.
+\end{itemize}
+Bấm \ui{Apply Changes} để ghi nhận. Công cụ từ chối lưu nếu còn box \emph{damaged} chưa chọn mức. Thông báo này đã giúp phát hiện một cờ \emph{Unknown} còn sót ở mặt 12231.
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 5 -- Cắt vùng ảnh}
+Khung crop (màu cam) được kéo sao cho bao trọn trán bia và toàn bộ thân văn, đồng thời loại bỏ lề giấy, chữ viết tay, con dấu, nhãn số hiệu và phần lớn hoa văn diềm. Toạ độ khung được tính từ hợp của tất cả box cộng thêm khoảng 40--100\,px lề, rồi kiểm tra lại bằng mắt trên ảnh thu nhỏ trước khi kéo. Khi lưu, công cụ tự thu nhỏ để cạnh dài nhất của vùng crop không vượt quá 4096\,px. Trường \code{image\_resize} ghi lại hệ số thu nhỏ đó.
+
+% -----------------------------------------------------------------------------
+\subsection{Bước 6 -- Xác minh và lưu}
+Màn hình \ui{Review} hiển thị ảnh đã crop với box và nhãn, chuỗi kết quả cuối (\ui{Final Result}) và JSON xem trước. Chuỗi \ui{Final Result} được đọc đối chiếu với nguồn: \code{<miss>} phải đứng đúng chỗ, và chữ bị loại không được xuất hiện. Sau đó bấm \ui{Save Annotation}.
+
+% -----------------------------------------------------------------------------
+\subsection{Gộp phiên và hậu kiểm}
+\label{sec:merge}
+Theo tutorial, nếu tải về nhiều lần thì gộp từng tệp JSON cùng tên bằng cách đưa các phần tử vào chung một mảng, và với ảnh xuất hiện nhiều lần thì chỉ giữ bản lưu mới nhất. Việc gộp hai phiên được làm bằng lệnh \code{merge} của công cụ hậu kiểm (Phụ lục~\ref{app:tool}). Lệnh này cũng bảo đảm mỗi ảnh chỉ nằm ở \emph{một} trong hai tệp \code{text\_annotations} và \code{source\_mismatches}. Bộ dữ liệu sau khi gộp được kiểm tra tự động theo các tiêu chí:
+\begin{enumerate*}[label=(\alph*)]
+  \item đủ 9 ảnh và đủ nội dung;
+  \item Box ID liên tục $1..n$;
+  \item mọi box nằm trong ảnh;
+  \item cờ trạng thái hợp lệ (damaged có mức; □ đi với Unknown; \code{@} đi với Unavailable Font; \code{MISS} không mang cờ);
+  \item chuỗi nhãn khớp nguyên văn: bằng nhau với mặt khớp; bằng nhau sau khi bỏ \code{MISS} với \emph{Missing}; với \emph{Extra} thì chuỗi nhãn cộng các ký tự bị loại phải đúng bằng nguồn và chuỗi nhãn giữ nguyên thứ tự của nguồn.
+\end{enumerate*}
+Ngoài ra, tệp gộp được kiểm tra lại bằng chính các hàm \code{validate\_*} của công cụ gán nhãn. Kết quả ở Bảng~\ref{tab:validation}.

@@ -1,0 +1,37 @@
+\section{Thảo luận}
+\label{sec:discussion}
+
+\subsection{Chất lượng của nội dung trích xuất}
+Bước trích xuất PDF suy Unicode bằng cách so khớp hình glyph với phông tham chiếu, nên sinh ra ba loại lỗi có hệ thống:
+\begin{enumerate*}[label=(\roman*)]
+  \item \emph{mất glyph}: chữ không khớp được với phông nào thì bị bỏ qua. Đây là trường hợp của 讃 (2 lần), 黎, 鄧, 叶 và 爱処. Có thể phát hiện loại lỗi này bằng cách tìm khoảng trống bất thường giữa các glyph trên dòng PDF;
+  \item \emph{nhầm glyph gần giống}: 足 thay cho 是, 𫣞 thay cho 儷, ⿈ (bộ thủ) thay cho 黃, Ð thay cho Đ;
+  \item \emph{lẫn ký hiệu biên tập}: số chú thích (陸高³, 提¹吏), ngoặc và khuyên tròn.
+\end{enumerate*}
+Lỗi loại (i) nguy hiểm nhất. Nếu không sửa, số ký tự nguồn ít hơn số chữ trên bia, dễ bị kết luận nhầm là \emph{Missing Content}. Đây chính là chỗ bản nháp ban đầu của 11509 đã sai. Bài học rút ra: trước khi kết luận chênh lệch, phải đối chiếu nội dung với \emph{PDF} chứ không chỉ với JSON.
+
+\subsection{Hành vi của mô hình phát hiện}
+Bộ phát hiện AutoHDR cho kết quả tốt trên thân văn có cột đều. Tuy vậy, các lỗi lặp lại sau đây cần được kiểm tra thủ công ở mọi ảnh:
+\begin{itemize}
+  \item phát hiện cả chữ viết tay ở lề, con dấu và nhãn số hiệu (ở phiên~2, mỗi ảnh phải xoá 29--50 box);
+  \item bỏ sót chữ trên trán bia khi chữ tối khắc trên nền sáng hoặc nằm trong ô hoa văn (12231, 12867, 12886), và bỏ sót chữ một nét như 一;
+  \item chia một chữ cấu trúc trên--dưới thành hai box (曾, 長, 食, 蒥, 孟), hoặc gộp hai chữ nhỏ song song thành một box (08457);
+  \item tự gắn \emph{damaged} (chưa có mức) cho một số ô có vết loang, phần lớn thực ra là chữ nguyên vẹn.
+\end{itemize}
+Heuristic sắp thứ tự đọc chỉ phù hợp với bố cục cột đều. Bia có trán đọc từ giữa ra, cột chữ nhỏ chen giữa hoặc cặp chữ song song đều cần sắp theo nhóm.
+
+\subsection{Các quyết định mang tính chủ quan và hạn chế}
+\begin{itemize}
+  \item \textbf{Mức hư hại} được đánh giá bằng mắt theo mô tả định tính của tutorial (khoảng 40--70\% hay khoảng 90\% nét bị mất), nên ranh giới giữa mức~1 và mức~2 không tránh khỏi chủ quan. Để giảm sai lệch, mọi ô hư hại đều được xem ở cùng độ phóng (lưới ô chữ) thay vì trên ảnh toàn cảnh.
+  \item \textbf{Suspicious cho dị thể}: dị thể được hiểu là ``cùng chữ, cùng nghĩa, khác tự dạng'' theo tutorial. Ranh giới được áp dụng thống nhất: ô được đánh dấu khi chữ khắc khác chữ in ở cấp \emph{thành phần} (khác bộ, khác thành phần, viết giản lược, lối thảo) hoặc là một chữ khác (慈/茲, 青/清). Khác biệt chỉ ở hình nét của cùng một tự dạng thì không đánh dấu. Ví dụ, phần đầu 丶丿 hay 爫 của 為/爲 không phân biệt được chắc chắn trên thác bản mòn, nên các ô 為 khắc đủ thành phần không bị đánh dấu.
+  \item \textbf{\code{[為]} ở 12231} dùng ngoặc vuông ASCII, loại ngoặc Phàm lệ Tập~2 không định nghĩa (Phàm lệ chỉ quy định 〔\,〕 cho chữ đoán định). Cùng bản in này đặt 〔𥸷〕 trong ngoặc toàn khổ, và bia khắc ô này dạng gần 为, nên ngoặc được hiểu là dấu đoán định của người biên soạn: xoá ngoặc, gán Expert Prediction và Suspicious.
+  \item \textbf{Ghi chú mismatch của 08456} còn để trống (trường này không bắt buộc với Extra Content). Lý do chi tiết được trình bày ở Mục~\ref{sec:mismatch}.
+  \item \textbf{Phụ thuộc phiên Kaggle}: dữ liệu chỉ nằm trên máy ảo trong thời gian phiên chạy. Rủi ro này được giảm bằng cách \ui{Download All} sau mỗi phiên rồi gộp lại theo quy tắc của tutorial (Mục~\ref{sec:merge}).
+\end{itemize}
+
+\subsection{Bài học kinh nghiệm}
+\begin{enumerate}
+  \item Đọc kỹ Phàm lệ của \emph{từng tập} trước khi chuẩn hoá: cùng là ngoặc nhưng 〔\,〕, \code{［］} và \code{[\,]} mang ý nghĩa khác nhau; khuyên tròn có khi được khắc trên bia, có khi không.
+  \item Không ``ép số'' cho khớp. Số box và số ký tự chỉ được bằng nhau khi từng box mang đúng chữ của nó. Mọi chênh lệch còn lại phải được ghi nhận đúng loại kèm bằng chứng.
+  \item Luôn soát kết quả bằng lưới ô chữ (ảnh cắt từng box kèm nhãn theo thứ tự đọc). Cách này phát hiện lệch nhãn nhanh hơn nhiều so với nhìn ảnh toàn cảnh, và là cách đã phát hiện lỗi 219/313 box ở 11508.
+\end{enumerate}

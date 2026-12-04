@@ -1,0 +1,2023 @@
+[
+  {
+    "image": "11509.jpg",
+    "bounding_boxes": {
+      "1": {
+        "bbox": [
+          2470.790283203125,
+          1627.4017333984375,
+          2696,
+          1910
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 1
+      },
+      "2": {
+        "bbox": [
+          1931,
+          1680,
+          2191,
+          1938
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 2
+      },
+      "3": {
+        "bbox": [
+          1460,
+          1664.899658203125,
+          1692,
+          1917
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 3
+      },
+      "4": {
+        "bbox": [
+          937,
+          1683,
+          1181,
+          1931
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 4
+      },
+      "5": {
+        "bbox": [
+          2647.999755859375,
+          2256,
+          2752.000244140625,
+          2308
+        ],
+        "status": "intact",
+        "damage_level": null,
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "order": 5
+      },
+      "6": {
+        "bbox": [
+          2645,
+          2323,
+          2768,
+          2439
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 6
+      },
+      "7": {
+        "bbox": [
+          2652,
+          2447,
+          2761,
+          2554
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 7
+      },
+      "8": {
+        "bbox": [
+          2665,
+          2557,
+          2755,
+          2653
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 8
+      },
+      "9": {
+        "bbox": [
+          2665,
+          2662,
+          2761,
+          2729
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 9
+      },
+      "10": {
+        "bbox": [
+          2671,
+          2737,
+          2774,
+          2847
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 10
+      },
+      "11": {
+        "bbox": [
+          2658,
+          2853,
+          2774,
+          2973
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 11
+      },
+      "12": {
+        "bbox": [
+          2662,
+          2976,
+          2778,
+          3079
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 12
+      },
+      "13": {
+        "bbox": [
+          2671,
+          3094,
+          2781,
+          3206
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 13
+      },
+      "14": {
+        "bbox": [
+          2681,
+          3206,
+          2771,
+          3300
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 14
+      },
+      "15": {
+        "bbox": [
+          2658,
+          3308,
+          2768,
+          3418
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": true,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 15
+      },
+      "16": {
+        "bbox": [
+          2668,
+          3430,
+          2778,
+          3547
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 16
+      },
+      "17": {
+        "bbox": [
+          2671,
+          3550,
+          2781,
+          3672
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 17
+      },
+      "18": {
+        "bbox": [
+          2662,
+          3682,
+          2778,
+          3785
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 18
+      },
+      "19": {
+        "bbox": [
+          2674,
+          3792,
+          2784,
+          3921
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 19
+      },
+      "20": {
+        "bbox": [
+          2678,
+          3933,
+          2787,
+          4043
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 20
+      },
+      "21": {
+        "bbox": [
+          2684,
+          4046,
+          2781,
+          4162
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 21
+      },
+      "22": {
+        "bbox": [
+          2681,
+          4182,
+          2771,
+          4266
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 22
+      },
+      "23": {
+        "bbox": [
+          2662,
+          4275,
+          2771,
+          4385
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 23
+      },
+      "24": {
+        "bbox": [
+          2671,
+          4385,
+          2781,
+          4482
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 24
+      },
+      "25": {
+        "bbox": [
+          2671,
+          4488,
+          2781,
+          4591
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 25
+      },
+      "26": {
+        "bbox": [
+          2674,
+          4594,
+          2771,
+          4691
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 26
+      },
+      "27": {
+        "bbox": [
+          2665,
+          4707,
+          2774,
+          4810
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 27
+      },
+      "28": {
+        "bbox": [
+          2674,
+          4830,
+          2771,
+          4914
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 28
+      },
+      "29": {
+        "bbox": [
+          2661,
+          4919,
+          2787,
+          5036
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 29
+      },
+      "30": {
+        "bbox": [
+          2664,
+          5039,
+          2783,
+          5154
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 30
+      },
+      "31": {
+        "bbox": [
+          2670,
+          5151,
+          2786,
+          5250
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 31
+      },
+      "32": {
+        "bbox": [
+          2661,
+          5250,
+          2781,
+          5358
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 32
+      },
+      "33": {
+        "bbox": [
+          2665,
+          5365,
+          2784,
+          5472
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 2,
+        "order": 33
+      },
+      "34": {
+        "bbox": [
+          2662,
+          5478,
+          2771,
+          5575
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 34
+      },
+      "35": {
+        "bbox": [
+          2662,
+          5575,
+          2765,
+          5678
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 35
+      },
+      "36": {
+        "bbox": [
+          2482.000244140625,
+          2270,
+          2598,
+          2318
+        ],
+        "status": "intact",
+        "damage_level": null,
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "order": 36
+      },
+      "37": {
+        "bbox": [
+          2478,
+          2321,
+          2594,
+          2447
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 37
+      },
+      "38": {
+        "bbox": [
+          2471,
+          2447,
+          2607,
+          2560
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 38
+      },
+      "39": {
+        "bbox": [
+          2487,
+          2570,
+          2610,
+          2692
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 39
+      },
+      "40": {
+        "bbox": [
+          2497,
+          2695,
+          2613,
+          2792
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 40
+      },
+      "41": {
+        "bbox": [
+          2487,
+          2799,
+          2623,
+          2915
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 41
+      },
+      "42": {
+        "bbox": [
+          2491,
+          2918,
+          2613,
+          3053
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 42
+      },
+      "43": {
+        "bbox": [
+          2313,
+          2465,
+          2429,
+          2610
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 43
+      },
+      "44": {
+        "bbox": [
+          2323,
+          2621,
+          2426,
+          2695
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 44
+      },
+      "45": {
+        "bbox": [
+          2113,
+          2262,
+          2249,
+          2384
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 45
+      },
+      "46": {
+        "bbox": [
+          2130,
+          2383,
+          2252,
+          2473
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 46
+      },
+      "47": {
+        "bbox": [
+          2123,
+          2466,
+          2246,
+          2544
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 47
+      },
+      "48": {
+        "bbox": [
+          2123,
+          2542,
+          2252,
+          2649
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 48
+      },
+      "49": {
+        "bbox": [
+          2136,
+          2911,
+          2265,
+          3005
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 49
+      },
+      "50": {
+        "bbox": [
+          2136,
+          3018,
+          2252,
+          3060
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 50
+      },
+      "51": {
+        "bbox": [
+          2139,
+          3066,
+          2236,
+          3176
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 51
+      },
+      "52": {
+        "bbox": [
+          2139,
+          3181,
+          2255,
+          3287
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 52
+      },
+      "53": {
+        "bbox": [
+          2133,
+          3530,
+          2249,
+          3653
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 53
+      },
+      "54": {
+        "bbox": [
+          2126,
+          3656,
+          2255,
+          3759
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 54
+      },
+      "55": {
+        "bbox": [
+          2142,
+          3756,
+          2252,
+          3859
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 55
+      },
+      "56": {
+        "bbox": [
+          2126,
+          3859,
+          2268,
+          3962
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 56
+      },
+      "57": {
+        "bbox": [
+          2117,
+          4198,
+          2246,
+          4295
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 57
+      },
+      "58": {
+        "bbox": [
+          2123,
+          4291,
+          2252,
+          4388
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 58
+      },
+      "59": {
+        "bbox": [
+          2130,
+          4385,
+          2246,
+          4520
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 59
+      },
+      "60": {
+        "bbox": [
+          2132,
+          4516,
+          2252,
+          4637
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 60
+      },
+      "61": {
+        "bbox": [
+          2142,
+          4862,
+          2233,
+          4946
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 61
+      },
+      "62": {
+        "bbox": [
+          2133,
+          4946,
+          2236,
+          5043
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 62
+      },
+      "63": {
+        "bbox": [
+          2133,
+          5039,
+          2249,
+          5136
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 63
+      },
+      "64": {
+        "bbox": [
+          2130,
+          5123,
+          2252,
+          5246
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 64
+      },
+      "65": {
+        "bbox": [
+          2122,
+          5483,
+          2251,
+          5607
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 2,
+        "order": 65
+      },
+      "66": {
+        "bbox": [
+          2124,
+          5632,
+          2262,
+          5744
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 2,
+        "order": 66
+      },
+      "67": {
+        "bbox": [
+          2123,
+          5746,
+          2261,
+          5853
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 2,
+        "order": 67
+      },
+      "68": {
+        "bbox": [
+          2120,
+          5855,
+          2242,
+          5978
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 68
+      },
+      "69": {
+        "bbox": [
+          1939,
+          2268,
+          2075,
+          2387
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 69
+      },
+      "70": {
+        "bbox": [
+          1952,
+          2389,
+          2062,
+          2495
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 70
+      },
+      "71": {
+        "bbox": [
+          1955,
+          2489,
+          2065,
+          2583
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 71
+      },
+      "72": {
+        "bbox": [
+          1962,
+          2583,
+          2071,
+          2673
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 72
+      },
+      "73": {
+        "bbox": [
+          1959,
+          2902,
+          2068,
+          3018
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 73
+      },
+      "74": {
+        "bbox": [
+          1949,
+          3011,
+          2065,
+          3102
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 74
+      },
+      "75": {
+        "bbox": [
+          1962,
+          3102,
+          2065,
+          3189
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 75
+      },
+      "76": {
+        "bbox": [
+          1968,
+          3190,
+          2071,
+          3284
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 76
+      },
+      "77": {
+        "bbox": [
+          1946,
+          3553,
+          2075,
+          3656
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 77
+      },
+      "78": {
+        "bbox": [
+          1952,
+          3656,
+          2055,
+          3740
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 78
+      },
+      "79": {
+        "bbox": [
+          1955,
+          3734,
+          2059,
+          3837
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 79
+      },
+      "80": {
+        "bbox": [
+          1952,
+          3833,
+          2068,
+          3956
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 80
+      },
+      "81": {
+        "bbox": [
+          1952,
+          4201,
+          2055,
+          4298
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 81
+      },
+      "82": {
+        "bbox": [
+          1959,
+          4301,
+          2055,
+          4385
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 82
+      },
+      "83": {
+        "bbox": [
+          1962,
+          4382,
+          2065,
+          4485
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 83
+      },
+      "84": {
+        "bbox": [
+          1972,
+          4485,
+          2055,
+          4588
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 84
+      },
+      "85": {
+        "bbox": [
+          1955,
+          4865,
+          2046,
+          4943
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 85
+      },
+      "86": {
+        "bbox": [
+          1959,
+          4949,
+          2055,
+          5046
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 86
+      },
+      "87": {
+        "bbox": [
+          1952,
+          5049,
+          2062,
+          5126
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 87
+      },
+      "88": {
+        "bbox": [
+          1943,
+          5142,
+          2046,
+          5220
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 88
+      },
+      "89": {
+        "bbox": [
+          1939,
+          5516,
+          2042,
+          5613
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 89
+      },
+      "90": {
+        "bbox": [
+          1936,
+          5620,
+          2046,
+          5729
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 90
+      },
+      "91": {
+        "bbox": [
+          1933,
+          5729,
+          2062,
+          5845
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 91
+      },
+      "92": {
+        "bbox": [
+          1936,
+          5842,
+          2059,
+          5971
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 92
+      },
+      "93": {
+        "bbox": [
+          1393,
+          2886,
+          1525,
+          3024
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 93
+      },
+      "94": {
+        "bbox": [
+          1230,
+          2118,
+          1372,
+          2257
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 94
+      },
+      "95": {
+        "bbox": [
+          1228,
+          2310,
+          1370,
+          2442
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 95
+      },
+      "96": {
+        "bbox": [
+          1240,
+          2468,
+          1353,
+          2597
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 96
+      },
+      "97": {
+        "bbox": [
+          1235,
+          2621,
+          1348,
+          2757
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 97
+      },
+      "98": {
+        "bbox": [
+          1224,
+          2795,
+          1356,
+          2924
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 98
+      },
+      "99": {
+        "bbox": [
+          1227,
+          2936,
+          1356,
+          3045
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 99
+      },
+      "100": {
+        "bbox": [
+          1235,
+          3052,
+          1357,
+          3161
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": null,
+        "order": 100
+      },
+      "101": {
+        "bbox": [
+          1228,
+          3173,
+          1348,
+          3250
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 101
+      },
+      "102": {
+        "bbox": [
+          1235,
+          3260,
+          1348,
+          3363
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 102
+      },
+      "103": {
+        "bbox": [
+          1246,
+          3379,
+          1330,
+          3488
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 103
+      },
+      "104": {
+        "bbox": [
+          1232,
+          3492,
+          1341,
+          3550
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 104
+      },
+      "105": {
+        "bbox": [
+          1236,
+          3556,
+          1343,
+          3659
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 105
+      },
+      "106": {
+        "bbox": [
+          1233,
+          3669,
+          1346,
+          3785
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 106
+      },
+      "107": {
+        "bbox": [
+          1233,
+          3792,
+          1340,
+          3882
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 107
+      },
+      "108": {
+        "bbox": [
+          1054,
+          3914,
+          1167,
+          4049
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 108
+      },
+      "109": {
+        "bbox": [
+          1058,
+          4053,
+          1167,
+          4175
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 109
+      },
+      "110": {
+        "bbox": [
+          1058,
+          4178,
+          1170,
+          4282
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 110
+      },
+      "111": {
+        "bbox": [
+          1062,
+          4282,
+          1166,
+          4398
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 111
+      },
+      "112": {
+        "bbox": [
+          1069,
+          4404,
+          1175,
+          4501
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 112
+      },
+      "113": {
+        "bbox": [
+          1070,
+          4498,
+          1186,
+          4618
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 2,
+        "order": 113
+      },
+      "114": {
+        "bbox": [
+          1066,
+          4616,
+          1182,
+          4712
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": 1,
+        "order": 114
+      },
+      "115": {
+        "bbox": [
+          1064,
+          4717,
+          1167,
+          4827
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 115
+      },
+      "116": {
+        "bbox": [
+          885,
+          4075,
+          985,
+          4172
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 116
+      },
+      "117": {
+        "bbox": [
+          885,
+          4178,
+          985,
+          4269
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 117
+      },
+      "118": {
+        "bbox": [
+          895,
+          4269,
+          988,
+          4359
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 118
+      },
+      "119": {
+        "bbox": [
+          893,
+          4362,
+          993,
+          4491
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 119
+      },
+      "120": {
+        "bbox": [
+          888,
+          4498,
+          995,
+          4588
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 120
+      },
+      "121": {
+        "bbox": [
+          890,
+          4582,
+          1003,
+          4714
+        ],
+        "status": "damaged",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": true,
+        "damage_level": 2,
+        "order": 121
+      },
+      "122": {
+        "bbox": [
+          898,
+          4710,
+          998,
+          4833
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 122
+      },
+      "123": {
+        "bbox": [
+          903,
+          4830,
+          1003,
+          4920
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 123
+      },
+      "124": {
+        "bbox": [
+          900,
+          4926,
+          993,
+          5030
+        ],
+        "status": "intact",
+        "unknown": false,
+        "unavailable_font": false,
+        "expert_prediction": false,
+        "suspicious": false,
+        "damage_level": null,
+        "order": 124
+      }
+    },
+    "annotations": {
+      "1": "萬",
+      "2": "代",
+      "3": "貽",
+      "4": "芳",
+      "5": "一",
+      "6": "親",
+      "7": "母",
+      "8": "同",
+      "9": "田",
+      "10": "陸",
+      "11": "高",
+      "12": "坐",
+      "13": "落",
+      "14": "同",
+      "15": "@",
+      "16": "處",
+      "17": "東",
+      "18": "近",
+      "19": "黎",
+      "20": "登",
+      "21": "榮",
+      "22": "西",
+      "23": "近",
+      "24": "大",
+      "25": "路",
+      "26": "南",
+      "27": "近",
+      "28": "阮",
+      "29": "德",
+      "30": "曜",
+      "31": "北",
+      "32": "近",
+      "33": "阮",
+      "34": "廷",
+      "35": "珖",
+      "36": "一",
+      "37": "錢",
+      "38": "使",
+      "39": "錢",
+      "40": "五",
+      "41": "十",
+      "42": "貫",
+      "43": "讚",
+      "44": "曰",
+      "45": "清",
+      "46": "河",
+      "47": "壯",
+      "48": "縣",
+      "49": "及",
+      "50": "一",
+      "51": "名",
+      "52": "疆",
+      "53": "維",
+      "54": "吾",
+      "55": "父",
+      "56": "母",
+      "57": "厥",
+      "58": "德",
+      "59": "馨",
+      "60": "香",
+      "61": "圜",
+      "62": "閭",
+      "63": "咸",
+      "64": "戴",
+      "65": "顯",
+      "66": "號",
+      "67": "孔",
+      "68": "彰",
+      "69": "享",
+      "70": "神",
+      "71": "有",
+      "72": "所",
+      "73": "奕",
+      "74": "世",
+      "75": "不",
+      "76": "忘",
+      "77": "前",
+      "78": "功",
+      "79": "增",
+      "80": "貴",
+      "81": "後",
+      "82": "嗣",
+      "83": "克",
+      "84": "昌",
+      "85": "因",
+      "86": "銘",
+      "87": "于",
+      "88": "石",
+      "89": "申",
+      "90": "錫",
+      "91": "無",
+      "92": "疆",
+      "93": "時",
+      "94": "景",
+      "95": "興",
+      "96": "萬",
+      "97": "萬",
+      "98": "年",
+      "99": "之",
+      "100": "十",
+      "101": "五",
+      "102": "桂",
+      "103": "月",
+      "104": "上",
+      "105": "澣",
+      "106": "令",
+      "107": "旦",
+      "108": "塾",
+      "109": "容",
+      "110": "洪",
+      "111": "錦",
+      "112": "阮",
+      "113": "監",
+      "114": "生",
+      "115": "撰",
+      "116": "本",
+      "117": "縣",
+      "118": "文",
+      "119": "鷟",
+      "120": "社",
+      "121": "提",
+      "122": "吏",
+      "123": "阮",
+      "124": "寫"
+    },
+    "crop": {
+      "top_left": [
+        588,
+        1414
+      ],
+      "top_right": [
+        2581,
+        1414
+      ],
+      "bottom_right": [
+        2581,
+        5510
+      ],
+      "bottom_left": [
+        588,
+        5510
+      ]
+    },
+    "image_resize": {
+      "source_size": [
+        3840,
+        6603
+      ],
+      "output_size": [
+        3449,
+        5931
+      ],
+      "scale_x": 0.89817708,
+      "scale_y": 0.89822808
+    }
+  }
+]

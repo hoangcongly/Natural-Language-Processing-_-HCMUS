@@ -1,0 +1,77 @@
+# Lab 02 — Evaluating Lightweight VLM and OCR Models on OPRB (9,000 Test Pages)
+
+Bộ mã nguồn thực nghiệm, marimo notebooks cho **molab** (`molab.marimo.io`), pipeline phân tích tổng hợp và template báo cáo **LaTeX đúng 3 trang A4** (`< 4 pages`) đánh giá **8 mô hình nhẹ (≤ 4B, zero-shot)** trên toàn bộ tập test OPRB (6,000 `text` + 3,000 `nontext`).
+
+## 1. Danh sách 8 mô hình đánh giá
+
+| Key | Mô hình | Họ kiến trúc | Quy mô | Notebook molab |
+|---|---|---|---|---|
+| `tesseract` | Tesseract 5 (LSTM) | OCR Model (Classical) | ~15M (CPU) | `01_run_tesseract.py` |
+| `ppocr_v5` | PaddleOCR (PP-OCRv5) | OCR Model (2-Stage) | ~45M | `02_run_paddle_models.py` |
+| `surya` | Surya OCR | OCR Model (Transformer) | ~650M | `03_run_surya.py` |
+| `paddleocr_vl_1_6` | PaddleOCR-VL-1.6 (`PP-DocLayoutV3` + VLM) | Specialized OCR-VLM | 0.9B | `02_run_paddle_models.py` |
+| `glm_ocr` | GLM-OCR (`zai-org/GLM-OCR`) | Specialized OCR-VLM | 0.9B | `04_run_vllm_vlms.py` |
+| `deepseek_ocr_2` | DeepSeek-OCR-2 (`deepseek-ai/DeepSeek-OCR-2`) | Specialized OCR-VLM | 3.0B (MoE) | `04_run_vllm_vlms.py` |
+| `qwen2_5_vl_3b` | Qwen2.5-VL-3B-Instruct *(Baseline thầy)* | General VLM | 3.0B | `04_run_vllm_vlms.py` |
+| `qwen3_vl_4b` | Qwen3-VL-4B-Instruct | General VLM | 4.0B | `04_run_vllm_vlms.py` |
+
+## 2. Cấu trúc thư mục
+
+- `src/oprb_bench/`:
+  - `config.py`: bảng đăng ký 8 model, nhóm quang học (`See-Through`, `Dark Opaque`, `Light Opaque`), 4 mức mật độ.
+  - `dataset.py`: tải **chỉ** `test/{text,nontext}/{img,gt}.tar.gz` vào `/tmp/oprb_test`, tạo tập con phân tầng 300 ảnh đo latency chuẩn (`latency_subset.json`), thống kê Dataset Statistics & vẽ hình mẫu 6 loại occlusion.
+  - `metrics.py`: giữ nguyên 100% logic chấm điểm của notebook giảng viên (`Raw`) + track phụ `Plain-Text Normalized` (bóc Markdown/HTML công bằng cho mọi model).
+  - `io_utils.py`: ghi checkpoint append-only `.jsonl` (`O(1)` thay vì ghi đè CSV `O(N^2)`), hỗ trợ resume & auto-backup lên Hugging Face Dataset repo riêng.
+  - `runners/`: 8 runner chuyên biệt, hỗ trợ `vLLM` (BF16) + `Transformers` fallback + đo single-image latency (`batch=1`) & Peak VRAM.
+  - `analysis.py`: tổng hợp cả 8 model → sinh bảng LaTeX (`table_main.tex`, `table_dataset.tex`), biểu đồ vector PDF (`fig_robustness_combined.pdf`, `fig_pareto_efficiency.pdf`) và lọc tự động ví dụ định tính (`qualitative_candidates.json`).
+- `scripts/`: các lệnh CLI (`prepare_dataset.py`, `run_model.py`, `analyze_results.py`, `build_qualitative.py`).
+- `notebooks_molab/`: 5 notebook marimo độc lập theo từng nhóm thư viện (tránh xung đột pip trên `molab.marimo.io`).
+- `report/`: mã nguồn LaTeX báo cáo 2 cột đúng 3 trang A4.
+
+## 3. Quy trình chạy trên `molab.marimo.io` (tránh mất dữ liệu & xung đột thư viện)
+
+### Bước 0 — Đóng gói code mang lên molab
+Từ thư mục `Labs/Lab02/` trên máy Mac:
+```bash
+zip -r oprb_lab02_code.zip src scripts
+```
+*(Mỗi lần tạo 1 notebook trên molab, tải file `oprb_lab02_code.zip` vào file browser của notebook đó — notebook sẽ tự giải nén `src/` khi mở!)*
+
+> **Mẹo cực quan trọng trên molab:**
+> 1. Bật GPU **NVIDIA RTX Pro 6000 (96 GB VRAM)** ở nút Specs trên header của molab trước khi chạy notebooks `02`, `03`, `04`.
+> 2. Tạo 1 **Hugging Face Dataset repo private** (ví dụ `username/oprb-lab02-backups`) và điền `HF_TOKEN` vào mục **Secrets** của molab + điền tên repo vào ô `hf_repo` trong notebook → cứ mỗi 500 ảnh sẽ tự đẩy `per_image_results.jsonl` lên HF, **không bao giờ lo molab reset sandbox mất dữ liệu!**
+> 3. Dataset OPRB và HF model cache luôn nằm ở `/tmp` (scratch disk), chỉ có file `results/<model>/per_image_results.jsonl` (~30–50 MB) nằm trong workspace.
+
+### Bước 1 — Chạy Dataset Statistics & tạo tập con Latency chuẩn
+- Mở `notebooks_molab/00_dataset_stats.py` trên molab (CPU là đủ) → bấm **Download OPRB Test & Compute Stats**.
+- Tải về máy `results/dataset_stats/` (gồm `dataset_stats.json`, `latency_subset.json`, các CSV) và `report/figures/fig_occlusion_grid.pdf`.
+
+### Bước 2 — Smoke test (5 ảnh/category) rồi chạy Full 9,000 ảnh
+1. **Model 1 (`tesseract`)**: mở `01_run_tesseract.py` trên molab hoặc chạy ngay local trên Mac M5:
+   ```bash
+   brew install tesseract
+   python scripts/run_model.py --model tesseract --run-latency-bench
+   ```
+2. **Model 2 & 4 (`ppocr_v5`, `paddleocr_vl_1_6`)**: mở `02_run_paddle_models.py` (gắn RTX Pro 6000) → chạy `ppocr_v5` trước, rồi chọn `paddleocr_vl_1_6`. *(Nếu cần cài Paddle GPU đúng CUDA trên molab, chạy `!pip install paddlepaddle-gpu` trước khi bấm Run).*
+3. **Model 3 (`surya`)**: mở `03_run_surya.py` (gắn RTX Pro 6000) → bấm Run.
+4. **Model 5, 6, 7, 8 (`qwen2_5_vl_3b`, `qwen3_vl_4b`, `deepseek_ocr_2`, `glm_ocr`)**: mở `04_run_vllm_vlms.py` (gắn RTX Pro 6000):
+   - Nên đặt `max_samples = 5` smoke-test 1 lượt cho mỗi model để xác nhận load chuẩn, sau đó xóa folder kết quả smoke-test và đặt `max_samples = 0` (**ALL 9,000 pages**) để chạy chính thức!
+   - Tải về máy thư mục `results/<model_key>/` (hoặc tải từ HF backup repo) đặt vào `Labs/Lab02/results/<model_key>/`.
+
+### Bước 3 — Tổng hợp 8 mô hình, vẽ biểu đồ & biên dịch PDF 3 trang
+Sau khi gom đủ 8 thư mục kết quả về `Labs/Lab02/results/`:
+```bash
+python scripts/analyze_results.py
+python scripts/build_qualitative.py
+```
+Kiểm tra:
+- `results/analysis/master_overall.csv` (bảng tổng hợp 8 model)
+- `results/analysis/qualitative_candidates.json` (chọn 3 ví dụ định tính sắc nét nhất điền vào mục 4.4)
+- `report/generated/table_main.tex`, `report/generated/table_dataset.tex`
+- `report/figures/fig_robustness_combined.pdf`, `report/figures/fig_pareto_efficiency.pdf`, `report/figures/fig_qualitative_strip.pdf`
+
+Điền các nhận xét `[TODO]` theo số liệu thực tế trong `report/main.tex` rồi biên dịch:
+```bash
+cd report && make
+```
+Kiểm tra số trang của `report/main.pdf` đảm bảo **đúng 3 trang A4** (`< 4 pages`).

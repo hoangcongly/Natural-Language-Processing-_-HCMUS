@@ -1,0 +1,6 @@
+Python 3.12.16
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+exit 0

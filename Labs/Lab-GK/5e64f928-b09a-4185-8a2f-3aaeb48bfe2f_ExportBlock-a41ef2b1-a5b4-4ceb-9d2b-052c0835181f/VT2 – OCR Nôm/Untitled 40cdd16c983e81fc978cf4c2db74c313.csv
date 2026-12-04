@@ -1,0 +1,7 @@
+﻿Mã,Task,Hạn,Sẵn sàng?,Còn chờ
+2.1,Thử OCR Nôm trên 30 trang mẫu,"November 8, 2026",🔵 Đang làm,
+2.2b,Client đầy đủ và test server giả,"November 8, 2026",🟢 Sẵn sàng,
+2.3,Tách cột Nôm và lọc khung chữ,"November 10, 2026",⏳ Đang chờ,2.1 (VT2 OCR Nôm)
+2.4,Chạy PaddleOCR toàn bộ trang Nôm làm bản nền,"November 12, 2026",⏳ Đang chờ,2.1 (VT2 OCR Nôm)
+2.7,Làm sạch và sửa tay Phần 1 Tập 1,"November 21, 2026",⏳ Đang chờ,"2.4 (VT2 OCR Nôm), 3.3 (VT3 Quốc ngữ & dóng hàng), 3.4 (VT3 Quốc ngữ & dóng hàng)"
+2.8,Đạt 95% cho Phần 1 Tập 1,"November 23, 2026",⏳ Đang chờ,"2.7 (VT2 OCR Nôm), 3.5 (VT3 Quốc ngữ & dóng hàng), 2.6 (VT1 Trưởng nhóm)"

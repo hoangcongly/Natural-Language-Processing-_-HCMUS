@@ -1,0 +1,5 @@
+\section{Kết luận}
+\label{sec:conclusion}
+Bài thực hành đã hoàn thành gán nhãn cho đủ \NumImages{} mặt thác bản của bộ \code{\datasetid}, với \NumBoxes{} bounding box gắn nhãn Unicode theo thứ tự đọc, kèm trạng thái bảo tồn, các cờ đặc biệt và vùng crop. Nội dung văn bản được chuẩn hoá đúng theo PDF và các quy ước Phàm lệ. Các khác biệt giữa sách và bia không được che đi bằng cách sửa văn bản mà được ghi nhận minh bạch qua cơ chế mismatch (\NumMismatch{} mặt) và cờ Suspicious (\NumSuspicious{} ô). Mọi quyết định khó đều có minh chứng đối chiếu PDF--bia. Bộ kiểm tra tự động xác nhận dữ liệu nhất quán (\NumChecksPassed/\NumChecks{} mục đạt).
+
+Kinh nghiệm từ bài này cho thấy chất lượng dữ liệu gán nhãn phụ thuộc chủ yếu vào hai việc: kiểm tra nguồn văn bản đến từng glyph, và soát căn chỉnh box--nhãn ở mức từng ô. Hướng phát triển tiếp theo là đưa các phép kiểm tra trong Phụ lục~\ref{app:tool} vào ngay công cụ gán nhãn (cảnh báo khoảng trống glyph trong PDF, cảnh báo box ngoài vùng văn bản, xem trước lưới ô chữ) để giảm công soát thủ công.

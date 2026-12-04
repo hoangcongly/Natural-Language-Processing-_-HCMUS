@@ -1,0 +1,57 @@
+\section{Công cụ hậu kiểm \code{sinonom\_report}}
+\label{app:tool}
+
+\subsection{Mục đích và phạm vi}
+\code{sinonom\_report} là một package Python nhỏ, nằm tại \code{Labs/Lab01/tools/sinonom\_report}. Package này \emph{không} gán nhãn và \emph{không} sửa mã nguồn công cụ SinoNom-Annotation. Nó chỉ đọc các tệp JSON do công cụ xuất ra rồi thực hiện ba việc:
+\begin{enumerate*}[label=(\roman*)]
+  \item gộp các lần \ui{Download All} theo đúng quy tắc của tutorial;
+  \item kiểm tra tính nhất quán của dữ liệu;
+  \item sinh các bảng LaTeX và hình minh chứng dùng trong báo cáo.
+\end{enumerate*}
+Vì vậy mọi số liệu trong báo cáo đều được tính trực tiếp từ dữ liệu nộp bài.
+
+\subsection{Kiến trúc hướng đối tượng}
+Package được chia thành các module theo trách nhiệm (Bảng~\ref{tab:modules}). Các lớp giao tiếp với nhau qua đối tượng dữ liệu, không dùng biến toàn cục.
+
+\begin{table}[H]
+\centering\small
+\caption{Các module và lớp chính của \code{sinonom\_report}}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+Module & Lớp chính & Trách nhiệm \\
+\midrule
+\code{config} & \code{LabPaths} & Gom mọi đường dẫn (ảnh, PDF, JSON, thư mục báo cáo), suy ra từ thư mục gốc của Lab \\
+\code{text} & \code{HanNomText} \newline \code{TextDiffer} \newline \code{TextEdit} & Chuẩn hoá và tách ký tự đúng như công cụ (bỏ dấu câu, giữ ngoặc và \code{@}, tách grapheme); so sánh hai văn bản ở mức ký tự \\
+\code{records} & \code{BoundingBox} \newline \code{AnnotationRecord} \newline \code{RecordStatistics} & Mô hình dữ liệu của một box, một mặt bia và thống kê của mặt bia; tìm box theo chuỗi nhãn (\code{find}); quy đổi crop về toạ độ gốc \\
+\code{dataset} & \code{AnnotationDataset} & Đọc/ghi bộ ba JSON; gộp phiên (\code{merged\_with}): ảnh trùng giữ bản mới, mỗi ảnh chỉ thuộc một trong hai tệp \\
+\code{validation} & \code{DatasetValidator} \newline \code{CheckResult} & Các phép kiểm tra độc lập: độ phủ, ID, hình học, cờ, căn chỉnh nhãn--nguồn \\
+\code{imaging} & \code{SteleImage} \newline \code{PdfSource} \newline \code{Canvas} \newline \code{FontBook} & Cắt và vẽ box trên ảnh bia (màu theo quy ước của công cụ), render vùng trang PDF, ghép hình, lưới ô chữ \\
+\code{evidence} & \code{EvidenceCase} \newline \code{PdfClip} \newline \code{SteleAnchor} & Khai báo dạng dữ liệu cho từng trường hợp đối chiếu: vùng PDF và chuỗi neo để định vị vùng bia \\
+\code{notes} & \code{IMAGE\_NOTES} & Ghi chú ngắn của người gán nhãn cho từng mặt bia, dùng trong bảng của bản tóm tắt 1 trang \\
+\code{figures} & \code{FigureFactory} & Sinh toàn bộ hình: tổng quan, minh chứng, lưới ô chữ, ảnh thu nhỏ cho bản tóm tắt \\
+\code{latex\_export} & \code{LatexTableWriter} & Sinh bảng thống kê (bản đầy đủ và bản gọn cho \code{summary.pdf}), bảng thay đổi nội dung, bảng kiểm tra, phụ lục nguyên văn và macro số liệu \\
+\code{pipeline} & \code{ReportPipeline} & Điều phối các bước trên; được gọi từ CLI \code{\_\_main\_\_} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Một số điểm thiết kế đáng chú ý:
+\begin{itemize}
+  \item \textbf{Đếm ký tự cùng một quy tắc với công cụ.} \code{HanNomText} sao chép đúng quy tắc chuẩn hoá trong \code{text\_alignment.py} của công cụ, nên số ký tự trong báo cáo trùng với số hiển thị trên giao diện.
+  \item \textbf{Định vị bằng nội dung, không bằng toạ độ cứng.} Để vẽ minh chứng, \code{AnnotationRecord.find("黎朝龍")} trả về các Box ID của chuỗi nhãn đó, và \code{SteleImage.highlight} cắt vùng ảnh quanh các box. Nếu gán nhãn thay đổi, hình được sinh lại tự động mà không phải sửa mã.
+  \item \textbf{Dữ liệu tách khỏi mã.} Danh sách trường hợp minh chứng là một bộ \code{EvidenceCase} bất biến (\code{frozen dataclass}). Muốn thêm một trường hợp chỉ cần thêm một dòng dữ liệu.
+\end{itemize}
+
+\subsection{Cách sử dụng}
+\begin{lstlisting}[language=bash]
+cd Labs/Lab01/tools
+# 1) Gộp các lần Download All theo thứ tự thời gian -> ../result/*.json
+python -m sinonom_report merge ../result/sessions/session1_2026-10-22.zip \
+                               ../result/sessions/session2_2026-10-23.zip
+# 2) Chỉ kiểm tra
+python -m sinonom_report validate
+# 3) Kiểm tra + sinh hình (report/figures) + bảng LaTeX (report/generated)
+python -m sinonom_report report
+\end{lstlisting}
+Package cần Python $\ge$ 3.10 cùng các thư viện \code{pymupdf}, \code{Pillow} và \code{regex}.

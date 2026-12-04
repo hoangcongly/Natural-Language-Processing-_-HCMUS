@@ -1,0 +1,125 @@
+\section{Kết quả}
+\label{sec:results}
+
+\subsection{Thống kê tổng quan}
+Bảng~\ref{tab:summary} được sinh tự động từ ba tệp JSON nộp bài. Toàn bộ dữ liệu có \NumBoxes{} box và \NumChars{} ký tự nguồn (sau chuẩn hoá, theo cách đếm của công cụ). \NumNormal{} mặt khớp hoàn toàn và được lưu vào \code{text\_annotations.json}. \NumMismatch{} mặt có chênh lệch nguồn và được lưu vào \code{source\_mismatches.json}: bốn mặt \emph{Extra Content}, một mặt \emph{Missing Content}, không mặt nào phải dùng \emph{Other}.
+
+\input{generated/tab_summary.tex}
+
+Phần lớn ký tự ở trạng thái nguyên vẹn. Ký tự hư hại tập trung ở mặt 08457, là mặt có hàng chữ nhỏ cuối các cột bị mòn mạnh. Cột \emph{Sus.} chủ yếu là các chữ bia khắc dị thể, trong khi sách in chính thể. Riêng 12231 có số lượng lớn vì bia này dùng nhất loạt chữ số kép (壹, 貳, 叄, 拾, 陸) và chữ 銭.
+
+\subsection{Thao tác hiệu chỉnh bounding box}
+Bảng~\ref{tab:boxops} tóm tắt các thao tác ở Bước~3. Với phiên~2, số box ban đầu là kết quả của mô hình phát hiện. Với phiên~1, số box ban đầu là của bản nháp.
+
+\begin{table}[H]
+\centering\small
+\caption{Số box trước và sau khi hiệu chỉnh ở Bước 3}
+\label{tab:boxops}
+\begin{tabularx}{\textwidth}{c c r r r r X}
+\toprule
+Mặt & Phiên & Ban đầu & Xoá & Thêm & Cuối & Nguyên nhân chính \\
+\midrule
+08456 & 1 & 319 & 0 & 0 & 319 & Bản nháp đúng; đã soát từng box \\
+08457 & 1 & 312 & 12 & 14 & 314 & 5 box nhiễu; 7 box gộp cặp chữ song song tách thành 14 box \\
+11508 & 1 & 313 & 1 & 1 & 313 & Box trên vùng trống/mép vỡ; thiếu box chữ 一 \\
+11509 & 1 & 122 & 0 & 2 & 124 & Thiếu box của hai chữ 一 đầu cột \\
+12231 & 2 & 334 & 44 & 11 & 301 & Lề, con dấu, hoa văn; chữ bị chia mảnh; trán bia bị bỏ sót \\
+12867 & 2 & 257 & 29 & 6 & 234 & Chữ viết tay ở lề, con dấu; bỏ sót trán bia, 下, 一 \\
+12884 & 2 & 102 & 30 & 2 & 74 & Chữ viết tay ở lề; 曾 và 節 bị chia mảnh; vết bẩn \\
+12885 & 2 & 122 & 30 & 0 & 92 & Chữ viết tay ở lề; vết bẩn \\
+12886 & 2 & 90 & 50 & 21 & 61 & Cột chữ nhỏ ở giữa bị chia sai; trán bia bị bỏ sót \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Khôi phục chữ bị trích xuất làm rơi}
+\label{sec:restore}
+Bảng~\ref{tab:edits} liệt kê mọi thay đổi \emph{ký tự} ở mục Nguyên văn so với JSON được cấp (không tính thay đổi xuống dòng). Các thay đổi chia làm hai nhóm. Nhóm thứ nhất là chuẩn hoá theo quy định: \code{⿈}~$\to$~\code{黃}, xoá số chú thích, \code{\{虫+買\}}~$\to$~\code{@}, bỏ ngoặc, ngoặc rỗng~$\to$~□. Nhóm thứ hai là trả lại chữ đúng như PDF. Mỗi chỗ thuộc nhóm thứ hai đều được đối chiếu với trang PDF gốc (Hình~\ref{fig:restore}--\ref{fig:restore5}; box xanh dương trên ảnh bia là chữ tương ứng).
+
+\input{generated/tab_content_edits.tex}
+
+\evidencefig{11509_zan}{11509: PDF in 「讃曰：」, JSON trích xuất làm rơi chữ 讃 (trên bia khắc dị thể 賛)}{fig:restore}
+\evidencefig{12886_zan}{12886: PDF in 「讃曰：」, JSON trích xuất làm rơi chữ 讃}{fig:restore2}
+\evidencefig{12884_li}{12884: PDF in 「黎朝龍德四年」, JSON trích xuất làm rơi chữ 黎}{fig:restore3}
+\evidencefig{12231_restore}{12231: PDF in 「叶里計」, 「渑爱処」, 「乃是」; JSON làm rơi 叶, 爱処 và đọc 是 thành 足}{fig:restore4}
+\evidencefig{12867_li}{12867: PDF in 「阮維儷」, JSON trích xuất đọc nhầm 儷 thành 𫣞 (ký tự khác hẳn)}{fig:restore5}
+
+\subsection{Các trường hợp chênh lệch nguồn}
+\label{sec:mismatch}
+Năm mặt có số chữ trên bia khác với số chữ trong PDF (sau khi nội dung đã đúng như PDF). Mỗi trường hợp được kết luận sau khi đã loại trừ khả năng bỏ sót hoặc thừa box. Các Hình~\ref{fig:mismatch}--\ref{fig:mm6} đặt đoạn PDF cạnh vùng bia tương ứng.
+
+\begin{description}
+  \item[08456 -- Extra (4 ký tự).] PDF có ba khuyên tròn 〇 đánh dấu viết đài (trước 佛 và hai lần trước 皇). Trên bia, chỗ viết đài là khoảng trống hoặc chữ được nâng lên đầu cột, không có hình khuyên tròn. Ngoài ra PDF lặp chữ trong 「誓約，約付與」, còn bia chỉ khắc một chữ 約 (「誓約付與」). Bốn ký tự 〇, 〇, 〇, 約 được đưa vào \emph{Excluded}.
+  \item[08457 -- Extra (3 ký tự).] PDF ghi 「阮得堅、阮文石、阮文石、阮文年」, còn bia chỉ khắc 阮文石 một lần. Ba ký tự 阮, 文, 石 của lần lặp thứ hai được loại.
+  \item[11508 -- Extra (3 ký tự).] PDF ghi 「壻子阮世家」. Trên bia, 壻 là chữ cuối cột thứ nhất và cột thứ hai bắt đầu bằng 阮世家, không có 子. Hai khuyên tròn 〇 (trước 親父, 親母) cũng không được khắc. Ba ký tự 子, 〇, 〇 được loại.
+  \item[12867 -- Extra (1 ký tự).] PDF ghi 「三等供田一所」, còn bia khắc 「叄等田一所」, không có 供. Ở mặt này, khuyên tròn 〇 \emph{có} được khắc trên bia (ba vị trí), nên được giữ và gán box bình thường.
+  \item[12231 -- Missing (1 box).] Bia có một khuyên tròn khắc ở cuối cột 「…為本村〇」, đánh dấu viết đài cho 后神 ở đầu cột sau. PDF không ghi ký hiệu này. Thẻ \code{MISS} được kéo về đúng box \boxid{142}. Trợ giảng trả lời trong nhóm hỏi đáp (23/10/2026): ``PDF phần nguyên văn hán nôm không có chữ mà văn bia có thì nó sẽ là Missing Content''.
+\end{description}
+
+\evidencefig{08456_yue}{08456: PDF lặp chữ 約 (「誓約，約付與」); bia chỉ khắc một chữ 約 (box xanh dương)}{fig:mismatch}
+\evidencefig{08456_dai}{08456: PDF ghi khuyên tròn 〇 trước 佛 (viết đài); trên bia 有 ở cuối cột, 佛 được nâng lên đầu cột sau, không có khuyên tròn}{fig:mm2}
+\evidencefig{08457_shi}{08457: PDF ghi 「阮文石、阮文石」; bia chỉ khắc 阮文石 một lần}{fig:mm3}
+\evidencefig{11508_zi}{11508: PDF ghi 「壻子阮世家」; trên bia 壻 cuối cột 1, cột 2 bắt đầu bằng 阮世家, không có 子}{fig:mm4}
+\evidencefig{12867_gong}{12867: PDF ghi 「三等供田一所」; bia khắc 「叄等田一所」, không có 供}{fig:mm5}
+\evidencefig{12231_miss}{12231: bia có khuyên tròn 〇 sau 本村 (box xanh dương, gán MISS); PDF không ghi}{fig:mm6}
+
+\subsection{Ghi chú theo từng mặt bia}
+\label{sec:perimage}
+
+\paragraph{08456 (Hậu Phật bi kí).} Bản nháp có box và nhãn đúng: so khớp toạ độ cho thấy 319/319 nhãn trùng với kết quả cuối. Các phần đã bổ sung: chuẩn hoá Đ ở Phiên âm và Toát yếu, nối dòng ``Xã trưởng Trần Thịnh Cường kí.'' vào đoạn trước (trong PDF dòng này không thụt đầu dòng), đánh giá hư hại (6 ô mức~1), đánh dấu 9 ô Suspicious (gồm 2 ô 參 bia khắc 叄 và ô 義 bia khắc dạng giản lược, phần dưới là 乂 thay cho 我) và crop lại để bỏ hoa văn và ghi chú lề.
+
+\paragraph{08457 (Khánh Quang tự).} Bản nháp lưu ở dạng \emph{Other} và chưa có nhãn, với ghi chú ``chưa xác định được ranh giới chữ tại cụm khung 29--30--31 và 111--112--113''. Khi soát ảnh, nguyên nhân hoá ra là cuối nhiều cột có \emph{hai chữ nhỏ khắc song song}. Phần lớn đây là hai chữ cuối của một tên người trong danh sách, riêng cặp 忌臘 thuộc câu cuối 「其本社無有忌臘」. Mô hình gộp mỗi cặp vào một box hoặc cắt lệch. Mỗi cặp được tách thành hai box, đọc ô phải trước rồi đến ô trái (Hình~\ref{fig:pairs}). Năm box nhiễu cũng bị xoá: một box nằm giữa hai cột và bốn box trên vết loang/khoảng trống ở cột cuối. Sau khi hiệu chỉnh, số box chỉ còn chênh 3 so với nguồn, đúng bằng phần lặp 阮文石. Đây là \emph{Extra Content} thực sự nên không cần dùng \emph{Other}. Ba chữ tiêu đề 慶光寺 được đánh số 1--3 trước, thân văn đánh số từ 4. Nội dung giữ chữ 鄧 ở đầu đoạn 「鄧仁壽…」 (bản nháp đã bổ sung đúng theo PDF). Đây là mặt mòn nhiều nhất: 84 ô hư hại, trong đó hai ô mức~3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{tiles_08457_pairs.jpg}
+\caption{08457: tám cặp chữ nhỏ khắc song song cuối cột, sau khi tách thành hai box (số là Box ID theo thứ tự đọc)}
+\label{fig:pairs}
+\end{figure}
+
+\paragraph{11508 (Hậu Thần bi kí).} Bản nháp có một box đặt trên vùng trống ở cuối cột thứ ba và bỏ sót chữ 一 trong 「一錢使錢六十貫」. Hai lỗi này làm nhãn trượt một vị trí từ box \boxid{89} trở đi: \textbf{219/313} box mang nhãn của chữ bên cạnh. Lỗi đã được sửa bằng cách xoá box thừa và thêm box cho 一. Chữ 壻 được trả lại đúng như PDF (bản nháp đã đổi thành 婿). Đánh dấu Suspicious cho các ô bia khắc dị thể: 壻, 一 (bia 壹), 錢 (bia 銭, hai ô), 六 (bia 陸), 十 (bia 拾), 仕 (bia khắc bộ 彳), 竊 (bia 窃) và 茲 (bia khắc 慈, có bộ 心 như ô 慈 ở 「戚稱其慈」).
+
+\paragraph{11509 (Vạn đại di phương).} Bản nháp thiếu box cho hai chữ 一 mảnh ở đầu hai cột đầu tiên, khiến \textbf{86/122} box bị lệch nhãn. Ví dụ ô chữ Nôm \{虫+買\} (đọc là \textit{Mọi}, nhãn \code{@}) bị gán 同, còn ô 處 bị gán \code{@}. Bản nháp cũng kết luận ``Sách PDF thừa chữ 時 không khắc trên bia''. Kiểm tra lại cho thấy kết luận này không đúng: trên bia có một chữ 旹 (dị thể của 時) khắc nhỏ, đứng riêng trước cột 景興 được viết đài (Hình~\ref{fig:shi}). Sau khi thêm hai box và trả lại chữ 讃 như PDF, số box bằng đúng số ký tự (124), nên mặt này được lưu như một mặt khớp hoàn toàn. 9 ô được đánh Suspicious, trong đó có 時 (bia 旹), 讃 (bia 賛) và 清 (bia khắc 青, không có bộ 氵, khớp với địa danh 青河 ở mặt 11508). Ô \code{@} giữ cờ Unavailable Font. Một cờ Unavailable Font bị gắn nhầm vào ô 處 ở bản nháp đã được gỡ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{evidence_11509_shi.jpg}
+\caption{11509: PDF ghi 時 thành một dòng riêng; trên bia là chữ 旹 khắc nhỏ đứng trước cột 景興 (viết đài)}
+\label{fig:shi}
+\end{figure}
+
+\paragraph{12231 (Bản thôn Hậu Thần bi).} Đây là mặt nhiều quyết định nhất:
+\begin{enumerate*}[label=(\roman*)]
+  \item năm chữ trán bia nằm trong ô hoa văn nên mô hình không phát hiện được; năm box được thêm thủ công và nhập số thứ tự bằng tay theo đúng thứ tự của PDF 「本村后神碑」 (chữ ngoài cùng bên phải, đến chữ ngoài cùng bên trái, rồi ba chữ ở giữa từ phải sang trái), vì thứ tự này khác với thứ tự phải$\to$trái thuần tuý;
+  \item các chữ 長, 食, 蒥, 孟 bị chia làm hai box nên được gộp; chữ 一 ở đầu dòng 「一忌范氏」 và chữ 本 ở đầu dòng lạc khoản 「本村生徒…」 bị bỏ sót nên được thêm box;
+  \item ba ngoặc rỗng 〔\,〕 (chữ mất) chuyển thành □, ba box tương ứng mang cờ Unknown. Mức hư hại đánh theo ảnh: ô giữa 等 và 商 mức~2, ô trước 寨 khắc rõ nên mức~1 (mức thấp nhất mà công cụ cho phép với ô Unknown), ô sau 異 mất nửa trái nhưng nửa phải (辛) còn rõ nên mức~2; hai ngoặc rỗng tương ứng ở Phiên âm (``đẳng〔\,〕thương'' viết liền, ``dị 〔\,〕 nãi thị'' có khoảng trắng, giữ đúng như PDF) cũng thành □;
+  \item 〔𥸷〕 (chữ đoán định) được gán Expert Prediction;
+  \item \code{[為]} là chữ người biên soạn đặt trong ngoặc như 〔𥸷〕 (chỉ khác kiểu ngoặc), nên được xử lý như chữ đoán định: xoá ngoặc và gán Expert Prediction. Bia khắc dạng gần 为, khác chữ in, nên ô này đồng thời được đánh Suspicious;
+  \item 27 ô Suspicious do bia dùng chữ số kép và các dị thể 銭, 聞/文, 国/國, 豊/豐, 畆/畝, 黾/渑, 雞/鷄, 穀/榖, 扵/於, 脩/修, 为/為, cùng hai ô 德 khắc theo lối thảo và ô 因 khắc khung hở (匚).
+\end{enumerate*}
+
+\paragraph{12867 (Diên Phúc thiền tự).} Mô hình bỏ sót bốn chữ trán bia 延福禪寺 (chữ tối khắc nổi trên nền sáng), chữ 下 đầu cột 1 và một chữ 一 mảnh ở cột cuối. Mô hình cũng tạo 25 box trên dòng chữ viết tay ở lề phải, 3 box trên nhãn số hiệu và 1 box lọt vào giữa trán bia; tất cả đều bị xoá. Chữ khó 𨍦 (CJK Ext-B) hiển thị đúng trên giao diện nên được giữ nguyên, không đổi sang \code{@}. Chữ cuối của tên 阮維儷 bị JSON trích xuất đọc nhầm thành 𫣞; so khớp glyph trong PDF và đối chiếu ảnh bia cho thấy đúng là 儷 nên đã sửa lại. 19 ô Suspicious do dị thể (宝, 銭, 拾, 肆, 壹, 貳, 叄, 礼, 栄, 脩/修, 窃/竊) và ba ô 高 khắc khác tự dạng.
+
+\paragraph{12884, 12885, 12886 (các mặt còn lại của bia 26).} Cả ba mặt đều khớp hoàn toàn sau khi khôi phục chữ (黎 ở 12884, 讃 ở 12886). Bố cục 12884 và 12886 không phải cột đều. Ở 12886, trán bia đọc từ giữa ra (後→佛→碑→記), cột thần vị chữ nhỏ nằm giữa, ngày sinh ở bên phải, dòng 寄與… ở bên trái, bài tán đọc phải trước trái sau. Ở 12884, cột lớn 黎朝龍德… nằm giữa các cột chữ nhỏ. Thứ tự box được đặt theo từng nhóm đúng trình tự đọc của PDF. Nếu chỉ sắp phải$\to$trái thuần tuý, nhãn sẽ bị đảo giữa các cột. Kiểm tra tự động xác nhận chuỗi nhãn ghép theo Box ID trùng khớp từng chữ với Nguyên văn. Ở 12884 có 7 ô dị thể (竜, 証, 偦, 肆\ldots). Ở 12885 có 3 ô dị thể (営, 列/利, 表), ở 12886 có 1 ô (與 khắc dạng giản lược).
+
+\subsection{Phân bố trạng thái}
+Hình~\ref{fig:damage} minh hoạ ba mức hư hại được dùng. Hình~\ref{fig:suspicious} trình bày các ô Suspicious tiêu biểu, gồm ảnh cắt từ bia và nhãn theo PDF.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{tiles_damage_levels.jpg}
+\caption{Ví dụ ba mức hư hại trong dữ liệu (mã mặt bia \# Box ID; nhãn theo PDF)}
+\label{fig:damage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{tiles_suspicious.jpg}
+\caption{Ví dụ ô Suspicious: chữ khắc trên bia là dị thể của chữ chính thể được in trong PDF}
+\label{fig:suspicious}
+\end{figure}
+
+\subsection{Kết quả kiểm tra tự động}
+Bảng~\ref{tab:validation} cho thấy mọi mặt bia đều đạt tất cả các tiêu chí ở Mục~\ref{sec:merge} (\NumChecksPassed/\NumChecks{} mục). Ba tệp JSON sau khi gộp cũng vượt qua các hàm kiểm tra \code{validate\_document}, \code{validate\_source\_mismatch\_document} và \code{validate\_content\_document} của chính công cụ gán nhãn.
+
+\input{generated/tab_validation.tex}

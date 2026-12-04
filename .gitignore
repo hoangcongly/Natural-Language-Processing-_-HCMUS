@@ -3,11 +3,28 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .venv/
+.venv-*/
 venv/
+.ppocrlabel-env/
 .experiments.jsonl
 .ipynb_checkpoints/
 .vscode/
 .idea/
+
+# LaTeX build intermediates (Lab02)
+Labs/Lab02/report/*.aux
+Labs/Lab02/report/*.bbl
+Labs/Lab02/report/*.blg
+Labs/Lab02/report/*.log
+Labs/Lab02/report/*.out
+Labs/Lab02/report/*.toc
+
+# Lab-GK: nested git repos (tracked separately) & >100MB binary/data files exceeding GitHub limit
+Labs/Lab-GK/nlp-nom-quocngu/
+Labs/Lab-GK/may_sach_3_8/nlp-nom-quocngu/
+Labs/Lab-GK/nlp-nom-quocngu-2.3/
+Labs/Lab-GK/tailieu/T1_*.pdf
+Labs/Lab-GK/tailieu/dictionaries-04-11-2026/
 
 # Large files - Stanford NLP
 Stanford_NLP/pa3_sentiment/data/imdb1/

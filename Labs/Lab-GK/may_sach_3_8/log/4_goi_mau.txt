@@ -1,0 +1,8 @@
++(eval):6> python -m src.package.build_zip --partial --manifest work/manifest-mau.txt --out work/mau/NQ06_24120373_24120378_24120448.zip
+work/mau/NQ06_24120373_24120378_24120448.zip: đã tạo và qua check_submission, 0 lỗi
++(eval):6> echo 'exit=0'
+exit=0
++(eval):7> python -m src.package.check_submission work/mau/NQ06_24120373_24120378_24120448.zip --partial --manifest work/manifest-mau.txt
+Kiểm gói nộp: 0 lỗi
++(eval):7> echo 'exit=0'
+exit=0

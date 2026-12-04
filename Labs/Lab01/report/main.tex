@@ -1,0 +1,52 @@
+% =============================================================================
+%  Báo cáo Lab 01 — Gán nhãn dữ liệu văn bia Hán Nôm (student_020)
+%  Biên dịch:  xelatex main && bibtex main && xelatex main && xelatex main
+%  (hoặc:  make  trong thư mục này)
+% =============================================================================
+\documentclass[12pt, a4paper]{article}
+
+\input{info}   % MSSV, tên giảng viên... (điền trong info.tex)
+
+\usepackage{hcmus-report}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.misc}
+\graphicspath{{figures/}}
+
+\input{generated/macros.tex}
+
+\begin{document}
+
+\makereporttitle
+
+\pagenumbering{roman}
+\input{content/00_abstract}
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{content/01_introduction}
+\input{content/02_data_tools}
+\input{content/03_method}
+\input{content/04_results}
+\input{content/05_discussion}
+\input{content/06_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\bibliographystyle{unsrt}
+\bibliography{ref/ref}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\input{content/A_tool}
+\input{content/B_overviews}
+\input{content/C_texts}
+
+\end{document}
