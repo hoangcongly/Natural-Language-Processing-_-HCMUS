@@ -78,7 +78,6 @@ class QwenVLRunner(BaseModelRunner):
                     llm_kwargs.pop("mm_processor_kwargs", None)
                     self.llm = LLM(**llm_kwargs)
 
-                tokenizer = self.llm.get_tokenizer()
                 messages = [
                     {
                         "role": "user",
@@ -88,9 +87,26 @@ class QwenVLRunner(BaseModelRunner):
                         ],
                     }
                 ]
-                self.prompt_text = tokenizer.apply_chat_template(
-                    messages, tokenize=False, add_generation_prompt=True
-                )
+                prompt_text = ""
+                try:
+                    from transformers import AutoProcessor
+
+                    proc = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
+                    prompt_text = proc.apply_chat_template(
+                        messages, tokenize=False, add_generation_prompt=True
+                    )
+                except Exception:
+                    prompt_text = self.llm.get_tokenizer().apply_chat_template(
+                        messages, tokenize=False, add_generation_prompt=True
+                    )
+                if "<|image_pad|>" not in prompt_text:
+                    # Verified Qwen2.5-VL / Qwen3-VL chat template fallback
+                    prompt_text = (
+                        "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n"
+                        "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>"
+                        f"{self.prompt}<|im_end|>\n<|im_start|>assistant\n"
+                    )
+                self.prompt_text = prompt_text
                 self.sampling_params = SamplingParams(
                     temperature=0.0,
                     max_tokens=self.max_new_tokens,

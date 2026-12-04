@@ -136,6 +136,9 @@ def ensure_env_vllm(envs_root: Path) -> Path:
                 "qwen-vl-utils>=0.0.10",
                 "openai>=1.40.0",
                 "pytesseract>=0.3.13",
+                "einops>=0.8.0",
+                "addict>=2.4.0",
+                "easydict>=1.10",
             ],
             torch_backend_auto=True,
         )
@@ -145,24 +148,44 @@ def ensure_env_vllm(envs_root: Path) -> Path:
 
 def ensure_env_paddle(envs_root: Path) -> Path:
     venv_dir = envs_root / "env_paddle"
-    marker = venv_dir / ".ready_paddle"
+    # Versioned marker forces reinstall over any earlier CPU-only fallback env
+    marker = venv_dir / ".ready_paddle_gpu_v2"
     py = _ensure_venv(venv_dir)
     if not marker.exists():
         print("\n=== Setting up isolated env_paddle (PaddlePaddle GPU + PaddleOCR 3.6+) ===", flush=True)
         _pip_install(venv_dir, CORE_PKGS + ["safetensors>=0.4.5", "openai>=1.40.0"])
-        # Try Blackwell CUDA 12.9 first, then CUDA 12.6, then default PyPI
-        installed_paddle = False
-        for idx_url in (
-            "https://www.paddlepaddle.org.cn/packages/stable/cu129/",
-            "https://www.paddlepaddle.org.cn/packages/stable/cu126/",
-        ):
-            try:
-                _pip_install(venv_dir, ["paddlepaddle-gpu"], extra_args=["--index-url", idx_url])
-                installed_paddle = True
-                break
-            except subprocess.CalledProcessError:
-                print(f"[WARN] paddlepaddle-gpu install failed for {idx_url}, trying fallback...", flush=True)
-        if not installed_paddle:
+        has_gpu = shutil.which("nvidia-smi") is not None
+        uv = _find_uv()
+        # Try Blackwell CUDA 12.9 first, then CUDA 12.6, always allowing PyPI for transitive deps!
+        installed_gpu = False
+        if has_gpu:
+            for idx_url in (
+                "https://www.paddlepaddle.org.cn/packages/stable/cu129/",
+                "https://www.paddlepaddle.org.cn/packages/stable/cu126/",
+            ):
+                extra = ["--index-url", idx_url, "--extra-index-url", "https://pypi.org/simple"]
+                if uv:
+                    extra.extend(["--index-strategy", "unsafe-best-match"])
+                try:
+                    _pip_install(venv_dir, ["paddlepaddle-gpu"], extra_args=extra)
+                    chk = subprocess.run(
+                        [
+                            str(py),
+                            "-c",
+                            "import paddle; ok = paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() > 0; "
+                            "print('Paddle CUDA check:', paddle.__version__, 'cuda=', ok); raise SystemExit(0 if ok else 1)",
+                        ],
+                        check=False,
+                    )
+                    if chk.returncode == 0:
+                        installed_gpu = True
+                        break
+                    print(f"[WARN] paddlepaddle-gpu from {idx_url} did not see CUDA; trying next index...", flush=True)
+                except subprocess.CalledProcessError:
+                    print(f"[WARN] paddlepaddle-gpu install failed for {idx_url}, trying fallback...", flush=True)
+        if not installed_gpu:
+            if has_gpu:
+                print("[WARN] Falling back to CPU paddlepaddle despite GPU present (Paddle models will be slower).", flush=True)
             _pip_install(venv_dir, ["paddlepaddle"])
         _pip_install(venv_dir, ["paddleocr[doc-parser]>=3.6.0"])
         marker.write_text("ok\n", encoding="utf-8")
@@ -208,8 +231,55 @@ def ensure_tesseract_binary() -> bool:
     return False
 
 
+def preflight_hf_backup(hf_backup_repo: Optional[str]) -> None:
+    """Verify HF_TOKEN and auto-create private backup dataset repo upfront (fail-fast warning)."""
+    if not hf_backup_repo:
+        return
+    if not os.environ.get("HF_TOKEN") and not os.environ.get("HUGGING_FACE_HUB_TOKEN"):
+        print(
+            "[WARN] --hf-backup-repo is set, but HF_TOKEN is NOT in environment! "
+            "Add HF_TOKEN in molab Secrets or backups will fail.",
+            flush=True,
+        )
+    try:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
+        api.create_repo(repo_id=hf_backup_repo, repo_type="dataset", private=True, exist_ok=True)
+        print(f"[PREFLIGHT OK] HF backup dataset repo ready: {hf_backup_repo}", flush=True)
+    except Exception as exc:
+        print(f"[WARN] HF backup preflight check failed ({exc!r}); run will continue with local checkpoints.", flush=True)
+
+
+def backup_artifacts_to_hf(
+    hf_backup_repo: Optional[str],
+    local_dir: Path,
+    repo_subdir: str,
+    patterns: tuple = ("*.json", "summary_*.csv"),
+) -> None:
+    """Upload lightweight metadata / latency_benchmark / run_config / dataset_stats to HF backup."""
+    if not hf_backup_repo or not local_dir.exists():
+        return
+    try:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
+        for pat in patterns:
+            for p in sorted(local_dir.glob(pat)):
+                if p.is_file():
+                    api.upload_file(
+                        path_or_fileobj=str(p),
+                        path_in_repo=f"checkpoints/{repo_subdir}/{p.name}",
+                        repo_id=hf_backup_repo,
+                        repo_type="dataset",
+                        commit_message=f"Sync {repo_subdir}/{p.name}",
+                    )
+    except Exception as exc:
+        print(f"[WARN] HF artifact backup failed for {repo_subdir} (non-fatal): {exc!r}", flush=True)
+
+
 def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) -> None:
-    """Restore previously uploaded checkpoints from private HF dataset repo (enables seamless resume)."""
+    """Restore previously uploaded JSONL checkpoints, latency benchmarks, and dataset stats from HF."""
     if not hf_backup_repo:
         return
     try:
@@ -225,16 +295,18 @@ def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) ->
         )
         ckpt_root = tmp_dl / "checkpoints"
         if ckpt_root.exists():
-            for model_dir in ckpt_root.iterdir():
-                if not model_dir.is_dir():
+            for sub_dir in ckpt_root.iterdir():
+                if not sub_dir.is_dir():
                     continue
-                target_dir = results_root / model_dir.name
+                target_dir = results_root / sub_dir.name
                 target_dir.mkdir(parents=True, exist_ok=True)
-                for f in model_dir.glob("*.jsonl"):
+                for f in sub_dir.iterdir():
+                    if not f.is_file():
+                        continue
                     dst = target_dir / f.name
                     if not dst.exists() or f.stat().st_size > dst.stat().st_size:
                         shutil.copy2(f, dst)
-                        print(f"  -> Restored {model_dir.name}/{f.name}", flush=True)
+                        print(f"  -> Restored {sub_dir.name}/{f.name}", flush=True)
     except Exception as exc:
         print(f"[WARN] HF restore skipped (non-fatal): {exc!r}", flush=True)
 
@@ -253,18 +325,25 @@ def _print_log_tail(log_path: Path, n_lines: int = 40) -> None:
 def _start_vllm_server_for_paddle_vl(
     vllm_py: Path, port: int = 8123, env: Optional[dict] = None
 ) -> Optional[subprocess.Popen]:
-    """Launch a temporary local vLLM OpenAI server for PaddleOCR-VL-1.6 acceleration."""
+    """Launch a temporary local vLLM OpenAI server for PaddleOCR-VL-1.6 (per official vLLM recipe)."""
     cmd = [
         str(vllm_py),
         "-m",
         "vllm.entrypoints.openai.api_server",
         "--model",
         "PaddlePaddle/PaddleOCR-VL-1.6",
+        "--served-model-name",
+        "PaddleOCR-VL-1.6-0.9B",
         "--dtype",
         "bfloat16",
         "--trust-remote-code",
+        "--no-enable-prefix-caching",
+        "--mm-processor-cache-gb",
+        "0",
+        "--max-num-batched-tokens",
+        "16384",
         "--gpu-memory-utilization",
-        "0.75",
+        "0.60",
         "--host",
         "127.0.0.1",
         "--port",
@@ -272,8 +351,8 @@ def _start_vllm_server_for_paddle_vl(
     ]
     print(f"\n[PADDLE-VL] Starting local vLLM backend on port {port}...", flush=True)
     log_path = Path("/tmp/paddle_vl_vllm_server.log")
-    log_fh = log_path.open("w", encoding="utf-8")
-    proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT, env=env)
+    with log_path.open("w", encoding="utf-8") as log_fh:
+        proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT, env=env)
     health_url = f"http://127.0.0.1:{port}/health"
     # First launch downloads ~2 GB of weights and captures CUDA graphs: allow up to 15 min.
     deadline = time.time() + 900
@@ -399,7 +478,8 @@ def main() -> None:
         status_log["elapsed_total_min"] = round((time.perf_counter() - t_global) / 60.0, 2)
         status_path.write_text(json.dumps(status_log, indent=2), encoding="utf-8")
 
-    # Optional restore from HF backup repo before starting
+    # Pre-flight HF backup repo check & restore any previous checkpoints before starting
+    preflight_hf_backup(args.hf_backup_repo)
     restore_hf_checkpoints(args.hf_backup_repo, args.output_root)
 
     # 1. Core + vLLM environment (also runs prepare_dataset, tesseract, analyze_results)
@@ -441,6 +521,12 @@ def main() -> None:
         "status": "ok",
         "elapsed_min": round((time.perf_counter() - t0) / 60.0, 2),
     }
+    backup_artifacts_to_hf(
+        args.hf_backup_repo,
+        args.output_root / "dataset_stats",
+        "dataset_stats",
+        patterns=("*.json", "*.csv"),
+    )
     _save_status()
 
     # Lazy env creation only for environments actually needed by selected models.
@@ -490,6 +576,7 @@ def main() -> None:
                 str(args.output_root),
                 "--skip-download",
                 "--no-zip",
+                "--no-per-image-csv",
             ]
             if args.max_samples_per_category is not None:
                 cmd.extend(["--max-samples-per-category", str(args.max_samples_per_category)])
@@ -516,6 +603,12 @@ def main() -> None:
                     cmd.extend(["--server-url", "http://127.0.0.1:8123/v1"])
 
             _run_cmd(cmd, env=base_env, check=True)
+            backup_artifacts_to_hf(
+                args.hf_backup_repo,
+                args.output_root / model_key,
+                model_key,
+                patterns=("latency_benchmark.json", "run_config.json", "summary_*.csv"),
+            )
             status_log["steps"][model_key] = {
                 "status": "ok",
                 "elapsed_min": round((time.perf_counter() - t_m) / 60.0, 2),

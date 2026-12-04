@@ -58,7 +58,7 @@ class PaddleOCRVL16Runner(BaseModelRunner):
         pipeline_version: str = "v1.6",
         vl_rec_backend: Optional[str] = None,
         vl_rec_server_url: Optional[str] = None,
-        vl_rec_api_model_name: str = "PaddlePaddle/PaddleOCR-VL-1.6",
+        vl_rec_api_model_name: str = "PaddleOCR-VL-1.6-0.9B",
         use_layout_detection: bool = True,
         **kwargs,
     ) -> None:

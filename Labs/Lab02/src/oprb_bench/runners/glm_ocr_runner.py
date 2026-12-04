@@ -76,7 +76,8 @@ class GlmOcrRunner(BaseModelRunner):
                     max_num_seqs=self.max_num_seqs,
                     gpu_memory_utilization=self.gpu_memory_utilization,
                 )
-                tokenizer = self.llm.get_tokenizer()
+                # Render prompt via AutoProcessor (loads chat_template.jinja for GLM-OCR),
+                # falling back to tokenizer or the verified GLM-OCR jinja template string.
                 messages = [
                     {
                         "role": "user",
@@ -86,12 +87,29 @@ class GlmOcrRunner(BaseModelRunner):
                         ],
                     }
                 ]
+                prompt_text = ""
                 try:
-                    self.prompt_text = tokenizer.apply_chat_template(
+                    from transformers import AutoProcessor
+
+                    proc = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
+                    prompt_text = proc.apply_chat_template(
                         messages, tokenize=False, add_generation_prompt=True
                     )
                 except Exception:
-                    self.prompt_text = f"<image>\n{self.prompt}"
+                    try:
+                        prompt_text = self.llm.get_tokenizer().apply_chat_template(
+                            messages, tokenize=False, add_generation_prompt=True
+                        )
+                    except Exception:
+                        prompt_text = ""
+                if "<|image|>" not in prompt_text:
+                    # Exact fallback from zai-org/GLM-OCR chat_template.jinja
+                    prompt_text = (
+                        "[gMASK]<sop><|user|>\n"
+                        "<|begin_of_image|><|image|><|end_of_image|>\n"
+                        f"{self.prompt}<|assistant|>\n"
+                    )
+                self.prompt_text = prompt_text
 
                 self.sampling_params = SamplingParams(
                     temperature=0.0,
@@ -105,12 +123,18 @@ class GlmOcrRunner(BaseModelRunner):
                     raise
                 print(f"[GLM-OCR] vLLM init unavailable ({exc!r}); falling back to Transformers BF16.")
 
-        # Transformers BF16 backend
+        # Transformers BF16 backend (prefers official GlmOcrForConditionalGeneration)
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
         self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-        self.model = AutoModelForImageTextToText.from_pretrained(
+        try:
+            from transformers import GlmOcrForConditionalGeneration
+
+            model_cls = GlmOcrForConditionalGeneration
+        except ImportError:
+            model_cls = AutoModelForImageTextToText
+        self.model = model_cls.from_pretrained(
             model_id,
             torch_dtype=torch.bfloat16,
             device_map="auto",
@@ -118,7 +142,7 @@ class GlmOcrRunner(BaseModelRunner):
         )
         self.model.eval()
         self.backend = "transformers"
-        print(f"[GLM-OCR] Loaded {model_id} with Transformers (BF16)")
+        print(f"[GLM-OCR] Loaded {model_id} with Transformers ({model_cls.__name__}, BF16)")
 
     def _predict_server_one(self, image_path: str) -> PredictionOutput:
         t0 = time.perf_counter()
@@ -165,16 +189,23 @@ class GlmOcrRunner(BaseModelRunner):
             }
         ]
         try:
-            prompt_text = self.processor.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=True
+            inputs = self.processor.apply_chat_template(
+                messages,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_dict=True,
+                return_tensors="pt",
+            ).to(self.model.device)
+        except Exception:
+            prompt_text = (
+                "[gMASK]<sop><|user|>\n"
+                "<|begin_of_image|><|image|><|end_of_image|>\n"
+                f"{self.prompt}<|assistant|>\n"
             )
             inputs = self.processor(
                 text=[prompt_text], images=[img], return_tensors="pt"
             ).to(self.model.device)
-        except Exception:
-            inputs = self.processor(
-                text=[self.prompt], images=[img], return_tensors="pt"
-            ).to(self.model.device)
+        inputs.pop("token_type_ids", None)
 
         with torch.inference_mode():
             out_ids = self.model.generate(

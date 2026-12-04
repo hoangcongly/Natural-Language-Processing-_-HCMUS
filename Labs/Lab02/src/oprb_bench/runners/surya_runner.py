@@ -63,6 +63,16 @@ class SuryaOCRRunner(BaseModelRunner):
         self._api_mode = "unknown"
 
     def load(self) -> None:
+        import os
+
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                os.environ.setdefault("TORCH_DEVICE", "cuda")
+        except ImportError:
+            pass
+
         # 1. Surya >= 0.20 API (SuryaInferenceManager). NOTE: it spawns its own vLLM server via
         #    Docker/Podman, which molab does not provide -> the orchestrator pins surya-ocr==0.17.1
         #    so that path 2 below is used.

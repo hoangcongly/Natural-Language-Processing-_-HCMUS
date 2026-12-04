@@ -34,12 +34,14 @@ def main() -> None:
     parser.add_argument("--prompt", type=str, default=None)
     parser.add_argument("--load-in-4bit", action="store_true", help="Only for Qwen Transformers 4-bit ablation.")
     parser.add_argument("--run-latency-bench", action="store_true", help="Also run standardized batch=1 latency & VRAM bench on shared subset.")
+    parser.add_argument("--force-latency-bench", action="store_true", help="Re-run latency bench even if latency_benchmark.json already exists.")
     parser.add_argument("--latency-subset-file", type=Path, default=ROOT / "results" / "dataset_stats" / "latency_subset.json")
     parser.add_argument("--latency-subset-size", type=int, default=300)
     parser.add_argument("--hf-backup-repo", type=str, default=None, help="Optional private HF dataset repo for checkpoint backup on molab.")
     parser.add_argument("--hf-backup-every", type=int, default=500)
     parser.add_argument("--skip-download", action="store_true")
     parser.add_argument("--no-zip", action="store_true")
+    parser.add_argument("--no-per-image-csv", action="store_true", help="Skip duplicate per_image_results.csv (keeps JSONL + summary CSVs; saves ~360MB on molab).")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -106,7 +108,9 @@ def main() -> None:
             hf_backup_repo=args.hf_backup_repo,
             hf_backup_every=args.hf_backup_every,
             export_zip=not args.no_zip,
+            write_per_image_csv=not args.no_per_image_csv,
             latency_samples=latency_samples,
+            force_latency_bench=args.force_latency_bench,
         )
         if df.empty or "status" not in df.columns or "cer" not in df.columns:
             raise SystemExit(

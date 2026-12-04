@@ -253,22 +253,27 @@ class BaseModelRunner(ABC):
         hf_backup_repo: Optional[str] = None,
         hf_backup_every: int = 500,
         export_zip: bool = True,
+        write_per_image_csv: bool = True,
         latency_samples: Optional[Sequence[dict]] = None,
+        force_latency_bench: bool = False,
     ) -> pd.DataFrame:
         """Run resumable full-set evaluation with atomic JSONL checkpoints and optional latency bench."""
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
         jsonl_path = output_dir / "per_image_results.jsonl"
+        latency_file = output_dir / "latency_benchmark.json"
 
         completed = load_completed_ids(jsonl_path, retry_errors=retry_errors)
         remaining = [s for s in samples if s["sample_id"] not in completed]
+        need_latency = bool(latency_samples) and (force_latency_bench or not latency_file.exists())
         print(
             f"[{self.spec.short_name}] Total={len(samples):,}, "
-            f"Already done={len(completed):,}, Remaining={len(remaining):,}"
+            f"Already done={len(completed):,}, Remaining={len(remaining):,}, "
+            f"Latency bench={'run' if need_latency else ('reuse' if latency_file.exists() else 'skip')}"
         )
 
         wall_start = time.perf_counter()
-        if remaining or latency_samples:
+        if remaining or need_latency:
             if not self.loaded:
                 self.load()
                 self.loaded = True
@@ -318,8 +323,7 @@ class BaseModelRunner(ABC):
         throughput = (len(remaining) / wall_elapsed) if (remaining and wall_elapsed > 0) else None
 
         latency_bench = None
-        latency_file = output_dir / "latency_benchmark.json"
-        if latency_samples:
+        if need_latency and latency_samples:
             latency_bench = self.benchmark_single_image_latency(
                 latency_samples, output_path=latency_file
             )
@@ -378,7 +382,13 @@ class BaseModelRunner(ABC):
             **_get_gpu_info(),
             **self.extra_config_metadata(),
         }
-        export_model_bundle(output_dir, results_df, run_config, make_zip=export_zip)
+        export_model_bundle(
+            output_dir,
+            results_df,
+            run_config,
+            make_zip=export_zip,
+            write_per_image_csv=write_per_image_csv,
+        )
         return results_df
 
     def _run_single_safe(self, sample: dict, normalize_case: bool) -> dict:

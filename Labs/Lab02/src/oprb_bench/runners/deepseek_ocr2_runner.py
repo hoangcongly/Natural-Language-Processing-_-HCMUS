@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import tempfile
 import time
 from typing import List, Sequence
 
@@ -9,6 +11,15 @@ from PIL import Image
 
 from ..config import get_model_spec
 from .base import BaseModelRunner, PredictionOutput, _sync_cuda
+
+# Strip trailing DeepSeek EOS / control tokens when skip_special_tokens=False (per vLLM recipe)
+_DS_EOS_RE = re.compile(
+    r"(?:<｜end▁of▁sentence｜>|<\|end_of_sentence\|>|<\|endoftext\|>|</s>)+\s*$"
+)
+
+
+def _clean_deepseek_text(text: str) -> str:
+    return _DS_EOS_RE.sub("", text or "").strip()
 
 
 class DeepSeekOCR2Runner(BaseModelRunner):
@@ -27,6 +38,7 @@ class DeepSeekOCR2Runner(BaseModelRunner):
         self.llm = None
         self.sampling_params = None
         self.processor = None
+        self.tokenizer = None
         self.model = None
         self.ngram_guard = False
 
@@ -86,41 +98,42 @@ class DeepSeekOCR2Runner(BaseModelRunner):
                     f"[DeepSeek-OCR-2] vLLM init unavailable ({exc!r}); falling back to Transformers BF16."
                 )
 
+        # Official HF model card API for deepseek-ai/DeepSeek-OCR-2 (auto_map: AutoConfig, AutoModel)
         import torch
-        from transformers import AutoModelForImageTextToText, AutoProcessor
+        from transformers import AutoModel, AutoTokenizer
 
-        self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-        self.model = AutoModelForImageTextToText.from_pretrained(
-            model_id,
-            torch_dtype=torch.bfloat16,
-            device_map="auto",
-            trust_remote_code=True,
-        )
-        self.model.eval()
+        self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+        model_kwargs = dict(trust_remote_code=True, use_safetensors=True)
+        try:
+            self.model = AutoModel.from_pretrained(
+                model_id, _attn_implementation="flash_attention_2", **model_kwargs
+            )
+        except Exception:
+            self.model = AutoModel.from_pretrained(model_id, **model_kwargs)
+        self.model = self.model.eval().cuda().to(torch.bfloat16)
         self.backend = "transformers"
-        print(f"[DeepSeek-OCR-2] Loaded {model_id} with Transformers (BF16)")
+        print(f"[DeepSeek-OCR-2] Loaded {model_id} with Transformers AutoModel.infer (BF16)")
 
     def _predict_transformers_one(self, image_path: str) -> PredictionOutput:
-        import torch
-
         _sync_cuda()
         t0 = time.perf_counter()
-        with Image.open(image_path) as im:
-            rgb = im.convert("RGB")
-        inputs = self.processor(
-            images=rgb, text=self.prompt, return_tensors="pt"
-        ).to(self.model.device)
-        with torch.inference_mode():
-            gen_ids = self.model.generate(
-                **inputs,
-                do_sample=False,
-                max_new_tokens=self.max_new_tokens,
+        with tempfile.TemporaryDirectory(prefix="ds_ocr2_") as tmp_dir:
+            res = self.model.infer(
+                self.tokenizer,
+                prompt=self.prompt,
+                image_file=image_path,
+                output_path=tmp_dir,
+                base_size=1024,
+                image_size=768,
+                crop_mode=True,
+                save_results=False,
+                eval_mode=True,
             )
-        new_ids = gen_ids[0, inputs["input_ids"].shape[-1] :]
-        text = self.processor.decode(new_ids, skip_special_tokens=False).strip()
         _sync_cuda()
         elapsed = time.perf_counter() - t0
-        n_tok = int(new_ids.numel())
+        raw_text = "" if res is None else str(res)
+        text = _clean_deepseek_text(raw_text)
+        n_tok = len(self.tokenizer.encode(text, add_special_tokens=False)) if text else 0
         return PredictionOutput(
             text=text,
             latency_sec=elapsed,
@@ -154,7 +167,7 @@ class DeepSeekOCR2Runner(BaseModelRunner):
             n_tok = len(cand.token_ids)
             results.append(
                 PredictionOutput(
-                    text=cand.text.strip(),
+                    text=_clean_deepseek_text(cand.text),
                     latency_sec=per_img,
                     generated_tokens=n_tok,
                     possibly_truncated=(cand.finish_reason == "length")
@@ -173,4 +186,5 @@ class DeepSeekOCR2Runner(BaseModelRunner):
         self.llm = None
         self.model = None
         self.processor = None
+        self.tokenizer = None
         super().unload()

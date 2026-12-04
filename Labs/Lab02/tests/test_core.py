@@ -185,8 +185,78 @@ def test_vram_policy() -> None:
     assert create_runner("tesseract").measure_peak_vram_gib() is None
 
 
+def test_deepseek_eos_and_resume_skip_latency() -> None:
+    from oprb_bench.config import get_model_spec
+    from oprb_bench.runners.base import BaseModelRunner, PredictionOutput
+    from oprb_bench.runners.deepseek_ocr2_runner import _clean_deepseek_text
+
+    assert _clean_deepseek_text("Hello world<｜end▁of▁sentence｜>") == "Hello world"
+    assert _clean_deepseek_text("Test<|endoftext|></s> ") == "Test"
+
+    class _CountingDummyRunner(BaseModelRunner):
+        def __init__(self) -> None:
+            super().__init__(spec=get_model_spec("tesseract"), backend="dummy")
+            self.load_calls = 0
+            self.pred_calls = 0
+
+        def load(self) -> None:
+            self.load_calls += 1
+
+        def predict_one(self, image_path: str) -> PredictionOutput:
+            self.pred_calls += 1
+            return PredictionOutput(text="Neural models", latency_sec=0.01)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        img_p = tmp_path / "a.jpg"
+        gt_p = tmp_path / "a.txt"
+        Image.new("RGB", (64, 64), color=(255, 255, 255)).save(img_p)
+        gt_p.write_text(
+            "Neural\t0\t0\t1\t1\t0\t0\t0\t0\tT\tparagraph\n"
+            "models\t2\t0\t3\t1\t0\t0\t0\t0\tT\tparagraph\n",
+            encoding="utf-8",
+        )
+        samples = [
+            {
+                "category": "text",
+                "sample_id": "Through_Dust__0p5pct__b0",
+                "image_path": str(img_p),
+                "gt_path": str(gt_p),
+                "occlusion_type": "Through_Dust",
+                "occlusion_group": "See-Through",
+                "occlusion_density": "0p5pct",
+                "occlusion_density_label": "0.5%",
+            }
+        ]
+        out_dir = tmp_path / "out"
+        r1 = _CountingDummyRunner()
+        r1.run_evaluation(
+            samples=samples,
+            output_dir=out_dir,
+            export_zip=False,
+            write_per_image_csv=False,
+            latency_samples=samples,
+        )
+        assert r1.load_calls == 1
+        assert not (out_dir / "per_image_results.csv").exists()
+        assert (out_dir / "latency_benchmark.json").exists()
+
+        # Resume must skip both inference AND latency bench without even loading the model!
+        r2 = _CountingDummyRunner()
+        r2.run_evaluation(
+            samples=samples,
+            output_dir=out_dir,
+            export_zip=False,
+            write_per_image_csv=False,
+            latency_samples=samples,
+        )
+        assert r2.load_calls == 0
+        assert r2.pred_calls == 0
+
+
 if __name__ == "__main__":
     test_metrics_match_instructor_notebook()
     test_dataset_and_analysis_pipeline()
     test_surya_text_extraction_schemas()
     test_vram_policy()
+    test_deepseek_eos_and_resume_skip_latency()

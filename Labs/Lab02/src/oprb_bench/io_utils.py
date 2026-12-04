@@ -64,6 +64,7 @@ class JsonlCheckpointWriter:
         self.hf_backup_repo = hf_backup_repo or os.environ.get("OPRB_HF_BACKUP_REPO")
         self.hf_backup_every = hf_backup_every
         self._written_since_backup = 0
+        self._repo_ready = False
         self._fh = self.jsonl_path.open("a", encoding="utf-8")
 
     def append(self, record: dict) -> None:
@@ -90,6 +91,14 @@ class JsonlCheckpointWriter:
             from huggingface_hub import HfApi
 
             api = HfApi()
+            if not self._repo_ready:
+                api.create_repo(
+                    repo_id=self.hf_backup_repo,
+                    repo_type="dataset",
+                    private=True,
+                    exist_ok=True,
+                )
+                self._repo_ready = True
             path_in_repo = f"checkpoints/{self.jsonl_path.parent.name}/{self.jsonl_path.name}"
             api.upload_file(
                 path_or_fileobj=str(self.jsonl_path),
@@ -122,10 +131,12 @@ def export_model_bundle(
     results_df: pd.DataFrame,
     run_config: dict,
     make_zip: bool = True,
+    write_per_image_csv: bool = True,
 ) -> Optional[Path]:
     """Export instructor-compatible CSVs, run_config.json, and optional ZIP archive."""
     model_dir.mkdir(parents=True, exist_ok=True)
-    results_df.to_csv(model_dir / "per_image_results.csv", index=False)
+    if write_per_image_csv:
+        results_df.to_csv(model_dir / "per_image_results.csv", index=False)
 
     ok = results_df.loc[results_df["status"] == "ok"].copy()
     metric_cols = [

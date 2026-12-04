@@ -17,6 +17,7 @@ app = marimo.App(width="medium")
 def _():
     import json
     import os
+    import shutil
     import subprocess
     import sys
     from pathlib import Path
@@ -32,13 +33,14 @@ def _():
     # Keep all heavy caches on /tmp scratch disk (avoids molab's 1GB workspace persistence limit)
     os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
     os.environ.setdefault("PADDLEX_HOME", "/tmp/paddlex_cache")
+    os.environ.setdefault("PADDLE_HOME", "/tmp/paddle_cache")
     os.environ.setdefault("TORCH_HOME", "/tmp/torch_cache")
 
-    # Quick GPU check via nvidia-smi
+    # Quick pre-flight hardware & environment diagnostics
     try:
         gpu_name = (
             subprocess.check_output(
-                ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
+                ["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
                 text=True,
                 timeout=5,
             )
@@ -48,6 +50,10 @@ def _():
     except Exception:
         gpu_name = "NO GPU DETECTED — Attach RTX Pro 6000 in molab header!"
 
+    uv_ok = shutil.which("uv") is not None
+    git_ok = shutil.which("git") is not None
+    hf_tok_ok = bool(os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN"))
+
     mo.md(
         f"""
         # Lab 02 — One-Shot Unattended Runner (All 8 Models × 9,000 OPRB Pages)
@@ -56,15 +62,17 @@ def _():
         and click **Start One-Shot Run**. Keep this browser tab open while it runs: progress is
         streamed below and the full log is written to `lab02_outputs/<mode>/run_all.log`.
 
+        **Pre-flight check:**
+        - **GPU:** `{gpu_name}`
+        - **`uv`:** `{'OK' if uv_ok else 'MISSING (will use pip)'}` · **`git`:** `{'OK' if git_ok else 'MISSING!'}` · **`HF_TOKEN` Secret:** `{'SET' if hf_tok_ok else 'NOT SET (optional unless using HF backup)'}`
+
         What happens automatically:
         1. Clones latest code from your GitHub repo (`{REPO_URL}`).
         2. Creates 3 isolated `uv` virtual environments in `/tmp/oprb_envs/` (**zero pip conflicts!**).
         3. Downloads OPRB test set (9,000 pages) into `/tmp/oprb_test` + computes Dataset Statistics + 300-page stratified latency subset.
-        4. Runs all **8 models** sequentially (each in its own fresh GPU subprocess with JSONL auto-resume):
+        4. Runs all **8 models** sequentially (each in its own fresh GPU subprocess with JSONL + latency auto-resume):
            `tesseract` → `ppocr_v5` → `surya` → `glm_ocr` → `qwen2_5_vl_3b` → `deepseek_ocr_2` → `qwen3_vl_4b` → `paddleocr_vl_1_6`.
-        5. Runs cross-model analysis, generates all vector PDF plots + LaTeX tables + qualitative strip, and packs **`lab02_all_results.zip`** (~150–300 MB) for 1-click download.
-
-        **Detected GPU:** `{gpu_name}`
+        5. Runs cross-model analysis, generates all vector PDF plots + LaTeX tables + qualitative strip + `report_facts.md`, and packs **`lab02_all_results.zip`** for 1-click download.
         """
     )
     return CLONE_DIR, LAB_DIR, OUT_ROOT, Path, REPO_URL, json, mo, os, pd, subprocess, sys
@@ -151,18 +159,29 @@ def _(
         not run_btn.value,
         mo.md("Configure options above (try **Quick Smoke Test** first!) and click **Start One-Shot Run**."),
     )
+    mo.stop(
+        not models_ui.value,
+        mo.md("**Please select at least one model above before running.**"),
+    )
 
     import re as _re
     import time as _time
 
     # 1. Clone (or update) the requested branch/tag of the Lab02 code into /tmp
     _ref = repo_ref_ui.value.strip() or "main"
+    _gh_tok = os.environ.get("GITHUB_TOKEN", "").strip()
+    _clone_url = (
+        REPO_URL.replace("https://", f"https://{_gh_tok}@", 1)
+        if (_gh_tok and REPO_URL.startswith("https://"))
+        else REPO_URL
+    )
     if (CLONE_DIR / ".git").exists():
+        subprocess.run(["git", "-C", str(CLONE_DIR), "remote", "set-url", "origin", _clone_url], check=True)
         subprocess.run(["git", "-C", str(CLONE_DIR), "fetch", "--depth", "1", "origin", _ref], check=True)
         subprocess.run(["git", "-C", str(CLONE_DIR), "checkout", "--force", "FETCH_HEAD"], check=True)
     else:
         subprocess.run(
-            ["git", "clone", "--depth", "1", "--branch", _ref, REPO_URL, str(CLONE_DIR)], check=True
+            ["git", "clone", "--depth", "1", "--branch", _ref, _clone_url, str(CLONE_DIR)], check=True
         )
     _commit = subprocess.run(
         ["git", "-C", str(CLONE_DIR), "rev-parse", "--short", "HEAD"], capture_output=True, text=True
