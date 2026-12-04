@@ -23,6 +23,9 @@ _RE_MD_HEADING = re.compile(r"(?m)^\s{0,3}#{1,6}\s+")
 _RE_MD_BLOCKQUOTE = re.compile(r"(?m)^\s*>\s?")
 _RE_MD_TABLE_SEP = re.compile(r"(?m)^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$")
 _RE_MD_EMPHASIS = re.compile(r"(\*\*|__|\*|_|~~|`)+")
+# "(cid:N)" = glyphs the PDF extractor could not map to Unicode. They are not visible on the
+# page (1.66% of OPRB test GT tokens, 66% of pages), so no model can produce them.
+_RE_PDF_CID = re.compile(r"\(cid:\d+\)")
 _RE_LATEX_DELIM = re.compile(r"\$\$|\$|\\\[|\\\]|\\\(|\\\)")
 _RE_TABLE_PIPE = re.compile(r"\|")
 _RE_WS = re.compile(r"\s+")
@@ -84,6 +87,7 @@ def strip_markup(text: str) -> str:
     if not text:
         return ""
     s = str(text)
+    s = _RE_PDF_CID.sub(" ", s)
     s = _RE_GROUNDING_TAGS.sub(" ", s)
     s = _RE_CODE_FENCE.sub(" ", s)
     s = _RE_MD_IMAGE.sub(" ", s)

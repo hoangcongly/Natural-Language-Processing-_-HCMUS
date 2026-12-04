@@ -38,6 +38,7 @@ def test_metrics_match_instructor_notebook() -> None:
     assert abs(dual["plain_cer"]) < 1e-9
     assert abs(dual["plain_token_f1"] - 1.0) < 1e-9
     assert strip_markup("<|ref|>text<|/ref|><|det|>[[1,2,3,4]]<|/det|>Hello **world**") == "Hello world"
+    assert strip_markup("MEASURES 13 (cid:18) (cid:19) It turns") == "MEASURES 13 It turns"
 
 
 def test_dataset_and_analysis_pipeline() -> None:

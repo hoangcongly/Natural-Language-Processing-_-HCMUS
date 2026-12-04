@@ -369,6 +369,9 @@ def _start_vllm_server_for_paddle_vl(
         "--no-enable-prefix-caching",
         "--mm-processor-cache-gb",
         "0",
+        # PaddleOCRVL's client sends per-request mm_processor_kwargs; without this flag
+        # vLLM >= 0.34 answers every request with HTTP 400 (seen in the smoke test).
+        "--trust-request-mm-kwargs",
         "--max-num-batched-tokens",
         "16384",
         "--gpu-memory-utilization",
@@ -692,7 +695,23 @@ def main() -> None:
                     if server_proc is not None:
                         cmd.extend(["--server-url", "http://127.0.0.1:8123/v1"])
 
-            _run_cmd(cmd, env=base_env, check=True)
+            try:
+                _run_cmd(cmd, env=base_env, check=True)
+            except subprocess.CalledProcessError:
+                if "--server-url" not in cmd:
+                    raise
+                # Server path failed: stop the helper server and redo the errored pages with
+                # the native PaddleOCRVL backend instead of losing the model entirely.
+                print("[PADDLE-VL] vLLM-server run failed; retrying with the native backend...", flush=True)
+                if server_proc is not None:
+                    server_proc.terminate()
+                    try:
+                        server_proc.wait(timeout=30)
+                    except Exception:
+                        server_proc.kill()
+                    server_proc = None
+                i_url = cmd.index("--server-url")
+                _run_cmd(cmd[:i_url] + cmd[i_url + 2 :], env=base_env, check=True)
             backup_artifacts_to_hf(
                 args.hf_backup_repo,
                 args.output_root / model_key,
@@ -735,6 +754,7 @@ def main() -> None:
                 str(args.report_dir),
                 "--dataset-stats",
                 str(args.output_root / "dataset_stats" / "dataset_stats.json"),
+                "--rescore",
             ],
             env=base_env,
             check=True,
@@ -758,7 +778,15 @@ def main() -> None:
     except Exception as exc:
         status_log["steps"]["analysis"] = {"status": "failed", "error": repr(exc)}
 
-    # 5. Package single compact bundle ZIP (< 1 GB)
+    # 5. Package single compact bundle ZIP (< 1 GB), including the run logs for diagnosis
+    logs_dir = args.output_root / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    for src in (args.output_root.parent / "run_all.log", Path("/tmp/paddle_vl_vllm_server.log")):
+        try:
+            if src.exists():
+                shutil.copy2(src, logs_dir / src.name)
+        except Exception as exc:
+            print(f"[WARN] could not copy {src} into the bundle: {exc!r}", flush=True)
     bundle = package_final_bundle(args.output_root, args.report_dir, args.bundle_zip)
     status_log["finished_utc"] = datetime.now(timezone.utc).isoformat()
     status_log["bundle_zip"] = str(bundle)
