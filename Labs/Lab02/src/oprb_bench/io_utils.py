@@ -99,7 +99,10 @@ class JsonlCheckpointWriter:
                     exist_ok=True,
                 )
                 self._repo_ready = True
-            path_in_repo = f"checkpoints/{self.jsonl_path.parent.name}/{self.jsonl_path.name}"
+            prefix = os.environ.get("OPRB_HF_BACKUP_PREFIX", "").strip("/")
+            path_in_repo = "/".join(
+                ["checkpoints", *([prefix] if prefix else []), self.jsonl_path.parent.name, self.jsonl_path.name]
+            )
             api.upload_file(
                 path_or_fileobj=str(self.jsonl_path),
                 path_in_repo=path_in_repo,

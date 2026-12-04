@@ -101,6 +101,17 @@ def _pip_install(
     _run_cmd(cmd, check=True)
 
 
+def _pip_uninstall(venv_dir: Path, pkgs: List[str]) -> None:
+    """Best-effort uninstall from an isolated venv (missing packages are not an error)."""
+    uv = _find_uv()
+    py = str(_venv_python(venv_dir))
+    if uv:
+        cmd = [uv, "pip", "uninstall", "--python", py, *pkgs]
+    else:
+        cmd = [py, "-m", "pip", "uninstall", "-y", *pkgs]
+    _run_cmd(cmd, check=False)
+
+
 def _ensure_venv(venv_dir: Path, python_spec: str = "3.12") -> Path:
     py = _venv_python(venv_dir)
     if py.exists():
@@ -166,6 +177,8 @@ def ensure_env_paddle(envs_root: Path) -> Path:
                 extra = ["--index-url", idx_url, "--extra-index-url", "https://pypi.org/simple"]
                 if uv:
                     extra.extend(["--index-strategy", "unsafe-best-match"])
+                # Remove the wheel from a previous attempt, else this index is never used
+                _pip_uninstall(venv_dir, ["paddlepaddle-gpu", "paddlepaddle"])
                 try:
                     _pip_install(venv_dir, ["paddlepaddle-gpu"], extra_args=extra)
                     chk = subprocess.run(
@@ -186,6 +199,8 @@ def ensure_env_paddle(envs_root: Path) -> Path:
         if not installed_gpu:
             if has_gpu:
                 print("[WARN] Falling back to CPU paddlepaddle despite GPU present (Paddle models will be slower).", flush=True)
+            # Both wheels ship the same `paddle/` package: never leave them installed together
+            _pip_uninstall(venv_dir, ["paddlepaddle-gpu", "paddlepaddle"])
             _pip_install(venv_dir, ["paddlepaddle"])
         _pip_install(venv_dir, ["paddleocr[doc-parser]>=3.6.0"])
         marker.write_text("ok\n", encoding="utf-8")
@@ -231,6 +246,16 @@ def ensure_tesseract_binary() -> bool:
     return False
 
 
+def _hf_prefix() -> str:
+    """Run tag namespacing every HF backup path (set by main(): smoke_test / full_9000)."""
+    return os.environ.get("OPRB_HF_BACKUP_PREFIX", "").strip("/")
+
+
+def _hf_ckpt_path(*parts: str) -> str:
+    prefix = _hf_prefix()
+    return "/".join(["checkpoints", *([prefix] if prefix else []), *parts])
+
+
 def preflight_hf_backup(hf_backup_repo: Optional[str]) -> None:
     """Verify HF_TOKEN and auto-create private backup dataset repo upfront (fail-fast warning)."""
     if not hf_backup_repo:
@@ -269,7 +294,7 @@ def backup_artifacts_to_hf(
                 if p.is_file():
                     api.upload_file(
                         path_or_fileobj=str(p),
-                        path_in_repo=f"checkpoints/{repo_subdir}/{p.name}",
+                        path_in_repo=_hf_ckpt_path(repo_subdir, p.name),
                         repo_id=hf_backup_repo,
                         repo_type="dataset",
                         commit_message=f"Sync {repo_subdir}/{p.name}",
@@ -290,10 +315,10 @@ def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) ->
         snapshot_download(
             repo_id=hf_backup_repo,
             repo_type="dataset",
-            allow_patterns=["checkpoints/**"],
+            allow_patterns=[_hf_ckpt_path("**")],
             local_dir=str(tmp_dl),
         )
-        ckpt_root = tmp_dl / "checkpoints"
+        ckpt_root = tmp_dl / _hf_ckpt_path()
         if ckpt_root.exists():
             for sub_dir in ckpt_root.iterdir():
                 if not sub_dir.is_dir():
@@ -440,6 +465,15 @@ def main() -> None:
     base_env.setdefault("PADDLE_HOME", "/tmp/paddle_cache")
     base_env.setdefault("TORCH_HOME", "/tmp/torch_cache")
     base_env.setdefault("TOKENIZERS_PARALLELISM", "false")
+    # Separate HF backup namespaces for the smoke test and the full run (also read by
+    # io_utils.JsonlCheckpointWriter inside each run_model.py subprocess).
+    hf_prefix = (
+        "full_9000"
+        if args.max_samples_per_category is None
+        else f"smoke_{args.max_samples_per_category}_per_cat"
+    )
+    os.environ["OPRB_HF_BACKUP_PREFIX"] = hf_prefix
+    base_env["OPRB_HF_BACKUP_PREFIX"] = hf_prefix
 
     model_env_map = {
         "tesseract": "vllm",

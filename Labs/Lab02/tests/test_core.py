@@ -253,6 +253,18 @@ def test_deepseek_eos_and_resume_skip_latency() -> None:
         assert r2.load_calls == 0
         assert r2.pred_calls == 0
 
+        # A bench measured on a different subset size (e.g. smoke test) must NOT be reused
+        r3 = _CountingDummyRunner()
+        r3.run_evaluation(
+            samples=samples,
+            output_dir=out_dir,
+            export_zip=False,
+            write_per_image_csv=False,
+            latency_samples=samples * 2,
+        )
+        assert r3.load_calls == 1
+        assert json.loads((out_dir / "latency_benchmark.json").read_text(encoding="utf-8"))["n_bench_samples"] == 2
+
 
 if __name__ == "__main__":
     test_metrics_match_instructor_notebook()

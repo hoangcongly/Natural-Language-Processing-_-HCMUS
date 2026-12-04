@@ -96,6 +96,17 @@ def _get_peak_vram_gib() -> Optional[float]:
         return None
 
 
+def _latency_bench_matches(latency_file: Path, latency_samples: Optional[Sequence[dict]]) -> bool:
+    """True if an existing latency_benchmark.json was measured on the same number of pages."""
+    if not latency_samples or not latency_file.exists():
+        return False
+    try:
+        prev = json.loads(latency_file.read_text(encoding="utf-8"))
+        return int(prev.get("n_bench_samples", -1)) == len(latency_samples) and int(prev.get("n_success", 0)) > 0
+    except Exception:
+        return False
+
+
 class BaseModelRunner(ABC):
     """Abstract base class shared by all 8 OCR & VLM runners."""
 
@@ -265,11 +276,12 @@ class BaseModelRunner(ABC):
 
         completed = load_completed_ids(jsonl_path, retry_errors=retry_errors)
         remaining = [s for s in samples if s["sample_id"] not in completed]
-        need_latency = bool(latency_samples) and (force_latency_bench or not latency_file.exists())
+        reusable_latency = _latency_bench_matches(latency_file, latency_samples)
+        need_latency = bool(latency_samples) and (force_latency_bench or not reusable_latency)
         print(
             f"[{self.spec.short_name}] Total={len(samples):,}, "
             f"Already done={len(completed):,}, Remaining={len(remaining):,}, "
-            f"Latency bench={'run' if need_latency else ('reuse' if latency_file.exists() else 'skip')}"
+            f"Latency bench={'run' if need_latency else ('reuse' if reusable_latency else 'skip')}"
         )
 
         wall_start = time.perf_counter()
@@ -321,6 +333,17 @@ class BaseModelRunner(ABC):
 
         wall_elapsed = time.perf_counter() - wall_start
         throughput = (len(remaining) / wall_elapsed) if (remaining and wall_elapsed > 0) else None
+        prev_cfg: dict = {}
+        prev_cfg_path = output_dir / "run_config.json"
+        if prev_cfg_path.exists():
+            try:
+                prev_cfg = json.loads(prev_cfg_path.read_text(encoding="utf-8"))
+            except Exception:
+                prev_cfg = {}
+        if throughput is None:
+            throughput = prev_cfg.get("throughput_pages_per_sec")
+        # Model never loaded in this process (pure resume): keep the earlier VRAM reading
+        peak_vram_now = self.measure_peak_vram_gib() if self.loaded else prev_cfg.get("peak_vram_gib")
 
         latency_bench = None
         if need_latency and latency_samples:
@@ -374,7 +397,7 @@ class BaseModelRunner(ABC):
             "prompt": self.prompt,
             "n_requested": int(len(samples)),
             "throughput_pages_per_sec": throughput,
-            "peak_vram_gib": self.measure_peak_vram_gib(),
+            "peak_vram_gib": peak_vram_now,
             "vram_measurement": self.vram_measurement_method(),
             "latency_benchmark": latency_bench,
             "overall_metrics": overall,
