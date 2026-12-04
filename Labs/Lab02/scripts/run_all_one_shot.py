@@ -133,7 +133,7 @@ def _ensure_venv(venv_dir: Path, python_spec: str = "3.12") -> Path:
 
 def ensure_env_vllm(envs_root: Path) -> Path:
     venv_dir = envs_root / "env_vllm"
-    marker = venv_dir / ".ready_vllm"
+    marker = venv_dir / ".ready_vllm_v2"
     py = _ensure_venv(venv_dir)
     if not marker.exists():
         print("\n=== Setting up isolated env_vllm (vLLM + Transformers + Core) ===", flush=True)
@@ -329,7 +329,11 @@ def restore_hf_checkpoints(hf_backup_repo: Optional[str], results_root: Path) ->
                     if not f.is_file():
                         continue
                     dst = target_dir / f.name
-                    if not dst.exists() or f.stat().st_size > dst.stat().st_size:
+                    if f.suffix == ".jsonl":
+                        should_copy = (not dst.exists()) or (f.stat().st_size > dst.stat().st_size)
+                    else:
+                        should_copy = not dst.exists()
+                    if should_copy:
                         shutil.copy2(f, dst)
                         print(f"  -> Restored {sub_dir.name}/{f.name}", flush=True)
     except Exception as exc:
@@ -401,6 +405,42 @@ def _start_vllm_server_for_paddle_vl(
     except Exception:
         proc.kill()
     return None
+
+
+def _model_already_complete(
+    model_dir: Path,
+    expected_samples: int,
+    expect_latency_n: int,
+) -> bool:
+    """Fast local check so we don't spawn a heavy helper vLLM server for an already-finished model."""
+    jsonl_path = model_dir / "per_image_results.jsonl"
+    if not jsonl_path.exists():
+        return False
+    ok_ids = set()
+    try:
+        with jsonl_path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                if rec.get("status") == "ok" and rec.get("sample_id"):
+                    ok_ids.add(rec["sample_id"])
+    except Exception:
+        return False
+    if len(ok_ids) < expected_samples:
+        return False
+    if expect_latency_n > 0:
+        lat_path = model_dir / "latency_benchmark.json"
+        if not lat_path.exists():
+            return False
+        try:
+            lat = json.loads(lat_path.read_text(encoding="utf-8"))
+            if int(lat.get("n_bench_samples", -1)) != expect_latency_n or int(lat.get("n_success", 0)) <= 0:
+                return False
+        except Exception:
+            return False
+    return True
 
 
 def package_final_bundle(
@@ -632,9 +672,22 @@ def main() -> None:
                     ]
                 )
             if model_key == "paddleocr_vl_1_6" and args.paddle_vl_vllm_server:
-                server_proc = _start_vllm_server_for_paddle_vl(py_vllm, port=8123, env=base_env)
-                if server_proc is not None:
-                    cmd.extend(["--server-url", "http://127.0.0.1:8123/v1"])
+                expected_n = (
+                    2 * args.max_samples_per_category
+                    if args.max_samples_per_category is not None
+                    else 9000
+                )
+                expected_lat = (
+                    0
+                    if args.skip_latency_bench
+                    else min(args.latency_subset_size, expected_n)
+                )
+                if _model_already_complete(args.output_root / model_key, expected_n, expected_lat):
+                    print("[PADDLE-VL] Already complete on disk; skipping helper vLLM server startup.", flush=True)
+                else:
+                    server_proc = _start_vllm_server_for_paddle_vl(py_vllm, port=8123, env=base_env)
+                    if server_proc is not None:
+                        cmd.extend(["--server-url", "http://127.0.0.1:8123/v1"])
 
             _run_cmd(cmd, env=base_env, check=True)
             backup_artifacts_to_hf(

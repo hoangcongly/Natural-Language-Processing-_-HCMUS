@@ -28,6 +28,7 @@ def main() -> None:
     parser.add_argument("--latency-subset-size", type=int, default=300)
     parser.add_argument("--skip-download", action="store_true")
     parser.add_argument("--skip-image-dims", action="store_true")
+    parser.add_argument("--force-stats", action="store_true", help="Recompute stats even if dataset_stats.json already exists.")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -36,6 +37,24 @@ def main() -> None:
 
     pairs = collect_test_pairs(args.data_root)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    stats_file = args.output_dir / "dataset_stats.json"
+    latency_path = args.output_dir / "latency_subset.json"
+    grid_path = args.figure_dir / "fig_occlusion_grid.pdf"
+
+    if (
+        not args.force_stats
+        and stats_file.exists()
+        and latency_path.exists()
+        and grid_path.exists()
+    ):
+        try:
+            prev_lat = json.loads(latency_path.read_text(encoding="utf-8"))
+            if len(prev_lat) == min(args.latency_subset_size, len(pairs)):
+                print(f"[REUSE] Existing dataset_stats.json, latency_subset.json ({len(prev_lat)}), and {grid_path.name}")
+                return
+        except Exception:
+            pass
 
     # Save deterministic manifest
     manifest_path = args.output_dir / "oprb_test_manifest.jsonl"
