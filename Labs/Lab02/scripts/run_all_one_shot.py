@@ -131,6 +131,15 @@ def _pip_install(
     _run_cmd(cmd, check=True)
 
 
+def _git(repo_dir: Path, *args: str) -> str:
+    """Run git in repo_dir; return stdout stripped, or '' on any failure (never raises)."""
+    try:
+        proc = subprocess.run(["git", "-C", str(repo_dir), *args], capture_output=True, text=True, timeout=120)
+        return proc.stdout.strip() if proc.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
 def _pip_uninstall(venv_dir: Path, pkgs: List[str]) -> None:
     """Best-effort uninstall from an isolated venv (missing packages are not an error)."""
     uv = _find_uv()
@@ -529,6 +538,9 @@ def main() -> None:
     parser.add_argument("--hf-backup-repo", type=str, default=None)
     parser.add_argument("--hf-backup-every", type=int, default=500)
     parser.add_argument("--dry-run", action="store_true", help="Print execution plan without installing/running.")
+    parser.add_argument("--auto-retry-wait-min", type=float, default=30.0,
+                        help="If models fail: wait this long for a fix pushed to GitHub, then retry them once (0 = off).")
+    parser.add_argument("--auto-retry-ref", type=str, default="main", help="Branch watched for fixes by the auto-retry.")
     args = parser.parse_args()
 
     # The notebook's own packages must not leak into the isolated venvs: in the smoke test
@@ -682,8 +694,8 @@ def main() -> None:
         tesseract_ok = ensure_tesseract_binary()
 
     # 3. Run every model sequentially in its own isolated subprocess
-    for idx, model_key in enumerate(args.models, start=1):
-        print(f"\n================ [{idx}/{len(args.models)}] MODEL: {model_key} ================", flush=True)
+    def _run_one(idx: int, total: int, model_key: str, label: str = "MODEL") -> None:
+        print(f"\n================ [{idx}/{total}] {label}: {model_key} ================", flush=True)
         t_m = time.perf_counter()
         server_proc = None
         try:
@@ -789,6 +801,45 @@ def main() -> None:
                 except Exception:
                     server_proc.kill()
             _save_status()
+
+    for idx, model_key in enumerate(args.models, start=1):
+        _run_one(idx, len(args.models), model_key)
+
+    # 3b. Self-healing without anyone touching the notebook: wait for a fix pushed to GitHub,
+    # update this clone in place (run_model.py / src are re-read by every model subprocess),
+    # then retry each failed model once. Retries also happen if no fix arrives (transient errors).
+    failed = [m for m in args.models if status_log["steps"].get(m, {}).get("status") == "failed"]
+    if failed and args.auto_retry_wait_min > 0:
+        repo_dir = ROOT.parents[1]
+        head = _git(repo_dir, "rev-parse", "HEAD")
+        print(
+            f"[AUTO-RETRY] failed: {failed}. Waiting up to {args.auto_retry_wait_min} min for a fix on "
+            f"origin/{args.auto_retry_ref} (current {head[:7]}), then retrying them once.",
+            flush=True,
+        )
+        status_log["auto_retry"] = {
+            "failed": failed,
+            "waiting_since_utc": datetime.now(timezone.utc).isoformat(),
+            "head_before": head,
+        }
+        _save_status()
+        deadline = time.time() + args.auto_retry_wait_min * 60
+        new_head = ""
+        while time.time() < deadline:
+            remote = _git(repo_dir, "ls-remote", "origin", args.auto_retry_ref).split()
+            if remote and head and remote[0] != head:
+                new_head = remote[0]
+                break
+            time.sleep(60)
+        if new_head:
+            _git(repo_dir, "fetch", "--depth", "1", "origin", args.auto_retry_ref)
+            _git(repo_dir, "checkout", "--force", "FETCH_HEAD")
+            print(f"[AUTO-RETRY] code updated {head[:7]} -> {_git(repo_dir, 'rev-parse', 'HEAD')[:7]}", flush=True)
+        else:
+            print("[AUTO-RETRY] no new commit; retrying with the same code (transient errors).", flush=True)
+        status_log["auto_retry"]["head_used"] = _git(repo_dir, "rev-parse", "HEAD")
+        for idx, model_key in enumerate(failed, start=1):
+            _run_one(idx, len(failed), model_key, label="RETRY")
 
     # 4. Run cross-model analysis, vector PDF plots, LaTeX tables, and qualitative visual strip
     print("\n================ FINAL STEP: ANALYSIS, PLOTS & LATEX ================", flush=True)
