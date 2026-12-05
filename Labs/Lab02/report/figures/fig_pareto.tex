@@ -10,7 +10,7 @@
   label style={font=\scriptsize}, tick label style={font=\scriptsize},
   ylabel shift=-3pt, xlabel shift=-2pt,
   grid=major, grid style={gray!20},
-  legend style={font=\tiny, at={(0.98,0.04)}, anchor=south east, draw=gray!50, row sep=-2pt},
+  legend style={font=\tiny, at={(0.02,0.20)}, anchor=south west, draw=gray!50, row sep=-2pt},
   legend cell align=left,
 ]
 % OCR models (squares), specialized OCR-VLMs (circles), general VLMs (triangles); size ~ log(params)
@@ -24,9 +24,9 @@
   coordinates {(5.632,0.686) (7.071,0.729)};
 \addlegendentry{General VLM}
 \node[font=\tiny, anchor=west]  at (axis cs:0.72,0.775) {PP-OCRv5 (45M)};
-\node[font=\tiny, anchor=west]  at (axis cs:1.55,0.500) {Tesseract-5 (15M, CPU)};
+\node[font=\tiny, anchor=west]  at (axis cs:1.58,0.500) {Tesseract-5 (15M, CPU)};
 \node[font=\tiny, anchor=south] at (axis cs:1.90,0.727) {Surya (650M)};
-\node[font=\tiny, anchor=north east] at (axis cs:1.18,0.696) {PaddleOCR-VL (0.9B)};
+\node[font=\tiny, anchor=south] at (axis cs:1.00,0.706) {PaddleOCR-VL (0.9B)};
 \node[font=\tiny, anchor=north] at (axis cs:1.85,0.693) {GLM-OCR (0.9B)};
 \node[font=\tiny, anchor=west]  at (axis cs:2.80,0.642) {DeepSeek-OCR-2 (3B)};
 \node[font=\tiny, anchor=north] at (axis cs:5.63,0.677) {Qwen2.5-VL (3B)};
