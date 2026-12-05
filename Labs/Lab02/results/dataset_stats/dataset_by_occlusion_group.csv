@@ -1,0 +1,5 @@
+occlusion_group,nontext,text,All
+Dark Opaque,960,2000,2960
+Light Opaque,1074,2000,3074
+See-Through,966,2000,2966
+All,3000,6000,9000

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Overall zero-shot evaluation on the full OPRB test set (9,000 pages: 6,000 \texttt{text}, 3,000 \texttt{nontext}). Raw metrics follow the exact reference notebook normalization; \emph{Plain} metrics apply identical Markdown/HTML/LaTeX and \texttt{(cid:N)} stripping to every model; Text/NonTxt F1 and $\Delta_{\text{occ}}=\text{F1}_{\text{text}}-\text{F1}_{\text{nontext}}$ are Plain F1. Lat = mean single-image latency (batch\,=\,1, 300-page subset, $^{\dagger}$CPU). \textbf{Bold}: best, \underline{underline}: second-best.}
+\label{tab:main_results}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l l r ccccc c ccc r@{}}
+\toprule
+Model & Family & Params & CER$\downarrow$ & WER$\downarrow$ & Prec$\uparrow$ & Rec$\uparrow$ & F1$\uparrow$ & Plain F1$\uparrow$ & Text F1 & NonTxt F1 & $\Delta_{\text{occ}}$ & Lat (s)$\downarrow$ \\
+\midrule
+Tesseract-5 & OCR & $\sim$15M$^{\dagger}$ & 0.492 & 0.653 & 0.648 & 0.445 & 0.511 & 0.500 & 0.518 & 0.466 & +0.052 & 1.47 \\
+PP-OCRv5 & OCR & $\sim$45M & \textbf{0.316} & \textbf{0.415} & \textbf{0.862} & \textbf{0.716} & \textbf{0.770} & \textbf{0.775} & \textbf{0.796} & \textbf{0.733} & +0.063 & \textbf{0.68} \\
+Surya-OCR & OCR & $\sim$650M & 0.536 & \underline{0.473} & 0.772 & 0.660 & 0.700 & 0.722 & 0.734 & \underline{0.696} & +0.038 & 1.90 \\
+\midrule
+PaddleOCR-VL-1.6 & OCR-VLM & 0.9B (+Layout) & 0.688 & 0.605 & 0.730 & 0.615 & 0.653 & 0.700 & 0.709 & 0.680 & +0.029 & \underline{1.20} \\
+GLM-OCR & OCR-VLM & 0.9B & 0.509 & 0.561 & 0.763 & 0.622 & 0.670 & 0.701 & 0.721 & 0.662 & +0.059 & 1.80 \\
+DeepSeek-OCR-2 & OCR-VLM & 3.0B (MoE) & 1.372 & 1.250 & 0.648 & 0.601 & 0.607 & 0.642 & 0.683 & 0.560 & +0.123 & 2.64 \\
+\midrule
+Qwen2.5-VL-3B & Gen-VLM & 3.0B & 0.488 & 0.586 & 0.807 & 0.613 & 0.676 & 0.686 & 0.711 & 0.636 & +0.075 & 5.63 \\
+Qwen3-VL-4B & Gen-VLM & 4.0B & \underline{0.423} & 0.540 & \underline{0.814} & \underline{0.675} & \underline{0.723} & \underline{0.729} & \underline{0.750} & 0.686 & +0.063 & 7.07 \\
+\bottomrule
+\end{tabular}
+\end{table*}

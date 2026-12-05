@@ -1,0 +1,23 @@
+{
+  "model_key": "ppocr_v5",
+  "model_name": "PaddleOCR (PP-OCRv5)",
+  "backend": "paddleocr-3.x",
+  "n_bench_samples": 300,
+  "n_success": 300,
+  "n_errors": 0,
+  "warmup": 3,
+  "batch_size": 1,
+  "single_img_latency_mean_sec": 0.6768230506266506,
+  "single_img_latency_std_sec": 0.35734931533785,
+  "single_img_latency_median_sec": 0.6265215644998534,
+  "single_img_latency_p95_sec": 1.3290655294507816,
+  "mean_generated_tokens": 0.0,
+  "peak_vram_gib": 4.077,
+  "vram_measurement": "nvidia-smi device memory.used",
+  "timestamp_utc": "2026-12-04T14:55:35.497341+00:00",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.12.13",
+  "gpu_name": "CPU",
+  "cuda_version": null,
+  "torch_version": null
+}

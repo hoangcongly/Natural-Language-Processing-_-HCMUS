@@ -1,0 +1,23 @@
+{
+  "model_key": "paddleocr_vl_1_6",
+  "model_name": "PaddleOCR-VL-1.6 (0.9B)",
+  "backend": "paddleocr-vl-v1.6-vllm-server",
+  "n_bench_samples": 300,
+  "n_success": 300,
+  "n_errors": 0,
+  "warmup": 3,
+  "batch_size": 1,
+  "single_img_latency_mean_sec": 1.2035851545166225,
+  "single_img_latency_std_sec": 1.0464592922077836,
+  "single_img_latency_median_sec": 1.0088244839989784,
+  "single_img_latency_p95_sec": 1.5537251363508406,
+  "mean_generated_tokens": 0.0,
+  "peak_vram_gib": null,
+  "vram_measurement": "not measured (vLLM pre-allocates a fixed KV-cache pool)",
+  "timestamp_utc": "2026-12-05T06:05:37.024827+00:00",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.12.13",
+  "gpu_name": "CPU",
+  "cuda_version": null,
+  "torch_version": null
+}

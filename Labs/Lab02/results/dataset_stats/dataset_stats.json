@@ -1,0 +1,113 @@
+{
+  "stats_version": 2,
+  "total_pages": 9000,
+  "category_counts": {
+    "text": 6000,
+    "nontext": 3000
+  },
+  "occlusion_group_counts": {
+    "Light Opaque": 3074,
+    "See-Through": 2966,
+    "Dark Opaque": 2960
+  },
+  "occlusion_type_counts": {
+    "Black_Ink": 1537,
+    "Through_Dust": 1537,
+    "White_Burnt": 1537,
+    "White_Whitener": 1537,
+    "Through_Stamp": 1429,
+    "Sim": 1423
+  },
+  "occlusion_density_counts": {
+    "n/a": 2852,
+    "1.0%": 2117,
+    "2.0%": 2070,
+    "0.5%": 1961
+  },
+  "tokens_per_page": {
+    "mean": 665.9662222222222,
+    "std": 2250.651810370882,
+    "median": 523.5,
+    "min": 1,
+    "p25": 386.0,
+    "p75": 734.25,
+    "max": 137800
+  },
+  "chars_per_page": {
+    "mean": 4455.044333333333,
+    "std": 25026.053387791493,
+    "median": 2806.5,
+    "min": 2,
+    "max": 1513870
+  },
+  "docbank_token_categories": {
+    "paragraph": 4681592,
+    "equation": 314839,
+    "reference": 282122,
+    "caption": 211321,
+    "figure": 176514,
+    "list": 119640,
+    "abstract": 69295,
+    "table": 66901,
+    "section": 28396,
+    "footer": 26228,
+    "author": 12195,
+    "title": 4157,
+    "date": 496
+  },
+  "pages_with_equation": 3456,
+  "pages_with_equation_pct": 38.4,
+  "pages_with_table": 445,
+  "pages_with_table_pct": 4.944444444444445,
+  "n_pages_empty_gt": 0,
+  "n_tiny_images_lt_64px": 5,
+  "image_dimensions": {
+    "width_median": 791,
+    "height_median": 1031,
+    "width_min_max": [
+      1,
+      1059
+    ],
+    "height_min_max": [
+      1,
+      1063
+    ],
+    "unique_resolutions_top5": [
+      [
+        [
+          850,
+          1058
+        ],
+        86
+      ],
+      [
+        [
+          851,
+          1059
+        ],
+        78
+      ],
+      [
+        [
+          854,
+          1061
+        ],
+        76
+      ],
+      [
+        [
+          773,
+          1000
+        ],
+        75
+      ],
+      [
+        [
+          790,
+          1013
+        ],
+        75
+      ]
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+% Accuracy-latency trade-off, drawn with pgfplots from results/analysis/master_overall.csv
+% (plain_f1, latency_sec = mean batch-1 latency on the shared 300-page subset).
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  width=\linewidth, height=5.0cm,
+  xmin=0.5, xmax=10, ymin=0.47, ymax=0.80,
+  xtick={0.5,1,2,5,10}, xticklabels={0.5,1,2,5,10},
+  xlabel={Single-image latency (s/page, log scale)},
+  ylabel={Plain-text token F1},
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  ylabel shift=-3pt, xlabel shift=-2pt,
+  grid=major, grid style={gray!20},
+  legend style={font=\tiny, at={(0.98,0.04)}, anchor=south east, draw=gray!50, row sep=-2pt},
+  legend cell align=left,
+]
+% OCR models (squares), specialized OCR-VLMs (circles), general VLMs (triangles); size ~ log(params)
+\addplot[only marks, mark=square*, mark size=2.4pt, fill=blue!65, draw=black!70]
+  coordinates {(1.465,0.500) (0.677,0.775) (1.903,0.722)};
+\addlegendentry{OCR model}
+\addplot[only marks, mark=*, mark size=3.0pt, fill=orange!80, draw=black!70]
+  coordinates {(1.204,0.700) (1.802,0.701) (2.639,0.642)};
+\addlegendentry{Specialized OCR-VLM}
+\addplot[only marks, mark=triangle*, mark size=3.6pt, fill=teal!70, draw=black!70]
+  coordinates {(5.632,0.686) (7.071,0.729)};
+\addlegendentry{General VLM}
+\node[font=\tiny, anchor=west]  at (axis cs:0.72,0.775) {PP-OCRv5 (45M)};
+\node[font=\tiny, anchor=west]  at (axis cs:1.55,0.500) {Tesseract-5 (15M, CPU)};
+\node[font=\tiny, anchor=south] at (axis cs:1.90,0.727) {Surya (650M)};
+\node[font=\tiny, anchor=north east] at (axis cs:1.18,0.696) {PaddleOCR-VL (0.9B)};
+\node[font=\tiny, anchor=north] at (axis cs:1.85,0.693) {GLM-OCR (0.9B)};
+\node[font=\tiny, anchor=west]  at (axis cs:2.80,0.642) {DeepSeek-OCR-2 (3B)};
+\node[font=\tiny, anchor=north] at (axis cs:5.63,0.677) {Qwen2.5-VL (3B)};
+\node[font=\tiny, anchor=south] at (axis cs:6.80,0.736) {Qwen3-VL (4B)};
+\end{semilogxaxis}
+\end{tikzpicture}

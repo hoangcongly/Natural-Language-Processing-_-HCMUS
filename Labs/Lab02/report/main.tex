@@ -13,6 +13,9 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[font=footnotesize, labelfont=bf, skip=3pt]{caption}
@@ -81,7 +84,7 @@ GT tokens / page & \textit{[Run prepare\_dataset.py]} \\
 \end{table}
 }
 
-Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pages (6,000) apply occlusions directly over text blocks (\texttt{text}), whereas 3,000 apply artifacts to non-text regions such as figures or margins (\texttt{nontext}), forming a controlled baseline for visual distraction. Following OPRB metadata, the six artifact types partition into three optical regimes: \textbf{See-Through} (\texttt{Through\_Stamp}, \texttt{Through\_Dust}; semi-transparent where faint strokes remain visible), \textbf{Dark Opaque} (\texttt{Black\_Ink}, \texttt{Sim}---the test split's synthetic scribbles; high-contrast strokes that can trigger false detections), and \textbf{Light Opaque} (\texttt{White\_Whitener}, \texttt{White\_Burnt}; complete erasure of strokes). Four types are rendered at three area densities (0.5\%, 1.0\%, 2.0\%); \texttt{Sim} and \texttt{Through\_Stamp} file names carry no density label. Figure~\ref{fig:occlusions} illustrates representative occluded pages.
+Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pages (6,000) apply occlusions directly over text blocks (\texttt{text}), whereas 3,000 apply artifacts to non-text regions such as figures or margins (\texttt{nontext}), forming a controlled baseline for visual distraction. Following OPRB metadata, the six artifact types partition into three optical regimes: \textbf{See-Through} (\texttt{Through\_Stamp}, \texttt{Through\_Dust}; semi-transparent where faint strokes remain visible), \textbf{Dark Opaque} (\texttt{Black\_Ink}, \texttt{Sim}---the test split's synthetic scribbles; high-contrast strokes that can trigger false detections), and \textbf{Light Opaque} (\texttt{White\_Whitener}, \texttt{White\_Burnt}; complete erasure of strokes). Four types are rendered at three area densities (0.5\%, 1.0\%, 2.0\%); \texttt{Sim} and \texttt{Through\_Stamp} file names carry no density label. Figure~\ref{fig:occlusions} illustrates representative occluded pages. The two subsets also differ in \emph{content}: every \texttt{nontext} page contains a figure or table (vs.\ 4.5\% of \texttt{text} pages), 13.6\% of its GT tokens are figure-internal text or captions (vs.\ 0.6\%), and it is longer on average (902 vs.\ 548 tokens). Token counts are heavy-tailed (median 524, max 137,800) and five images are smaller than 64\,px, so we report medians alongside means.
 
 \begin{figure}[t]
   \centering
@@ -138,7 +141,7 @@ Qwen3-VL-4B & General VLM (Gen-3) & BF16 & 2,048 & 4.0B \\
 % 4. EXPERIMENTAL RESULTS
 % =============================================================================
 \section{Experimental Results}
-% Every number needed for the [TODO] paragraphs below is listed in results/analysis/report_facts.md
+% Numbers below come from results/analysis/report_facts.md (full 9,000-page run)
 
 % Auto-generated main table spanning 2 columns on Page 2
 \IfFileExists{generated/table_main.tex}{\input{generated/table_main.tex}}{%
@@ -158,73 +161,76 @@ Model & CER$\downarrow$ & WER$\downarrow$ & Prec$\uparrow$ & Rec$\uparrow$ & F1$
 }
 
 \subsection{Quantitative Results and Text vs.\ Non-Text Comparison}
-Table~\ref{tab:main_results} reports full-set metrics across all 9,000 pages. \textit{[TODO after running experiments: Fill in exact top-line numbers, highlight the winning model in CER/WER and Plain-Text F1, quantify the markup penalty between Raw F1 and Plain F1 for OCR-VLMs, and contrast the reading-order gap between order-free Token F1 and order-sensitive WER on 2-column arXiv layouts.]}
+Table~\ref{tab:main_results} scores all 9,000 pages for every model (no failed page). \textbf{PP-OCRv5 wins every accuracy metric} (CER 0.316, WER 0.415, Plain F1 0.775) and is also the fastest model (0.68\,s/page). Among VLMs, \textbf{Qwen3-VL-4B ranks second overall} (CER 0.423, Plain F1 0.729), ahead of the assignment baseline Qwen2.5-VL-3B (0.686) and of all three specialized OCR-VLMs (0.642--0.701). Surya (0.722) is the next modular pipeline, while Tesseract trails (0.500), mainly through low recall (0.445).
+Two measurement effects shape these numbers. (i)~\emph{Markup}: OCR-VLMs emit Markdown/LaTeX; stripping it raises F1 by up to +0.046 (PaddleOCR-VL, whose CER drops from 0.688 to 0.524) but barely changes the ranking. (ii)~\emph{Reading order}: order-free Plain F1 exceeds order-sensitive $1-\text{WER}$ by 0.17--0.27 for \emph{every} model, because DocBank tokens follow the PDF stream rather than the visual order of two-column, equation-dense pages; WER therefore under-states all systems alike. DeepSeek-OCR-2 is the outlier: its mean CER (1.37) exceeds 1 because 12.4\% of its pages hit the 4,096-token limit in repetition loops (Sec.~\ref{sec:qual}); its median CER (0.567) is in line with the other OCR-VLMs.
 
-Comparing \texttt{text}-region versus \texttt{nontext}-region occlusions ($\Delta_{\text{occ}} = \text{F1}_{\text{text}} - \text{F1}_{\text{nontext}}$) isolates true textual obstruction from visual page clutter. \textit{[TODO: Report exact $\Delta_{\text{occ}}$ drops across families---highlighting whether modular OCR models degrade more steeply on text-overlapping artifacts while VLM families show smaller relative drops, and note whether non-text artifacts still trigger false detections in classical OCR.]}
+\textbf{Text vs.\ non-text occlusion.} Counter-intuitively, every model scores \emph{higher} on \texttt{text}-region pages ($\Delta_{\text{occ}}=+0.03$ to $+0.12$ Plain F1; CER lower by 0.12--0.23). As shown in Sec.~2, the \texttt{nontext} subset is not a clean control: its pages are longer and full of figure-internal text and captions that are hard to read and to order. Page content therefore outweighs where a 0.5--2\% occluder is placed; DeepSeek-OCR-2 shows the largest gap (+0.123) because figure-heavy pages trigger its repetition loops more often.
 
 \subsection{Robustness Analysis Across Occlusion Types and Densities}
-Figure~\ref{fig:robustness} disaggregates \texttt{text}-region performance by optical occlusion regime and area density.
+Figure~\ref{fig:robustness} breaks down \texttt{text}-region Plain F1 by occlusion type and density.
 \begin{itemize}
-  \item \textbf{See-Through (\texttt{Through\_Stamp}, \texttt{Through\_Dust}):} \textit{[TODO: Discuss how VLM/OCR-VLM visual encoders read through semi-transparent stamps and dust markedly better than classical binarization/LSTM OCR.]}
-  \item \textbf{Dark Opaque (\texttt{Black\_Ink}, \texttt{Sim}):} \textit{[TODO: Highlight precision drops in modular OCR detectors misclassifying scribbles/ink edges as spurious characters versus cleaner rejection by layout-aware OCR-VLMs.]}
-  \item \textbf{Light Opaque (\texttt{White\_Whitener}, \texttt{White\_Burnt}):} \textit{[TODO: Explain why completely erased strokes create a hard recall ceiling; contrast faithful non-invention in prompted general VLMs vs.\ occasional contextual inference or hallucination.]}
-  \item \textbf{Density Scaling (0.5\% $\rightarrow$ 2.0\%):} \textit{[TODO: Summarize the slope of degradation curves in Fig.~\ref{fig:robustness}(b) and note truncation/repetition rates on heavily degraded pages.]}
+  \item \textbf{See-Through:} \texttt{Through\_Stamp} is the hardest type for 7 of 8 models (e.g.\ DeepSeek-OCR-2 0.653, PaddleOCR-VL 0.696). Tesseract loses most recall here (0.446 vs.\ 0.483 on dark marks): its binarization keeps stamp ink as foreground and drops whole spans (Table~\ref{tab:qual}, case~1).
+  \item \textbf{Dark Opaque:} ink blots and synthetic scribbles do \emph{not} create spurious characters: token precision on dark marks is higher than on the other groups for 6 of 8 models and never lower by more than 0.01.
+  \item \textbf{Light Opaque:} whitened strokes are unrecoverable, so the cost is recall, within 0.02 F1 of the other groups at this area. The failure mode differs by family: OCR models omit the erased span, VLMs may fill it with a plausible substitute (case~2).
+  \item \textbf{Density:} Plain F1 is flat from 0.5\% to 1.0\% and drops by only 0.015--0.029 at 2.0\%, except DeepSeek-OCR-2 ($-0.056$). The top two models (PP-OCRv5, Qwen3-VL) and the last one (Tesseract) are the same for every type and density: model choice (0.50--0.80 F1) matters far more than occlusion type ($\le$0.05 within a model).
 \end{itemize}
 
 \begin{figure*}[t]
   \centering
-  \IfFileExists{figures/fig_robustness_combined.pdf}{%
-    \includegraphics[width=\linewidth]{fig_robustness_combined.pdf}%
-  }{%
-    \fbox{\parbox{0.96\linewidth}{\centering\scriptsize\vspace{1.5cm}Run \texttt{scripts/analyze\_results.py} to generate \texttt{figures/fig\_robustness\_combined.pdf}.\vspace{1.5cm}}}%
-  }
-  \caption{Robustness on OPRB \texttt{text}-region occlusions: (a) heatmap across the six occlusion types grouped into See-Through, Dark Opaque, and Light Opaque regimes; (b) degradation curves across three occlusion area densities (0.5\%--2.0\%; \texttt{Sim}/\texttt{Through\_Stamp} have no density label).}
+  \includegraphics[width=\linewidth]{fig_robustness_combined.pdf}
+  \caption{Robustness on OPRB \texttt{text}-region occlusions (Plain F1): (a) the six occlusion types grouped into See-Through, Dark Opaque and Light Opaque; (b) the three labeled area densities (\texttt{Sim}/\texttt{Through\_Stamp} pages carry no density label).}
   \label{fig:robustness}
 \end{figure*}
 
 \subsection{Efficiency Analysis}
-Figure~\ref{fig:pareto} plots accuracy against single-image latency (log scale) with bubble area proportional to parameter count. \textit{[TODO: Discuss the Pareto frontier---e.g., PP-OCRv5 anchoring the sub-second zero-hallucination regime, sub-billion OCR-VLMs (PaddleOCR-VL-1.6 / GLM-OCR at 0.9B) delivering superior accuracy-per-parameter and faster decoding than 3B--4B general VLMs, and the compute overhead of autoregressive full-page decoding in Qwen2.5-VL-3B / Qwen3-VL-4B / DeepSeek-OCR-2.]}
+Figure~\ref{fig:pareto} plots Plain F1 against single-image latency. \textbf{PP-OCRv5 alone forms the Pareto frontier}: it is the fastest and the most accurate model with 45M parameters and 4.1\,GB peak VRAM, beating every model 20--90$\times$ larger. The sub-billion OCR-VLMs (PaddleOCR-VL 1.20\,s, GLM-OCR 1.80\,s, 1.7\,GiB of BF16 weights) reach $\approx$0.70 F1 at Surya's speed while also producing structured Markdown/LaTeX. The 3--4B general VLMs pay 5.6--7.1\,s/page at batch~1 for autoregressive full-page decoding; vLLM continuous batching amortizes this to 0.67--0.86\,s/page in our full runs, so they remain usable for offline throughput. Qwen3-VL buys +0.043 F1 over Qwen2.5-VL for +26\% latency.
 
 \begin{figure}[t]
   \centering
-  \IfFileExists{figures/fig_pareto_efficiency.pdf}{%
-    \includegraphics[width=\linewidth]{fig_pareto_efficiency.pdf}%
-  }{%
-    \fbox{\parbox{0.94\linewidth}{\centering\scriptsize\vspace{1.2cm}Run \texttt{scripts/analyze\_results.py} to generate \texttt{figures/fig\_pareto\_efficiency.pdf}.\vspace{1.2cm}}}%
-  }
-  \caption{Accuracy--efficiency Pareto frontier across all eight models (standardized $\text{batch}=1$ latency on RTX Pro 6000; bubble size $\propto$ parameters).}
+  \input{figures/fig_pareto.tex}
+  \caption{Accuracy vs.\ batch-1 latency on the shared 300-page subset (RTX Pro 6000; Tesseract on CPU).}
   \label{fig:pareto}
 \end{figure}
 
-\subsection{Qualitative Examples}
-Figure~\ref{fig:qualitative} and the excerpts below present representative successes and failure modes surfaced from \texttt{per\_image\_results.csv}:
-\begin{figure}[t]
-  \centering
-  \IfFileExists{figures/fig_qualitative_strip.pdf}{%
-    \includegraphics[width=\linewidth]{fig_qualitative_strip.pdf}%
-  }{%
-    \fbox{\parbox{0.94\linewidth}{\centering\scriptsize\vspace{1.0cm}Run \texttt{scripts/build\_qualitative.py} to generate \texttt{figures/fig\_qualitative\_strip.pdf}.\vspace{1.0cm}}}%
-  }
-  \caption{Representative occluded pages illustrating (left) see-through recovery, (center) dark scribble false positives, and (right) light-opaque stroke erasure.}
-  \label{fig:qualitative}
-\end{figure}
-\begin{itemize}
-  \item \textbf{Case 1 -- See-Through Recovery (\texttt{Through\_Stamp}):} \textit{[TODO: Insert short GT vs.\ Tesseract/PP-OCRv5 vs.\ top OCR-VLM snippet from \texttt{qualitative\_candidates.json}. Explain how global visual attention recovers faint words under semi-transparent stamps.]}
-  \item \textbf{Case 2 -- Dark Scribble Spurious Noise (\texttt{Sim}):} \textit{[TODO: Show modular OCR inserting garbage symbols while layout-aware OCR-VLM / Qwen3-VL filters out strokes cleanly.]}
-  \item \textbf{Case 3 -- Complete Erasure \& Failure Mode (\texttt{White\_Whitener} / Repetition):} \textit{[TODO: Show opaque whitener erasing formulas/numbers (unrecoverable visually) plus one failure case of multi-column reading-order drift or autoregressive truncation.]}
-\end{itemize}
+\subsection{Qualitative Examples}\label{sec:qual}
+Table~\ref{tab:qual} shows three real cases from \texttt{per\_image\_results.jsonl}.
+\begin{table}[t]
+\centering
+\caption{Qualitative cases (excerpts; erased or misread words in \textbf{bold}).}
+\label{tab:qual}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{1. Through\_Stamp} (arXiv 1409.0257 p.\,11) --- page F1: Tess.\ 0.06, PP-OCRv5 0.98, Qwen3 0.99} \\
+GT & \dots loosely related to the \textbf{amplitude of the task-dependent correlation matrix.} The role of \dots \\
+Tess. & \dots loosely related to the \textbf{amp} The role of \dots\ (stamped span dropped) \\
+PP / Qwen3 & exact match \\
+\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{2. White\_Whitener 2\%} (arXiv 1507.01822 p.\,0) --- F1: Qwen3 0.97, PP-OCRv5 0.95} \\
+GT & \dots estimation of \textbf{intervention} effects on correlated outcomes \dots\ intervention \textbf{in South Africa} \dots \\
+Qwen3 & \dots estimation of \textbf{treatment} effects on \dots\ (plausible substitute, i.e.\ hallucination) \\
+PP & \dots estimation \textbf{[omitted]} correlated outcomes \dots\ (erased span skipped) \\
+\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{3. Repetition} (DeepSeek-OCR-2, \texttt{Sim}, arXiv 1408.6788 p.\,8) --- CER 2.02} \\
+Output & valid text, then ``\texttt{rm rm rm rm \dots}'' until the 4,096-token cap (1,116 pages, 12.4\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Case~1 shows global visual encoders reading through a semi-transparent stamp that breaks Tesseract's line segmentation. Case~2 is the key risk under total erasure: both models lose the whitened words (``South Africa''), but the VLM replaces ``intervention'' with the fluent but wrong ``treatment'', an error that looks correct to a reader, while the OCR pipeline leaves a visible gap. Case~3 is the dominant DeepSeek-OCR-2 failure: without the n-gram repetition guard (no longer shipped in vLLM 0.34), decoding collapses into loops that inflate CER beyond 1.
 
 % =============================================================================
 % 5. CONCLUSION
 % =============================================================================
 \section{Conclusion}
-Evaluating eight lightweight models ($\le 4\text{B}$) across all 9,000 OPRB test pages shows that \textit{[TODO: one-sentence verdict grounded in Table~\ref{tab:main_results} and \texttt{report\_facts.md}: which family wins on accuracy, which on occlusion robustness, which on speed]}. Based on our experimental results, we recommend:
+On all 9,000 OPRB test pages, the 45M-parameter \textbf{PP-OCRv5 is both the most accurate and the fastest model}, and occlusions covering 0.5--2\% of the page cost every model at most $\approx$0.05 F1, far less than the differences between models or between page types. We recommend:
 \begin{itemize}
-  \item \textbf{Best Overall Accuracy \& Occlusion Robustness:} \textit{[TODO: Name top-scoring model from Table~\ref{tab:main_results}]}, excelling on see-through and multi-column layouts.
-  \item \textbf{Best Accuracy--Efficiency Trade-off:} \textit{[TODO: Name top Pareto 0.9B OCR-VLM]}, delivering near-top accuracy at a fraction of 3B--4B VLM compute.
-  \item \textbf{Fastest Production Baseline:} \textit{[TODO: fastest model with acceptable accuracy on the Pareto frontier of Fig.~\ref{fig:pareto}]}, ideal when strict verbatim grounding and minimal latency outweigh partial-occlusion recovery.
+  \item \textbf{Best accuracy and robustness:} \textbf{PP-OCRv5} (Plain F1 0.775, CER 0.316, 0.68\,s/page), best on every occlusion type and density.
+  \item \textbf{Best VLM:} \textbf{Qwen3-VL-4B} (0.729), with batched inference; erased text must be checked for hallucinated substitutions.
+  \item \textbf{Best OCR-VLM trade-off:} \textbf{PaddleOCR-VL-1.6} (0.700 at 1.2\,s, 0.9B) when Markdown/LaTeX structure is needed; DeepSeek-OCR-2 should not be used without repetition control.
 \end{itemize}
-\textbf{Limitations.} DocBank annotation order approximates natural reading order on complex multi-column and equation-dense pages, inflating WER relative to bag-of-words F1; moreover, scoring against clean-page GT inherently penalizes models that faithfully refuse to guess fully whitened text.
+\textbf{Limitations.} DocBank order and \texttt{(cid:N)} artifacts inflate WER/CER for all models; clean-page GT penalizes models that refuse to guess erased words; occlusions only cover $\le$2\% of the page; latency comes from one GPU and a 300-page subset; VLMs run in BF16 rather than the notebook's 4-bit NF4.
 
 {\footnotesize
 \bibliographystyle{plain}

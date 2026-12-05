@@ -1,0 +1,61 @@
+{
+  "started_utc": "2026-12-04T23:49:13.021825+00:00",
+  "models_requested": [
+    "tesseract",
+    "ppocr_v5",
+    "surya",
+    "qwen2_5_vl_3b",
+    "qwen3_vl_4b",
+    "paddleocr_vl_1_6",
+    "deepseek_ocr_2"
+  ],
+  "max_samples_per_category": null,
+  "steps": {
+    "env_vllm": {
+      "status": "ok",
+      "elapsed_min": 0.89
+    },
+    "prepare_dataset": {
+      "status": "ok",
+      "elapsed_min": 0.7
+    },
+    "env_paddle": {
+      "status": "ok",
+      "elapsed_min": 7.95
+    },
+    "env_surya": {
+      "status": "ok",
+      "elapsed_min": 0.77
+    },
+    "tesseract": {
+      "status": "ok",
+      "elapsed_min": 0.09
+    },
+    "ppocr_v5": {
+      "status": "ok",
+      "elapsed_min": 0.05
+    },
+    "surya": {
+      "status": "ok",
+      "elapsed_min": 0.09
+    },
+    "qwen2_5_vl_3b": {
+      "status": "ok",
+      "elapsed_min": 0.07
+    },
+    "qwen3_vl_4b": {
+      "status": "ok",
+      "elapsed_min": 170.89
+    },
+    "paddleocr_vl_1_6": {
+      "status": "ok",
+      "elapsed_min": 194.63
+    },
+    "deepseek_ocr_2": {
+      "status": "ok",
+      "elapsed_min": 77.91
+    }
+  },
+  "elapsed_total_min": 454.4,
+  "updated_utc": "2026-12-05T07:23:36.967296+00:00"
+}

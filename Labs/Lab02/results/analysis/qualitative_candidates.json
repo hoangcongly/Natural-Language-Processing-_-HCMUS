@@ -1,0 +1,1887 @@
+{
+  "see_through_vlm_win": [
+    {
+      "sample_id": "Through_Dust__1p0pct__106.tar_1705.06616.gz_Array_design_submouldar_16_ori",
+      "category": "text",
+      "occlusion_type": "Through_Dust",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Through_Dust__1p0pct__106.tar_1705.06616.gz_Array_design_submouldar_16_ori.jpg",
+      "gt_preview": "16",
+      "models": {
+        "tesseract": {
+          "cer": 2.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "thy."
+        },
+        "ppocr_v5": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "surya": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.6666666666666666,
+          "plain_f1": 0.6666666666666666,
+          "possibly_truncated": false,
+          "prediction_preview": "16\n."
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 58.0,
+          "wer": 7.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_387_33_782_514.jpg\" alt=\"Image\" width=\"50%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "deepseek_ocr_2": {
+          "cer": 2038.0,
+          "wer": 3.0,
+          "f1": 0.0,
+          "plain_f1": 0.00784313725490196,
+          "possibly_truncated": false,
+          "prediction_preview": "<table><tr><td>Data Point</td><td>Value</td></tr><tr><td>1</td><td>100</td></tr><tr><td>2</td><td>100</td></tr><tr><td>3</td><td>100</td></tr><tr><td>4</td><td>100</td></tr><tr><td>5</td><td>100</td></tr><tr><td>6</td><td>100</td></tr><tr><td>7</td><td>100</td></tr><tr><td>8</td><td>100</td></tr><tr><td>9</td><td>100</td></tr><tr><td>10</td><td>100</td></tr><tr><td>11</td><td>100</td></tr><tr><td>12</td><td>100</td></tr><tr><td>13</td><td>100</td></tr><tr><td>14</td><td>100</td></tr><tr><td>15</"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        }
+      }
+    },
+    {
+      "sample_id": "Through_Dust__1p0pct__106.tar_1705.06899.gz_ML_CDS_Proxy_RB_ZL_aXive_version1_1_ori",
+      "category": "text",
+      "occlusion_type": "Through_Dust",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Through_Dust__1p0pct__106.tar_1705.06899.gz_ML_CDS_Proxy_RB_ZL_aXive_version1_1_ori.jpg",
+      "gt_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board (IASB, 2011) requires ﬁnancial entities to report the market values for their derivative positions, including the market-implied assessment of Counterparty Credit Risks. The calculation of both the CVA and of the associated regulatory capital requires the calibration of a counterparty’s term structure of risk-neutral default probabilities to liquid Credit Default Swap (or CDS) quotes associated with th",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.0027513227513227515,
+          "wer": 0.02029769959404601,
+          "f1": 0.981029810298103,
+          "plain_f1": 0.981029810298103,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board\n(IASB, 2011) requires financial entities to report the market values for their derivative positions,\nincluding the market-implied assessment of Counterparty Credit Risks.\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration\nof a counterparty's term structure of risk-neutral default probabilities to liquid Credit Default\nSwap (or CDS) quotes associated with t"
+        },
+        "surya": {
+          "cer": 0.0455026455026455,
+          "wer": 0.07577807848443843,
+          "f1": 0.9567567567567568,
+          "plain_f1": 0.9561107359891965,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board\n(IASB, 2011) requires financial entities to report the market values for their derivative positions,\nincluding the market-implied assessment of Counterparty Credit Risks.\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration\nof a counterparty's term structure of risk-neutral default probabilities to liquid Credit Default\nSwap (or CDS) quotes associated with t"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.0065608465608465606,
+          "wer": 0.02706359945872801,
+          "f1": 0.9763033175355451,
+          "plain_f1": 0.9769647696476965,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board (IASB, 2011) requires financial entities to report the market values for their derivative positions, including the market-implied assessment of Counterparty Credit Risks.\n\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration of a counterparty's term structure of risk-neutral default probabilities to liquid Credit Default Swap (or CDS) quotes associated with "
+        },
+        "glm_ocr": {
+          "cer": 0.002328042328042328,
+          "wer": 0.010825439783491205,
+          "f1": 0.9925423728813558,
+          "plain_f1": 0.9925423728813558,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board (IASB, 2011) requires financial entities to report the market values for their derivative positions, including the market-implied assessment of Counterparty Credit Risks.\n\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration of a counterparty’s term structure of risk-neutral default probabilities to liquid Credit Default Swap (or CDS) quotes associated with "
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.01566137566137566,
+          "wer": 0.028416779431664412,
+          "f1": 0.9776574136763709,
+          "plain_f1": 0.978319783197832,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board  \n(IASB, 2011) requires financial entities to report the market values for their derivative positions,  \nincluding the market-implied assessment of Counterparty Credit Risks.  \n\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration  \nof a counterparty’s term structure of risk-neutral default probabilities to liquid Credit Default  \nSwap (or CDS) quotes associ"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.018412698412698412,
+          "wer": 0.04330175913396482,
+          "f1": 0.9685792349726776,
+          "plain_f1": 0.9685792349726776,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board (IASB, 2011) requires financial entities to report the market values for their derivative positions, including the market-implied assessment of Counterparty Credit Risks.\n\nThe calculation of both the CVA and of the associated regulatory capital requires the calibration of a counterparty's term structure of risk-neutral default probabilities to liquid Credit Default Swap (or CDS) quotes associated with "
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.05417989417989418,
+          "wer": 0.07307171853856563,
+          "f1": 0.9591836734693878,
+          "plain_f1": 0.9591836734693878,
+          "possibly_truncated": false,
+          "prediction_preview": "2013, the IFRS 13 Fair Value Measurement issued by the International Accounting Standard Board (IASB, 2011) requires financial entities to report the market values for their derivative positions, including the market-implied assessment of the CVA and of the associated regulatory Credit Risks.\n\nThe calculation of both the CVA and of risk-neutral default regulatory capital requires the calibration of a counterparty’s term structure of risk-neutral default probabilities to liquid Credit Default Swa"
+        }
+      }
+    },
+    {
+      "sample_id": "Through_Stamp__111.tar_1507.04980.gz_letter7_2_3_ori",
+      "category": "text",
+      "occlusion_type": "Through_Stamp",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "n/a",
+      "image_path": "/tmp/oprb_test/text/img/Through_Stamp__111.tar_1507.04980.gz_letter7_2_3_ori.jpg",
+      "gt_preview": "4 [13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D 12 (1975) 147.",
+      "models": {
+        "tesseract": {
+          "cer": 0.2987012987012987,
+          "wer": 0.6470588235294118,
+          "f1": 0.37500000000000006,
+          "plain_f1": 0.37500000000000006,
+          "possibly_truncated": false,
+          "prediction_preview": "[9] A: De Raju I Grog and 8, Glabow, Phys, Rev,\nD 12 (1975) 147."
+        },
+        "ppocr_v5": {
+          "cer": 0.935064935064935,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "APPROVED"
+        },
+        "surya": {
+          "cer": 0.22077922077922077,
+          "wer": 0.29411764705882354,
+          "f1": 0.8387096774193549,
+          "plain_f1": 0.8387096774193549,
+          "possibly_truncated": false,
+          "prediction_preview": "[13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev.\n4\nAPPROVE"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 1.5584415584415585,
+          "wer": 0.47058823529411764,
+          "f1": 0.7999999999999999,
+          "plain_f1": 0.9696969696969697,
+          "possibly_truncated": false,
+          "prediction_preview": "[13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D 12 (1975) 147.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_seal_box_191_399_567_633.jpg\" alt=\"Image\" width=\"49%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.09090909090909091,
+          "wer": 0.11764705882352941,
+          "f1": 0.9375,
+          "plain_f1": 0.9375,
+          "possibly_truncated": false,
+          "prediction_preview": "A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D 12 (1975) 147."
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.07792207792207792,
+          "wer": 0.11764705882352941,
+          "f1": 0.9090909090909091,
+          "plain_f1": 0.9696969696969697,
+          "possibly_truncated": false,
+          "prediction_preview": "[13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D **12** (1975) 147."
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.025974025974025976,
+          "wer": 0.058823529411764705,
+          "f1": 0.9696969696969697,
+          "plain_f1": 0.9696969696969697,
+          "possibly_truncated": false,
+          "prediction_preview": "[13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D 12 (1975) 147."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.025974025974025976,
+          "wer": 0.058823529411764705,
+          "f1": 0.9696969696969697,
+          "plain_f1": 0.9696969696969697,
+          "possibly_truncated": false,
+          "prediction_preview": "[13] A. De Rujula, H. Georgi and S. L. Glashow, Phys. Rev. D 12 (1975) 147."
+        }
+      }
+    },
+    {
+      "sample_id": "Through_Dust__1p0pct__107.tar_1507.02937.gz_Quasistatic_mean_4.0_3_ori",
+      "category": "text",
+      "occlusion_type": "Through_Dust",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Through_Dust__1p0pct__107.tar_1507.02937.gz_Quasistatic_mean_4.0_3_ori.jpg",
+      "gt_preview": "4 MIKKO STENLUND Let be a topological space equipped with the Borel sigma-algebra, and let be a X m reference measure on . The picture to have in mind is that is associated to in a X m X → canonical way; for example it could be the phase-space volume. Let be a T : X X measurable map with an invariant measure . We do not require to be invariant for . µˆ m T",
+      "models": {
+        "tesseract": {
+          "cer": 0.9636871508379888,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "AUKKO STENLUND,"
+        },
+        "ppocr_v5": {
+          "cer": 0.11731843575418995,
+          "wer": 0.3026315789473684,
+          "f1": 0.9324324324324325,
+          "plain_f1": 0.9324324324324325,
+          "possibly_truncated": false,
+          "prediction_preview": "MIKKO STENLUND\nLet X be a topological space equipped with the Borel sigma-algebra, and let m be a\nreference measure on X. The picture to have in mind is that m is associated to X in a\ncanonical way; for example it could be the phase-space volume. Let T : X → X be a\nmeasurable map with an invariant measure i. We do not require m to be invariant for T."
+        },
+        "surya": {
+          "cer": 0.4720670391061452,
+          "wer": 0.3157894736842105,
+          "f1": 0.8,
+          "plain_f1": 0.915032679738562,
+          "possibly_truncated": false,
+          "prediction_preview": "4\nMIKKO STENLUND\nLet <math>X</math> be a topological space equipped with the Borel sigma-algebra, and let <math>\\mathfrak m</math> be a\nreference measure on <math>X</math>. The picture to have in mind is that <math>\\mathfrak{m}</math> is associated to <math>X</math> in a\ncanonical way; for example it could be the phase-space volume. Let <math>T:X\\to X</math> be a\nmeasurable map with an invariant measure <math>\\hat{\\mu}</math>. We do not require <b>m</b> to be invariant for <math>T</math>.\nį\n400\n"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.2709497206703911,
+          "wer": 0.3157894736842105,
+          "f1": 0.8108108108108109,
+          "plain_f1": 0.9066666666666667,
+          "possibly_truncated": false,
+          "prediction_preview": "## MIKKO STENLUND\n\nLet $X$ be a topological space equipped with the Borel sigma-algebra, and let $\\mathfrak{m}$ be a reference measure on $X$. The picture to have in mind is that $\\mathfrak{m}$ is associated to $X$ in a canonical way; for example it could be the phase-space volume. Let $T: X \\to X$ be a measurable map with an invariant measure $\\tilde{\\mu}$. We do not require $\\mathfrak{m}$ to be invariant for $T$."
+        },
+        "glm_ocr": {
+          "cer": 0.2206703910614525,
+          "wer": 0.35526315789473684,
+          "f1": 0.8082191780821917,
+          "plain_f1": 0.9530201342281879,
+          "possibly_truncated": false,
+          "prediction_preview": "Let $X$ be a topological space equipped with the Borel sigma-algebra, and let $m$ be a reference measure on $X$. The picture to have in mind is that $m$ is associated to $X$ in a canonical way; for example it could be the phase-space volume. Let $T : X \\rightarrow X$ be a measurable map with an invariant measure $\\mu$. We do not require $m$ to be invariant for $T$."
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.33798882681564246,
+          "wer": 0.47368421052631576,
+          "f1": 0.8072289156626506,
+          "plain_f1": 0.9271523178807947,
+          "possibly_truncated": false,
+          "prediction_preview": "Mikko Stenlund\n\nLet \\( X \\) be a topological space equipped with the Borel sigma-algebra, and let \\( \\mathfrak{m} \\) be a reference measure on \\( X \\). The picture to have in mind is that \\( \\mathfrak{m} \\) is associated to \\( X \\) in a canonical way; for example it could be the phase-space volume. Let \\( T : X \\to X \\) be a measurable map with an invariant measure \\( \\hat{\\mu} \\). We do not require \\( \\mathfrak{m} \\) to be invariant for \\( T \\)."
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.1564245810055866,
+          "wer": 0.32894736842105265,
+          "f1": 0.9178082191780822,
+          "plain_f1": 0.9178082191780822,
+          "possibly_truncated": false,
+          "prediction_preview": "Let X be a topological space equipped with the Borel sigma-algebra, and let m be a reference measure on X. The picture to have in mind is that m is associated to X in a canonical way; for example it could be the phase-space volume. Let T : X → X be a measurable map with an invariant measure μ. We do not require m to be invariant for T."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.11173184357541899,
+          "wer": 0.2894736842105263,
+          "f1": 0.9395973154362416,
+          "plain_f1": 0.9395973154362416,
+          "possibly_truncated": false,
+          "prediction_preview": "4\nMIKKO STENLUND\nLet X be a topological space equipped with the Borel sigma-algebra, and let m be a\nreference measure on X. The picture to have in mind is that m is associated to X in a\ncanonical way; for example it could be the phase-space volume. Let T : X → X be a\nmeasurable map with an invariant measure μ. We do not require m to be invariant for T."
+        }
+      }
+    },
+    {
+      "sample_id": "Through_Dust__0p5pct__106.tar_1507.02354.gz_ms2296_7_ori",
+      "category": "text",
+      "occlusion_type": "Through_Dust",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/Through_Dust__0p5pct__106.tar_1507.02354.gz_ms2296_7_ori.jpg",
+      "gt_preview": "8 Xin et al. Table 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time T is Swift BAT burst 0 trigger time. ”T-T0” is the middle time in second. ”Exposure” is the exposure time in second. ”Merr” means the uncertainty of magnitude. All data are calibrated by nearby USNOB1.0 reference stars in R2 mag. All Data are not corrected for the Galactic extinction (which is E − = 0.03, Schlegel et al.1998). B V T-T0 Exposure Filter Mag Merr 145 60 W 18.544 0.131 215 60 W 17.908 0.0",
+      "models": {
+        "tesseract": {
+          "cer": 0.9693732193732194,
+          "wer": 1.0,
+          "f1": 0.006944444444444445,
+          "plain_f1": 0.006944444444444445,
+          "possibly_truncated": false,
+          "prediction_preview": "BERSS.\n\nSSBEEEEEScoeceesesesceascsnseuen\n\n88\n8\nBEE:"
+        },
+        "ppocr_v5": {
+          "cer": 0.2272079772079772,
+          "wer": 0.3674911660777385,
+          "f1": 0.9272727272727272,
+          "plain_f1": 0.9272727272727272,
+          "possibly_truncated": false,
+          "prediction_preview": "8\nXin et al.\nTable 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time To is Swift BAT burst\ntrigger time. \"T-T0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the\nuncertainty of magnitude. All data are calibrated by nearby U S NOB1.0 reference stars in R2 mag. All Data are\nnot corrected for the Galactic extinction (which is EB-v = 0.03, Schlegel et al.1998).\n145\nExposure\nFilter\n215\n60\nW\nMag\nMerr\n60\nW\n18.544\n17.908\n0.131\n274\n40\nW\n1"
+        },
+        "surya": {
+          "cer": 0.4893162393162393,
+          "wer": 0.5371024734982333,
+          "f1": 0.8077669902912622,
+          "plain_f1": 0.829827915869981,
+          "possibly_truncated": false,
+          "prediction_preview": "8\nXin et al.\nTable 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time To is Swift BAT burst trigger time, \"T-TO\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the concer\nnot corrected for the Galactic extinction (which is <math>\\hat{E}_{B-V} = 0.03</math>, Schlegel et al. 1998).\n\nThe Exposure Filter Mag Merr\nW\n18.544\n215<br>274\n0.131\n60\nW\n17.908\n0.056\n40\nW\n330\n17.582\n60\n0.093\nW\n390\n17.490\n40\n0.043\nW\n416\n17.122\n20\n0.042\nW\n17.057\n46"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 8.744301994301994,
+          "wer": 2.908127208480565,
+          "f1": 0.10643776824034336,
+          "plain_f1": 0.9314079422382672,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\">Table 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time  $ T_0 $ is Swift BAT burst trigger time. \"T-T0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the uncertainty of magnitude. All data are calibrated by nearby USNOB1.0 reference stars in R2 mag. All Data are not corrected for the Galactic extinction (which is  $ E_{B-V} = 0.03 $, Schlegel et al.1998).</div>\n\n\n\n<table border=1 style='margin: a"
+        },
+        "glm_ocr": {
+          "cer": 0.4351851851851852,
+          "wer": 0.9681978798586572,
+          "f1": 0.6426799007444169,
+          "plain_f1": 0.9316546762589927,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time $T_0$ is Swift BAT burst trigger time. \"T-T0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the uncertainty of magnitude. All data are calibrated by nearby USNOB1.0 reference stars in R2 mag. All Data are not corrected for the Galactic extinction (which is $E_{el}$ $c = 0.03$, Schlegel et al. 1998).\n\n| T-T0 | Exposure | Filter | Mag | Merr |\n| :--- | :--- | :--- | :--- | :--"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.42165242165242167,
+          "wer": 0.9222614840989399,
+          "f1": 0.6616915422885572,
+          "plain_f1": 0.953405017921147,
+          "possibly_truncated": false,
+          "prediction_preview": "Xin et al.\n\nTable 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time \\( T_0 \\) is Swift BAT burst trigger time. \"T-0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the uncertainty of magnitude. All data are calibrated by nearby \\( USNOB1.0 \\) reference stars in R2 mag. All Data are not corrected for the Galactic extinction (which is \\( E(B-V) = 0.03 \\), Schlegel et al. 1998).\n\n| T-T0 | Exposure | Filter | Mag  | Merr |\n|---|---|--"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.07336182336182336,
+          "wer": 0.11307420494699646,
+          "f1": 0.8996415770609318,
+          "plain_f1": 0.8996415770609318,
+          "possibly_truncated": false,
+          "prediction_preview": "8\nXin et al.\nTable 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time T0 is Swift BAT burst trigger time. \"T-T0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the uncertainty of magnitude. All data are calibrated by nearby USNOB1.0 reference stars in R2 mag. All Data are not corrected for the Galactic extinction (which is E(B-V) = 0.03, Schlegel et al. 1998).\nT-T0 Exposure Filter Mag Merr\n145 60 W 17.001 0.031\n215 60 W 17.908 0.05"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.05270655270655271,
+          "wer": 0.05653710247349823,
+          "f1": 0.956989247311828,
+          "plain_f1": 0.956989247311828,
+          "possibly_truncated": false,
+          "prediction_preview": "8\nXin et al.\nTable 1 Optical Afterglow Photometry Log of GRB 121011A by TNT. The reference time T0 is Swift BAT burst\ntrigger time. \"T-T0\" is the middle time in second. \"Exposure\" is the exposure time in second. \"Merr\" means the\nuncertainty of magnitude. All data are calibrated by nearby USNOB1.0 reference stars in R2 mag. All Data are\nnot corrected for the Galactic extinction (which is E_B-V = 0.03, Schlegel et al. 1998).\nT-T0 Exposure Filter Mag Merr\n145 60 W 18.544 0.131\n215 60 W 17.908 0.056"
+        }
+      }
+    }
+  ],
+  "dark_opaque_precision_contrast": [
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0116.gz_SDM_10_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__0p5pct__1.tar_1401.0116.gz_SDM_10_ori.jpg",
+      "gt_preview": "remote homology detection, Bioinformatics, 2008.",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        },
+        "surya": {
+          "cer": 0.3125,
+          "wer": 0.4,
+          "f1": 0.7272727272727272,
+          "plain_f1": 0.6666666666666666,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, <math>2008</math>.\nT"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        },
+        "glm_ocr": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "remote homology detection, Bioinformatics, 2008."
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__1p0pct__10.tar_1601.04774.gz_NgocPKOngEMS_0_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__1p0pct__10.tar_1601.04774.gz_NgocPKOngEMS_0_ori.jpg",
+      "gt_preview": "Resonant spectral gaps 1 1.",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.1111111111111111,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1"
+        },
+        "surya": {
+          "cer": 0.2222222222222222,
+          "wer": 0.6,
+          "f1": 0.9090909090909091,
+          "plain_f1": 0.9090909090909091,
+          "possibly_truncated": false,
+          "prediction_preview": "1\n.\nResonant spectral gaps\n1."
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 3.888888888888889,
+          "wer": 1.4,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_544_318_585_367.jpg\" alt=\"Image\" width=\"5%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n\n1."
+        },
+        "deepseek_ocr_2": {
+          "cer": 227.03703703703704,
+          "wer": 408.8,
+          "f1": 0.003896736483195324,
+          "plain_f1": 0.003896736483195324,
+          "possibly_truncated": true,
+          "prediction_preview": "Resonant spectral gaps\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1."
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__2p0pct__100.tar_1506.08853.gz_pairstatespaper_6_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "2.0%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__2p0pct__100.tar_1506.08853.gz_pairstatespaper_6_ori.jpg",
+      "gt_preview": "7 enhancement of the 33p PFI signal and a weak deple- in the ultracold gas and the free electrons escape. Once 3/2 tion of the 33s PFI signal when the millimeter-wave the positive space charge of the ions is suﬃciently high to 1/2 ← frequency is tuned to the 33p 33s resonance (see trap low-energy electrons, the remaining Rydberg atoms 3/2 1/2 Fig. 7). are rapidly ionized by collisions with the electrons. For The ion-signal ratios at the TOF positions of the the seed-ionization process, experimen",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.47177933673469385,
+          "wer": 0.5920542635658915,
+          "f1": 0.8995943204868154,
+          "plain_f1": 0.8995943204868154,
+          "possibly_truncated": false,
+          "prediction_preview": "7\nin the ultracold gas and the free electrons escape. Once\nent of the 33p3/2 PFI signal and a weak deple-\nthe positive space charge of the ions is sufficiently high to\n33s1/2 PFI signal when the millimeter-wave\ntrap low-energy electrons, the remaining Rydberg atoms\nis tuned to the 33p3/2 ← 33s1/2 resonance (see\nare rapidly ionized by collisions with the electrons. For\nthe seed-ionization process, experiments pointed at the\nimportance of a small fraction of hot Reerg atoms\n[33],\nThe ion-signal ra"
+        },
+        "surya": {
+          "cer": 0.5978954081632653,
+          "wer": 0.624031007751938,
+          "f1": 0.87374749498998,
+          "plain_f1": 0.8768079800498753,
+          "possibly_truncated": false,
+          "prediction_preview": "7\nin the ultracold gas and the free electrons escape. Once\nthe positive space charge of the ions is sufficiently high to\nexpent of the <math>33p_{3/2}</math> PFI signal and a weak deple-\ntrap low-energy electrons, the remaining Rydberg atoms\n<math>33s_{1/2}</math> PFI signal when the millimeter-wave\nare rapidly ionized by collisions with the electrons. For\nis tuned to the <math>33p_{3/2} \\leftarrow 33s_{1/2}</math> resonance (see\nthe seed-ionization process, experiments pointed at the\nimportance"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.7901785714285714,
+          "wer": 0.9186046511627907,
+          "f1": 0.7895247332686712,
+          "plain_f1": 0.835030549898167,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_67_109_138_177.jpg\" alt=\"Image\" width=\"8%\" /></div>\n\n\nThe ion-signal ratios at the TOF positions of the  $ 33p_{3}/2 $ and  $ 33s_{1}/2 $ states and at the positions of the  $ 31p_{3}/2 $ and  $ 32s_{1}/2 $ states were used to record millimeter-wave spectra of the transitions from the  $ 32s_{1}/2 $ or  $ 33s_{1}/2 $ pair state to regions near the  $ 32s_{1}/2 $ or  $ 33p_{3}/2 $ and  $ 31p_{3}/2 $ or  $ 33s_{1}/2 $ asymptotes, res"
+        },
+        "glm_ocr": {
+          "cer": 0.7330994897959183,
+          "wer": 0.8585271317829457,
+          "f1": 0.8365095285857572,
+          "plain_f1": 0.8399002493765586,
+          "possibly_truncated": false,
+          "prediction_preview": "The ion-signal ratios at the TOF positions of the 33p/32 PFI signal and a weak deplement is tuned to the 33p/32 ← 33s/12 resonance (see Fig. 7).\n\nThe ion-signal ratios at the TOF positions of the 33p/32 and 33s/12 states and at the positions of the 31p/32 and 32s/12 states were used to record millimeter-wave spectra of the transitions from the 32s/12 to 31p/32 and 32s/12 to 33s/12 pair state to regions near the 32s/12 to 33p/32 and 31p/32 to 33s/12 asymptotes, respectively. These spectra are pre"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.7822066326530612,
+          "wer": 0.9563953488372093,
+          "f1": 0.7866227037211493,
+          "plain_f1": 0.7961904761904761,
+          "possibly_truncated": false,
+          "prediction_preview": "The ion-signal ratios at the TOF positions of the  \n33p3/2 and 33s1/2 states and at the positions of the 31p3/2  \nand 32s1/2 states were used to record millimeter-wave  \nspectra of transitions from the 32s1/2 and 33s1/2 pair state  \nto regions near the 32s1/2 and 33p3/2 and 33p3/2 and 33s1/2  \nstates, respectively. These spectra are presented as solid  \nlines in Fig. 6. The observation of a millimeter-wave  \ndependence of the 31p3/2 and 33p3/2 states in the 33p3/2 and  \n33s1/2 states represents "
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.7228954081632653,
+          "wer": 0.8294573643410853,
+          "f1": 0.8719794344473009,
+          "plain_f1": 0.8719794344473009,
+          "possibly_truncated": false,
+          "prediction_preview": "The ion-signal ratios at the TOF positions of the 33p3/2 and 33s1/2 states and at the positions of the 31p3/2 and 32s1/2 states were used to record millimeter-wave spectra of the transitions from the 32s1/233s1/2 pair state to region near the 32s1/233s1/2 and 31p3/233s1/2 asymptotes, respectively. These spectra are presented as solid lines in Fig. 6. The observation of a millimeter-wave-dependent PFI signal corresponding to the 31p3/2 and the 33p3/2 Rydberg states represents a further experiment"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6972257653061225,
+          "wer": 0.7965116279069767,
+          "f1": 0.8556375131717596,
+          "plain_f1": 0.8556375131717596,
+          "possibly_truncated": false,
+          "prediction_preview": "The ion-signal ratios at the TOF positions of the 33p3/2 and 33s1/2 states were used to record millimeter-wave spectra of the transitions from the 32s1/233s1/2 pair state to regions near the 32s1/233p3/2 and 31p3/233s1/2 asymptotes, respectively. These spectra are presented as solid lines in Fig. 6. The observation of a millimeter-wave- dependent PFI signal corresponding to the 31p3/2 and the 33p3/2 Rydberg states represents a further experimental verification of the 32s1/233s1/2 nature of the l"
+        }
+      }
+    },
+    {
+      "sample_id": "Sim__110.tar_1606.03888.gz_eheuristics-CICM16_2_ori",
+      "category": "text",
+      "occlusion_type": "Sim",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "n/a",
+      "image_path": "/tmp/oprb_test/text/img/Sim__110.tar_1606.03888.gz_eheuristics-CICM16_2_ori.jpg",
+      "gt_preview": "ables are uniﬁed to a single variable (“ ”). This provides diﬀerently coarse no- ? tions of similarity. Each of our weight functions relates a term to the global set RelatedTerms. This set RelatedTerms, controlled by the argument r, contains either (1) all conjecture terms (“ter”), (2) conjecture terms and their subterms (“sub”), (3) conjecture subterms and top-level generalizations (“top”), or to (4) conjecture subterms and all their generalizations (“gen”). Each of our weight functions impleme",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.10057678442682047,
+          "wer": 0.22606924643584522,
+          "f1": 0.8571428571428571,
+          "plain_f1": 0.8635875402792696,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (\"★\"). This provides differently coarse no-\ntions of similarity. Each of our weight functions relates a term to the global\nset RelatedTerms. This set RelatedTerms, controlled by the argument r, contains\n(1) all conjecture terms (\"ter\"), (2) conjecture terms and their subterms\n(*sub\"), (3) conjecture subterms and top-level generalizations (\"top\"), or to (4)\nconjecture subterms and all their generalizations (\"gen\"). Each of our weight\nfunctions implements a d"
+        },
+        "surya": {
+          "cer": 0.34030281182408073,
+          "wer": 0.26272912423625255,
+          "f1": 0.8012752391073326,
+          "plain_f1": 0.8215417106652587,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (\"<math>\\star</math>\"). This provides differently coarse no-\ntions of similarity. Each of our weight functions relates a term to the global\nset RelatedTerms. This set RelatedTerms, controlled by the argument <math>r</math>, contains\n(1) all conjecture terms (\"ter\"), (2) conjecture terms and their subterms\n(\"sub\"), (3) conjecture subterms and top-level generalizations (\"top\"), or to (4)\nconjecture subterms and all their generalizations (\"gen\"). Each of our w"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.22458543619322277,
+          "wer": 0.329938900203666,
+          "f1": 0.775079197465681,
+          "plain_f1": 0.821350762527233,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (\"*\"). This provides differently coarse no-set RelatedTerms. Each of our weight functions relates a term to the global \"set\" (1) all conjecture terms (\"ter\"), (2) conjecture terms and their subterms (\"sub\"), (3) conjecture subterms and top-level generalizations (\"top\"), or to (4) conjecture subterms and all their generalizations (\"gen\"). Each of our weight functions implements a different function base-weight which assigns a weight to a term. We use three d"
+        },
+        "glm_ocr": {
+          "cer": 0.17303532804614274,
+          "wer": 0.23625254582484725,
+          "f1": 0.8247863247863249,
+          "plain_f1": 0.8441145281018028,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (“*”). This provides differently coarse notions of similarity. Each of our weight functions relates a term to the global set RelatedTerms. This set RelatedTerms, controlled by the argument $\\tau$, contains terms (1) all conjecture terms (“ter”), (2) conjecture terms and their subterms (“sub”), (3) conjecture subterms and top-level generalizations (“top”), or to (4) conjecture subterms and all their generalizations (“gen”). Each of our weight functions imple"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.1095890410958904,
+          "wer": 0.22810590631364563,
+          "f1": 0.854389721627409,
+          "plain_f1": 0.8650963597430407,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (“*”). This provides differently coarse no-\ntions of similarity. Each of our weight functions relates a term to the global\nset RelatedTerms. This set RelatedTerms, controlled by the argument r, contains\n(1) all conjecture terms (“ter”), (2) conjecture terms and their subterms\n(“sub”), (3) conjecture subterms and top-level generalizations (“top”), or to (4)\nconjecture subterms and all their generalizations (“gen”). Each of our weight\nfunctions implements a d"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.10057678442682047,
+          "wer": 0.23421588594704684,
+          "f1": 0.854389721627409,
+          "plain_f1": 0.8650963597430407,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (\"*\"). This provides differently coarse notions of similarity. Each of our weight functions relates a term to the global set RelatedTerms. This set RelatedTerms, controlled by the argument r, contains (1) all conjecture terms (\"ter\"), (2) conjecture terms and their subterms (\"sub\"), (3) conjecture subterms and top-level generalizations (\"top\"), or to (4) conjecture subterms and all their generalizations (\"gen\"). Each of our weight functions implements a dif"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.10201874549387166,
+          "wer": 0.22810590631364563,
+          "f1": 0.8513368983957218,
+          "plain_f1": 0.8553054662379421,
+          "possibly_truncated": false,
+          "prediction_preview": "ables are unified to a single variable (“*”). This provides differently coarse notions of similarity. Each of our weight functions relates a term to the global set RelatedTerms. This set RelatedTerms, controlled by the argument r, contains (1) all conjecture terms (“ter”), (2) conjecture terms and their subterms (“sub”), (3) conjecture subterms and top-level generalizations (“top”), or to (4) conjecture subterms and all their generalizations (“gen”). Each of our weight functions implements a dif"
+        }
+      }
+    },
+    {
+      "sample_id": "Sim__11.tar_1801.04277.gz_green_valley_mnras_14_ori",
+      "category": "text",
+      "occlusion_type": "Sim",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "n/a",
+      "image_path": "/tmp/oprb_test/text/img/Sim__11.tar_1801.04277.gz_green_valley_mnras_14_ori.jpg",
+      "gt_preview": "Green valley galaxy transformation 15 Barroso, and J.H. Knapen, Cambridge, UK: Cambridge University Press, p.1 Larson, R. B., Tinsley, B. M., & Caldwell, C. N. 1980, ApJ, 237, 692 Lewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333, 279 Lilly S. J., Carollo C. M., Pipino A., Renzini A., Peng Y., 2013, ApJ, 772, 119 Liske, J., Baldry, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208 Lupton R., Blanton M. R., Fekete G., Hogg D. W., O’Mullane W., Szalay A., Wherry N., 2004, PASP, 116",
+      "models": {
+        "tesseract": {
+          "cer": 0.8652046783625731,
+          "wer": 0.989329268292683,
+          "f1": 0.02316602316602317,
+          "plain_f1": 0.02316602316602317,
+          "possibly_truncated": false,
+          "prediction_preview": "NAP. Abn G10 ap gay\nNeb Dra ant aie\nSoa 2 WB ee he tp a an\nSeiten Cae\n2. M.S\nERAS S ogee tw 2018 an 1.2,\nthan oe Era it\nRe TMS Rec eC ay an\n¥5. Mtn Sta a\nMEAS Gate RS Mt en na ne\n\nBarres % Kap. Rta. 20122 ng\n\nTAIT. etal 2018, Aph. 78 tet,\n\nep PALE Wa. Hees. 27 Ay\n0\n\nPoke Natal. 2015. Mamas 46, 144\n\n404,178\nTelly RB Mould a\nYamDokhum PG. eal, 2013, apy To\n\nmann. 8.2010, MNRAS, i 12\ncen PND. tg Ma 00 ey,\nRAS, 3662\nwiih D. Bt at 2012, Meas, 423, 2679\nWRU H. eta 2016, MINAS. 40a\n“oT Meni D.C. Scttno"
+        },
+        "ppocr_v5": {
+          "cer": 0.06666666666666667,
+          "wer": 0.10975609756097561,
+          "f1": 0.9460708782742682,
+          "plain_f1": 0.9460708782742682,
+          "possibly_truncated": false,
+          "prediction_preview": "Barroso, and J.H. Knapen, Cambridge, UK: Cambridge University\nPress, p.1\n15\nLarson, R. B., Tinsley, B. M., & Caldwell, C. N. 1980, ApJ. 237, 692\nLewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333, 279\nLilly S. J., Carollo C. M., Pipino A., Renzini A., Peng Y., 2013, ApJ, 772.\nLiske, J., Baldry, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208\n119\nLupton R., Blanton M. R., Fekete G., Hogg D. W., O'Mullane W., Szalay\nA., Wherry N., 2004, PASP, 116, 133\nMapelli, M., Rampazzo, R., & "
+        },
+        "surya": {
+          "cer": 0.0891812865497076,
+          "wer": 0.11128048780487805,
+          "f1": 0.9330143540669856,
+          "plain_f1": 0.9330143540669856,
+          "possibly_truncated": false,
+          "prediction_preview": "trans\nBarroso, and J.H. Knapen, Cambridge, UK: Cambridge University\n15\nLarson, R. B., Tinsley, B. M., & Caldwell, C. N. 1980, ApJ, 237, 692\nLewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333, 279\nLilly S. J., Carollo C. M., Pipino A., Renzini A., Peng Y., 2013, ApJ, 772,\nLiske, J., Baldry, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208\nLupton R., Blanton M. R., Fekete G., Hogg D. W., O'Mullane W., Szalay\nMapelli, M., Rampazzo, R., & Marino, A. 2015, A&A, 575, A16\nMartin, D. C.,"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.0347953216374269,
+          "wer": 0.07469512195121951,
+          "f1": 0.9374517374517375,
+          "plain_f1": 0.9374517374517375,
+          "possibly_truncated": false,
+          "prediction_preview": "Barroso, and J.H. Knapen, Cambridge, UK: Cambridge University Press, p.1\n\nLarson, R. B., Tinsley, B. M., & Caldwell, C. N. 1980, Appl. 237, 692\n\nLewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333. 270\n\nLilly S. J., Carollo C. M., Pipino A., Renzini A., Peng Y., 2013, ApJ, 772, 119\n\nLiske, J., Baldry, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208\n\nLupton R., Blanton M. R., Fekete G., Hogg D. W., O'Mullane W., Szalay A., Wherry N., 2004, PASP, 116, 133\n\nMapelli, M., Rampazzo, R."
+        },
+        "glm_ocr": {
+          "cer": 0.06257309941520468,
+          "wer": 0.1798780487804878,
+          "f1": 0.8447876447876448,
+          "plain_f1": 0.8447876447876448,
+          "possibly_truncated": false,
+          "prediction_preview": "Barroso, and JH. Knapen, Cambridge, UK: Cambridge University Press, p.1\n\nLarson, R. B, Tinsley, B. M, & Caldwell, C. N. 1980, ApJ, 237, 692\nLewis, I. J., Cannon, R. D, Taylor, K., et al. 2002, MNRAS, 333, 279\nLilly, S. J., Carloff C. M, Pipino A., Renzini A., Peng Y., 2013, ApJ, 772, 119\n\nLiske, B.aldry, I. K, Driver, S. P., et al. 2015, MNRAS, 452, 208\nLupton R., Blanton M. R, Fekere G., Hogg D. W, O'Multane W., Szalay A., Wherry N., 2004, PASPJ, 116, 133\n\nMapelli, M., Rampazzo, R., & Martino, "
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.14678362573099416,
+          "wer": 0.375,
+          "f1": 0.7226624405705229,
+          "plain_f1": 0.7226624405705229,
+          "possibly_truncated": false,
+          "prediction_preview": "Barroso, and J.H. Knapen, Cambridge, UK: Cambridge University Press, p.1\nLarson, R.B., Tinsley, B.M., & Caldwell, C.N. 1980, ApJ, 237, 692\nLewis, I.J., Cannon, R.D., Taylor, K., et al. 2002, MNRAS, 333, 279\nLilly S.J., Carollo C.M., Pipino A., Renzini A., Peng Y., 2013, ApJ, 772, 119\nLiske, J., Baldry, I.K., Driver, S.P., et al. 2015, MNRAS, 452, 208\nLupion R., Blanton M.R., Fekete G., Hogg D.W., O'Mullane W., Szalay R., 2004, PASP, 116, 133\nMaffei, M., Rampazzo, R., & Marino, A. 2015, A&A, 575,"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.09473684210526316,
+          "wer": 0.21189024390243902,
+          "f1": 0.8246297739672642,
+          "plain_f1": 0.8246297739672642,
+          "possibly_truncated": false,
+          "prediction_preview": "Barroso, J.H. Knuppen, Cambridge, UK: Cambridge University Press, p. 1\nLarson, R. B., Tinsley, B. M., & Caldwell, C. N. 1980, ApJ, 237, 692\nLewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333, 279\nLilly, S. J., Carollo, C. M., Pipino, A., Renzini, A., Peng, Y., 2013, ApJ, 772, 108\nLiske, J., Bädel, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208\nLupton, R., Blanton, M. R., Fegley, G., Hogg, D. W., O'Mullane, W., Szalay, A., Wherly, N., 2004, PASP, 116, 133\nAparilli, M., Rampazzo,"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.046198830409356725,
+          "wer": 0.14329268292682926,
+          "f1": 0.8672839506172839,
+          "plain_f1": 0.8672839506172839,
+          "possibly_truncated": false,
+          "prediction_preview": "Barrosso, and J.H. Knapp. Cambridge, UK: Cambridge University Press, p.1\nLarson, R. B., Timney, B. M., & Caldwell, C. N. 1980, ApJ, 237, 692\nLewis, I. J., Cannon, R. D., Taylor, K., et al. 2002, MNRAS, 333, 279\nLily, S. J., Carollo, C. M., Pipino, A., Renzini, A., Peng, Y. 2013, ApJ, 772, 119\nLiske, J., Baldry, I. K., Driver, S. P., et al. 2015, MNRAS, 452, 208\nLupton, R., Blanton, M. R., Fekete, G., Hogg, D. W., O'Mullane, W., Szalay, A., Wherry, N. 2004, PASP, 116, 133\nMapelli, M., Rampazzo, R"
+        }
+      }
+    }
+  ],
+  "light_opaque_hard_failure": [
+    {
+      "sample_id": "White_Whitener__0p5pct__103.tar_1507.00881.gz_paper_4_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__0p5pct__103.tar_1507.00881.gz_paper_4_ori.jpg",
+      "gt_preview": "1 ammeL ni shtap tsetrohS :1 .baT htap tsetrohs noitidnoc yb .ser secitrev esaC − u = u , u , u , − u 2 = i j − u , ) u , u( 1 j 2+i 1+i i 1 i ≤ − ≤ 1 i j i u , v ,... , v , v , u , − u k2 i j 4 − u ddo j,i j j 2+i i i 1 i − 1 i u , u , v ,... , v , v neve i j u dna u ,) v , v( 2 1+j j j 2+i i − 1+j j j≥ i v ,... , v , v , u , u , v ,... , v , v neve i ,ddo i j v 1 + k2 j ,i j 3+i 1+i 1+i i i 2+k2 k2 − k2 v ,... , v , v , u , u , v ,... , v , − v ddo i ,ddo i j − v j 3+i 1+i 1+i i i 1+k2 1 k2 ≥ ",
+      "models": {
+        "tesseract": {
+          "cer": 0.9558508358336906,
+          "wer": 0.9880749574105622,
+          "f1": 0.022690437601296597,
+          "plain_f1": 0.02272727272727273,
+          "possibly_truncated": false,
+          "prediction_preview": "‘The strong metric dimension of some generalized Petersen sraphs\n\nTW) Famer\n1-> 1-05 e+ 92 wot\nTHATS 4-65 ¢tuanae\nea9-6\n\nswinpun in |\n\na\n\near\n\n(Cleo syd souoys #1 ge"
+        },
+        "ppocr_v5": {
+          "cer": 0.8868409772824689,
+          "wer": 0.9778534923339012,
+          "f1": 0.07320644216691069,
+          "plain_f1": 0.07331378299120234,
+          "possibly_truncated": false,
+          "prediction_preview": "The strong metric dimension of some generalized Petersen graphs\n5\nfa…e+a't+a+1+nna…z+πa*za\nfae+aI+aI++nna+aI-a\nna…ie+fa+t+fa1+fnnfa…z+za'za\nI+1mma-z+fafa…z+faa\nja=+1a+1+)n9na…1+2a1-₂a\nz+fn⁺z+fa⁺fa=s+1a+1+1a^1++m²n\nta n=n n +0a=z+fa+a= a\njn=2+1n+1+1n{^1n{1-1n\nfn+fa…z+1a'an+I−†n\n1+fnfnfa…z+1a{a\nfn'fa…'e+a*1+a't+m'n\nml-mt-a…z+fafan\nfa…z+)aan1−n\nt+mna…z+fafa\nor ath\nb i   ma\neve 1\nev.. -1\n3od.0-i2k\n2\n_ i d iceen\niod -i22k+f2\neve1\np  do  !\ncondion\n3j=i=2\n·iven\npP((!\ni .even\n1 -=1\n3j-i= 3\nn u fn\nres, b"
+        },
+        "surya": {
+          "cer": 0.8542648949849978,
+          "wer": 0.9863713798977853,
+          "f1": 0.06009615384615385,
+          "plain_f1": 0.12009803921568628,
+          "possibly_truncated": false,
+          "prediction_preview": "The strong metric dimension of some generalized Petersen graphs\n5\n<math display=\"block\">v_{2k}, v_{2k+2}, \\dots, v_{j}, u_{j}, u_{j+1}, v_{j+1}, v_{j+3}, \\dots, v_{l}, u_{i}</math>\n<math>v_{2k-1}, v_{2k+1}, ..., v_i, u_i, u_{i+1}, v_{i+1}, v_{i+3}, ..., v_j</math>\n<math display=\"block\">v_{2k}, v_{2k+2}, ..., v_i, u_i, u_{i+1}, v_{i+1}, v_{i+3}, ..., v_j</math>\n<math display=\"block\">v_{2k-1}, v_{2k+1}, ..., v_i, u_i, u_{i+1}, v_{i+1} = v_j</math>\n<math>v_j, v_{j+2}, ..., v_j, v_{j+2}, ..., v_i, u"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 1.7449635662237462,
+          "wer": 0.9761499148211243,
+          "f1": 0.04819277108433735,
+          "plain_f1": 0.08019441069258809,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\">Tab. 1: Shortest paths in Lemma 1</div>\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Case</td><td style='text-align: center; word-wrap: break-word;'>vertices</td><td style='text-align: center; word-wrap: break-word;'>res. by</td><td style='text-align: center; word-wrap: break-word;'>condition</td><td style='text-align: center; word-wrap: break-word;'>shortest path</td></tr><tr><td rowsp"
+        },
+        "glm_ocr": {
+          "cer": 0.8529789969995714,
+          "wer": 0.959114139693356,
+          "f1": 0.0737913486005089,
+          "plain_f1": 0.16688741721854308,
+          "possibly_truncated": false,
+          "prediction_preview": "Tab. 1: Shortest paths in Lemma 1\n\n| Case | vertices | res. by | condition | shortest path |\n| :--- | :--- | :--- | :--- | :--- |\n| 1 | $(u_1, v_1)$, $i$ odd | $u_{i-1}$ $u_{i-1}$ | $j - i = 2$ $4 \\leq j - i \\leq 2k$ | $u_{i-1}, u_{i-1}, u_{i+1}, u_{i+2} = u_j$ $u_{i-1}, u_{i-1}, u_{i+1}, u_{i+2} = u_j$ |\n| 2 | $(u_1, v_1)$, $i j \\geq 2k+1$ | $u_j$ and $u_{j+1}$ $v_{2k}$ $v_{2k-1}$ | $j - i$ even $j - i$ odd, $i$ odd | $v_{2k}, v_{2k+2}, \\dots, v_{i+1}, v_{i+1}, v_{i+3}, \\dots, v_j$ $v_{2k-1}, v"
+        },
+        "deepseek_ocr_2": {
+          "cer": 2.9031290184312044,
+          "wer": 2.4582623509369674,
+          "f1": 0.013779527559055118,
+          "plain_f1": 0.026291079812206575,
+          "possibly_truncated": true,
+          "prediction_preview": "The strong metric dimension of some generalized Petersen graphs\n\n**Table 1: Strong metric dimension of some generalized Petersen graphs**\n\n| Class | vertices | res. by | \\( \\frac{\\text{res. by}}{\\text{res. by}} \\) | \\( \\frac{\\text{res. by}}{\\text{res. by}} \\) | \\( \\frac{\\text{res. by}}{\\text{res. by}} \\) |\n|---|---|---|---|---|---|\n| 1    | (w, w') | \\( \\frac{w-1}{w-1} \\) | \\( \\frac{w-1}{w-1} \\) | \\( \\frac{w-1}{w-1} \\) | \\( \\frac{w-1}{w-1} \\) |\n| 2    | (w, w') | \\( \\frac{w-1}{w-1} \\) | \\( \\frac"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 1.0214316330904414,
+          "wer": 1.0255536626916524,
+          "f1": 0.021867115222876366,
+          "plain_f1": 0.021867115222876366,
+          "possibly_truncated": true,
+          "prediction_preview": "The strong metric dimension of some generalized Petersen graphs\n5\nTable 1: Shortest paths in Lemma 1\nCase vertices rev. by condition shorter path\n1 (u_i, u_j), j odd\nu_i u_i-1\nu_i and u_j+1\nu_i u_i-1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\nu_i u_i+1\n"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.8474067723960566,
+          "wer": 0.9948892674616695,
+          "f1": 0.034904013961605584,
+          "plain_f1": 0.034904013961605584,
+          "possibly_truncated": true,
+          "prediction_preview": "The strong metric dimension of some generalized Petersen graphs\n5\nTable 1: Shortest paths in Lemma 1\nCase vertices (ui, vj), (vi, vj) k1 odd, k2 even k1 even, k2 odd\n1 ui, vj 1 2 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108"
+        }
+      }
+    },
+    {
+      "sample_id": "White_Whitener__0p5pct__103.tar_1606.00810.gz_arXiv_v4_b_121_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__0p5pct__103.tar_1606.00810.gz_arXiv_v4_b_121_ori.jpg",
+      "gt_preview": "Q˜ actions for C[c1,0,0;d1,2] Level: 0 [c1,c2,c3;d1,d2] Level: 1 − − − − − − [c1 + 1−,c2,c3;d1 + 1,d2 1]−,[c1 + 1,c2,−c3;d1 1,d2 +−1],[c1 1,c2 + 1,c3;−d1 + 1,d2 1]−,[c1 1,c2 + 1−,c3;d1 −1,d2 + 1], [c1,c2 1,c3 + 1;d1 + 1,d2 1],[c1,c2 1,c3 + 1;d1 1,d2 + 1],[c1,c2,c3 1;d1 + 1,d2 1],[c1,c2,c3 1;d1 1,d2 + 1] Level: 2 − − [c1 +− 2,c2,c3;d1,d2],[c1,c2 + 1,c3;d−1 + 2,d2 2],2[c1,c2−+ 1,c3;d1,d2],[c−1,c2 + 1,c3;d1 2,d−2 + 2], − [c1 −2,c2 + 2,c3;d1,d2],[c1 + 1,c2 −1,c3 + 1;d1 +−2,d2 2],2[c1 +− 1,c2 1,c3 + ",
+      "models": {
+        "tesseract": {
+          "cer": 0.9106280193236715,
+          "wer": 0.9496021220159151,
+          "f1": 0.07832545577312626,
+          "plain_f1": 0.07832545577312626,
+          "possibly_truncated": false,
+          "prediction_preview": "aa\n\ncacea t+ hidh +2de— a,\nNeqen + dy 2.454 Bileiey ea + Pdi dal\neat heey tlh + 2s lakes heen he tediodal\neat hey th 2a +3\n\nMescences + ids + 45 ~Slaenen\nfet ~2.ea 4 Leg + + N= Aen 4 Beg ~ Len ¢ Body ~ Node Adenoeaeeg + dh ~ dg 4 ley Beg + ea\na Mle, eg hen $041 $ody =\n+ 2de —A.Mervea thea bay + hl — Hsien + hea\n. Sb heea— hei #dp~ Shale + he eegedh ¢ ede te\nSer = Mepvenidy tote ~ Sey + Boeg —hegidy dg + den eegeneds — ody + fee ~ Reg + Beds + 2ody = te\nlen Beem — od — ads + thlerveg # Hes = Beds"
+        },
+        "ppocr_v5": {
+          "cer": 0.4394625603864734,
+          "wer": 0.9398762157382847,
+          "f1": 0.10740203193033382,
+          "plain_f1": 0.10953058321479373,
+          "possibly_truncated": false,
+          "prediction_preview": "Q actions for C[e1, 0, 0: d1, 2]\nLevel: 0\n[c1, c2, c3: d1, d2]\nLevel: 1\n[c1+1,c2,c3 d1 + 1,d2-1][c1 + 1,c2,c3; d1-1,d2+1],[c1-1,c2+1,c3: d1+1, d2-1],[c1=1,c2+1,c3 d1-1, d2+1],\n[c1,c2-1,c3+1;d1+1,d2~1],[c1,c2=1,c3+1d1-1,d2+1][1,c2,c3-1;d1+1,d2-1],[c1,c2,c3=1d1-1,d2+1]\nLevel: 2\n[c1+2,c2,cy:d1,d2],[c1,c2+1,c3;d1+2,d2-2],2|c1,c2+1,c3;d1,d2],[c1,c2+1,c3;d1-2,d2+2],\n[c1-2,c2+2,c3:d1,d2],[c1+1,c2-1,c3+1;d1+2,d2-2|,2|c1+1,c2-1,c3+1;d1,d2|,[c1-1,c2,c3+1;d1+2,d2-2],\n2[c1-1,c2,c3+1;d1,d2],[c1+1,c2-1,c3+1;d"
+        },
+        "surya": {
+          "cer": 1.0967693236714975,
+          "wer": 0.9602122015915119,
+          "f1": 0.06172839506172839,
+          "plain_f1": 0.07949526813880126,
+          "possibly_truncated": false,
+          "prediction_preview": "<math>\\hat{Q}</math> actions for <math>C[e_1, 0, 0; d_1, 2]</math>\nLevel: 0\n[c1, c2, c3; d1, d2]\nLevel: 1\n<math display=\"block\">[c_1+1,c_2,c_3;d_1+1,d_2-1],[c_1+1,c_2,c_3;d_1-1,d_2+1],[c_1-1,c_2+1,c_3;d_1+1,d_2-1],[c_1-1,c_2+1,c_3;d_1-1,d_2+1],[c_1-1,c_2+1,c_3;d_1-1,d_2+1],[c_1-1,c_2+1,c_3;d_1-1,d_2+1],[c_1-1,c_2+1,c_3;d_1-1,d_2+1],[c_1-1,c_2+1,c</math>\n<math display=\"block\">[c_{1},c_{2}-1,c_{3}+1;d_{1}+1,d_{2}-1],[c_{1},c_{2}-1,c_{3}+1;d_{1}-1,d_{2}+1],[c_{1},c_{2},c_{3}-1;d_{1}+1,d_{2}-1],[c_{"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.7933272946859904,
+          "wer": 0.9920424403183024,
+          "f1": 0.018363939899833058,
+          "plain_f1": 0.03082191780821918,
+          "possibly_truncated": false,
+          "prediction_preview": "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"2\">Q actions for C[c], 0,0,0,1,2</td></tr><tr><td colspan=\"2\">Level: 0</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>[c] +1, 0,2,0,0,0,0,1,2</td><td style='text-align: center; word-wrap: break-word;'>[d] +1, 0,2,0,0,0,0,1,2</td></tr><tr><td colspan=\"2\">Level: 1</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>[e] +1, 1,0,2,0,0,0,1,2</td><td style='text-align: center; word-wrap: "
+        },
+        "glm_ocr": {
+          "cer": 0.7148248792270532,
+          "wer": 1.3147656940760388,
+          "f1": 0.15598290598290596,
+          "plain_f1": 0.17250673854447438,
+          "possibly_truncated": true,
+          "prediction_preview": "| $Q$ actions for $\\mathcal{C}[c_1, 0, 0; d_1, 2]$ |\n| :--- |\n| Level: 0 |\n| $c_1, c_2, c_3; d_1, d_2$ |\n| Level: 1 |\n| $c_1 + 1, c_2, c_3; d_1 + 1, d_2 - 1] [c_1 + 1, c_2, c_3; d_1 - 1, d_2 + 1], c_1 - c_2, c_3 + 1, c_3; d_1 + 1, d_2 - 1], c_1 - c_2, c_3 + 1, c_3; d_1 - 1, d_2 + 1]$ |\n| $c_1 - 1, c_2, c_3 + 1, c_3; d_1 - 1, d_2 + 1]$ |\n| $c_1 - 1, c_2, c_3 + 1, c_3; d_1 - 1, d_2 + 1]$ |\n| $c_1 - 1, c_2, c_3 + 1, c_3; d_1 - 1, d_2 + 1]$ |\n| $c_1 - 1, c_2, c_3 + 1, c_3; d_1 - 1, d_2 + 1]$ |\n| $c_"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.8292572463768116,
+          "wer": 0.9902740937223696,
+          "f1": 0.01918047079337402,
+          "plain_f1": 0.020924149956408022,
+          "possibly_truncated": true,
+          "prediction_preview": "Q actions for \\(C[c_1,0,0;d_1,2]\\)\nLevel: 0\n\\[c_1,c_2,c_3,d_1,d_2\\]\nLevel: 1\n\\[c_1+c_1,c_2,d_1+d_1,c_2+d_1,c_3+d_1,c_3+d_1,c_3+d_1,c_3+d_1,c_3+d_1\\]\nLevel: 2\n\\[c_1+c_2,c_3,d_1,d_2,c_1+c_1,c_2+d_1,c_2+d_1,c_3+d_1,c_3+d_1,c_3+d_1,c_3+d_1\\]\nLevel: 3\n\\[c_1+c_1+c_1+d_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1+c_1"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.9906400966183575,
+          "wer": 0.9911582670203359,
+          "f1": 0.017497812773403325,
+          "plain_f1": 0.017482517482517484,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 10: The spectrum of $\\mathcal{C}[c_1,0,0;d_1,2]$ associated with the action of $\\tilde{Q}_8$."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6961050724637681,
+          "wer": 0.852343059239611,
+          "f1": 0.2401891252955083,
+          "plain_f1": 0.2401891252955083,
+          "possibly_truncated": true,
+          "prediction_preview": "Q actions for C[ci, 0; di, 2]\n\nLevel: 0\n[c1, c2, c3, d1, d2]\n\nLevel: 1\n[c1 + 1, c2, c3, d1 + 1, d2 + 1] + [1, c2, c3, d1 - 1, d2 + 1] + [1, c2 + 1, c3, d1 + 1, d2 - 1] + [1, c2 - 1, c3, d1 - 1, d2 + 1]\n[c1, c2 - 1, c3 + 1, d1 + 1, d2 - 1] + [1, c1, c2 - 1, d1 + 1, d2 - 1] + [1, c1, c2, d1 - 1, d2 + 1] + [1, c1, c2, d1 - 1, d2 + 1]\n\nLevel: 2\n[c1 + 2, c2, c3, d1, d2] + [c1, c2 + 1, c3, d1 + 2, d2 - 2] + [c2, c3 + 1, c1, c3, d1, c2 + 1, c3, d1 - 2, d2 + 2]\n[c1 - 2, c2 + 2, c3, d1, d2] + [c1, c2 + 1"
+        }
+      }
+    },
+    {
+      "sample_id": "White_Whitener__2p0pct__105.tar_1606.01412.gz_ACarxiv_6_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "2.0%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__2p0pct__105.tar_1606.01412.gz_ACarxiv_6_ori.jpg",
+      "gt_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach. Identiﬁer Presentation Trivialization Length (cid:104) | (cid:105) T1 x , x x2x X X , x2x X X 6 (cid:104) 0 1| 0 1 0 1 1 0 1 0(cid:105) T5 x , x x2x2X X2, x2x2X X2 10 (cid:104) 0 1| 0 1 0 1 1 0 1 0 (cid:105) T11 x , x x3x2X2X2, x3x2X2X2 14 (cid:104) |0 1 0 1 0 1 1 0 1 0 (cid:105) T13 x , x x2x X x X X , x2x X x X X 7 0 (cid:104)1 0 1| 0 1 0 1 1 0 1 0 (cid:105)1 0 T29 x , x x3x3X2X3, x3x3X2X3 21 (cid:104) |0 1 0 1 0 ",
+      "models": {
+        "tesseract": {
+          "cer": 0.8891938250428817,
+          "wer": 0.9895052473763118,
+          "f1": 0.019975031210986267,
+          "plain_f1": 0.018064516129032256,
+          "possibly_truncated": false,
+          "prediction_preview": "‘tivialised) by the proposed approach,\n(0.21 [apes XoXy, man) P\nTS. (#0. tilegrt Xo? cbt Ky i\n[on Ueosrilepet NXE atEN ENS 1\nTis Gov 2ils§e1Xox1XpX;, #0 X179X) Xo) rf.\nT39 Canela it aay aXFXG 21\nTS Voz] lege Xors Xo X7, “= 1%0X 79K XZ) Ly\nTH otilje oN XGX1, fake KoNPXS) | 16 ——\nTS (o,f Xo, Ky, TEX 29. Ez]\n130 {ost lees Neat XE afeg aE XANES 0\n36 ross lebet fi peg) _ zs\nTor to. ti leet Xow XGXP, hat. id\nTos. (to, Fieger EXON Fae ae AEX ro) 2T\nToo. Groualages NIXON? hey XP\nTor (to, lege XorfXoX} s"
+        },
+        "ppocr_v5": {
+          "cer": 0.8041166380789022,
+          "wer": 0.9460269865067467,
+          "f1": 0.14594594594594593,
+          "plain_f1": 0.14693877551020407,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach.\nIdentifier\nT1\nPresentation\nT5\n(x0,x1|x2x1X0X1,x2x0X1X0)\nTrivialization Length\n(x0,x1|x{x{X0X{2,x{x2X1X2)\nT11\n6\nT13\n(x0,x1|x}x{X2X2},x{x2X2X2)\n(x0,x1|x2x1X0x1X0X1,x²x0X1x0X1X0)\n10\nT29\n14\nT31\n(x0,x1|x}x{}X}X{},x}x}X{}X^0)\n7\nT34\n(x0,x1|x}x1X0x1X0X2,x1x0X1x0X1X2)\n(x0,x1|x7x{x0X1X2X1,x²x2x1X0X2X0)\n21\nT35\n(x0,x1|x2x2X0x1X0X2,x2x2X1x0X1X2)\n10\nT39\n(x0,x1|x7x1X0x2X0X2,x{x0X1xzX1XZ)\n10\nT56\n24\nT61\n(x0,x1|x0x3X}X3,x|x}X3X3)\n10\n"
+        },
+        "surya": {
+          "cer": 0.7873070325900514,
+          "wer": 0.9535232383808095,
+          "f1": 0.10901883052527253,
+          "plain_f1": 0.11191709844559584,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach.\nIdentifier\nPresentation\nT1\nTrivialization Length\n<math>\\langle x_0, x_1 | x_0^2 x_1 X_0 X_1, x_1^2 x_0 X_1 X_0 \\rangle</math><br>\n<math>\\langle x_0, x_1 | x_0^2 x_1^2 X_0 X_1^2, x_1^2 x_0^2 X_1 X_0^2 \\rangle</math>\n<b>T5</b>\n6\nT11\n<math>\\langle x_0, x_1 | x_0^3 x_1^2 X_0^2 X_1^2, x_1^3 x_0^2 X_1^2 X_0^2 \\rangle</math>\n10\nT13\n<math>\\langle x_0, x_1 | x_0^2 x_1 X_0 x_1 X_0 X_1, x_1^2 x_0 X_1 x_0 X_1 X_0 \\rangle</math>"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 1.8181818181818181,
+          "wer": 1.0,
+          "f1": 0.018386108273748723,
+          "plain_f1": 0.1484593837535014,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_368_76_421_225.jpg\" alt=\"Image\" width=\"6%\" /></div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_511_26_618_161.jpg\" alt=\"Image\" width=\"12%\" /></div>\n\n\n<div style=\"text-align: center;\">Table 1: List of presentations solved (AC-trivialised) by the proposed approach.</div>\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Identifier</td><td"
+        },
+        "glm_ocr": {
+          "cer": 0.8500857632933104,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.11052631578947367,
+          "possibly_truncated": false,
+          "prediction_preview": "<table class=\"table table-bordered\"><thead><tr><th>Identifier</th><th>Presentation</th><th>Trivialization Length</th></tr></thead><tbody><tr><td>T1</td><td>⟨x₀, x₁|x₀²x₁X₀X₁, x₁²x₀X₁X₀⟩</td><td>6</td></tr><tr><td>T5</td><td>⟨x₀, x₁|x₀²x₁X₀X₁, x₁²x₀X₁X₀⟩</td><td>10</td></tr><tr><td>T11</td><td>⟨x₀, x₁|x₀²x₁X₀X₁, x₁²x₀X₁X₀⟩</td><td>14</td></tr><tr><td>T13</td><td>⟨x₀, x₁|x₀²x₁X₀x₁X₀x₁, x₁²x₀X₁x₀X₁⟩</td><td>7</td></tr><tr><td>T29</td><td>⟨x₀, x₁|x₀²x₁X₀x₁X₀x₁, x₁²x₀X₁x₀X₁⟩</td><td>21</td></tr><tr><"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.7972555746140652,
+          "wer": 0.9445277361319341,
+          "f1": 0.11933701657458563,
+          "plain_f1": 0.13081761006289305,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach.\n\n| Identifier | Presentation    | Trivialization Length |\n|---|---|---|\n| T1    | \\(x_0, x_1, x_0^2x_1, x_0x_1^2, x_0^2x_1x_0\\) | 6    |\n| T5    | \\(x_0, x_1, x_0^2x_1, x_0x_1^2, x_0^2x_1x_0^2\\) | 10    |\n| T11    | \\(x_0, x_1, x_0^2x_1, x_0x_1^2, x_0^2x_1x_0^2\\) | 14    |\n| T13    | \\(x_0, x_1, x_0^2x_1, x_0x_1^2, x_0^2x_1x_0^2\\) | 7    |\n| T29    | \\(x_0, x_1, x_0^2x_1, x_0x_1^2, x_0^2x_1x_0^2\\) | 21    |\n| T31   "
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.7962264150943397,
+          "wer": 0.9235382308845578,
+          "f1": 0.13414634146341464,
+          "plain_f1": 0.1446111869031378,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach.\n\n| Identifier | Presentation | Trivialization Length |\n|------------|--------------|-----------------------|\n| T1         | (x0,x1|x0x1X0X1,x0x0X1X0) | 6 |\n| T5         | (x0,x1|x0x1X0X1,x0x0X1X0) | 10 |\n| T11        | (x0,x1|x0x1X0X1,x0x0X1X0) | 14 |\n| T13        | (x0,x1|x0x1X0X1,x0X1,x0x0X1X0) | 7 |\n| T29        | (x0,x1|x0x1X0X1,x0x0X1X0) | 21 |\n| T31        | (x0,x1|x0x1X0X1,x0X1,x0x0X1X0) | 10 |\n| T34        |"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.7598627787307033,
+          "wer": 0.9385307346326837,
+          "f1": 0.11226611226611226,
+          "plain_f1": 0.11328976034858387,
+          "possibly_truncated": false,
+          "prediction_preview": "Table 1: List of presentations solved (AC-trivialised) by the proposed approach.\nIdentifier Presentation Trivialization Length\nT1 (x0, x1 | x0^2 x1 X0 X1, x2^2 x0 X1 X0) 6\nT5 (x0, x1 | x0^2 x1 X0 X1, x2^2 x0 X1 X0^2) 10\nT11 (x0, x1 | x0^2 x1 X0^2 X1, x1^2 x0 X1^2 X0^2) 14\nT13 (x0, x1 | x0^2 x1 X0 x1 X0 X1, x1^2 x0 X1^2 X0 X0) 7\nT29 (x0, x1 | x0^2 x1 X0 x1 X0 X1, x1^2 x0 X1^2 X0^2) 21\nT31 (x0, x1 | x0^2 x1 X0 x1 X0 X1, x1^2 x0 X1^2 X0^2) 10\nT34 (x0, x1 | x0^2 x1 X0 x1 X0 X1, x1^2 x0 X1^2 X0^2) 10"
+        }
+      }
+    },
+    {
+      "sample_id": "White_Whitener__1p0pct__104.tar_1705.05790.gz_NonbipartiteArxivV3_17_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__1p0pct__104.tar_1705.05790.gz_NonbipartiteArxivV3_17_ori.jpg",
+      "gt_preview": "w y 4 4 u z 4 4 x 2 u z 3 3 u z 2 2 x 1 u z 1 1 w y 1 1 Fig. 16: The graph G 4 u u u u z z z z 4 3 2 1 1 2 3 4 w y 1 1 w y 2 2 w y 3 3 w y 4 4 x 1 x 2 Fig. 17: An interval model of G 4 x w u w u w u w u z y z y z y z y x 1 1 1 2 2 3 3 4 4 4 4 3 3 2 2 1 1 2 x u u u u w w w w y y y y z z z z x 2 1 2 3 4 4 3 2 1 1 2 3 4 4 3 2 1 1 Fig. 18: A permutation model of G 4 18 ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ##LTLine## ",
+      "models": {
+        "tesseract": {
+          "cer": 0.9305555555555556,
+          "wer": 0.9662921348314607,
+          "f1": 0.06417112299465241,
+          "plain_f1": 0.06417112299465241,
+          "possibly_truncated": false,
+          "prediction_preview": "Laat eaane\n\nFig. 18: A permutation model of Gs"
+        },
+        "ppocr_v5": {
+          "cer": 0.6388888888888888,
+          "wer": 0.9044943820224719,
+          "f1": 0.12142857142857141,
+          "plain_f1": 0.12142857142857141,
+          "possibly_truncated": false,
+          "prediction_preview": "y4\nw4\nus\nx2\nz3\nu3\n22\nu2\nx1\nb ≈1\nu1\nw1\ny1\nFig. 16: The graph G4\nz1\nz2\nz3\nz4\nu4\nu3\nu2\nu1\nw1\ny1\ny2\nw2\ny3\nw3\ny4\nw4\nx2\nFig. 17: An interval model of G4\ny4\nz3\ny3\nz2\ny2\nz1\ny1\nx2\nx1\nw1\nu1\nw2\nu2\nw3\nu3\nw4\nu4\n24\na\no\n9\n0\na\n9\nC\n9\n0\n0\nC\nz1\n0\ny3\ny4\nz4\nz3\nz2\nx1\nc\n0\nu2\nu3\nc\nu4\nw4\nw3\nw2\nw1\ny1\ny2\nx2\nu1\nFig. 18: A permutation model of G4\n18"
+        },
+        "surya": {
+          "cer": 1.2013888888888888,
+          "wer": 0.9044943820224719,
+          "f1": 0.12781954887218044,
+          "plain_f1": 0.17100371747211898,
+          "possibly_truncated": false,
+          "prediction_preview": "<math>y_4</math>\n<math>w_4</math>\nus\n<math>x_2</math>\n23\no\nu3 o\no 22\nu2 €\n<math>x_1</math>\nb 21\n<math>y_1</math>\nu1 de\n<math>w_1</math>\nFig. 16: The graph <math>G_4</math>\n<math>z_4</math>\n23\n22\n21\nun\n<math>u_2</math>\n<math>u_3</math>\n<math>u_4</math>\n- y<sub>1</sub>\n<math>w_1</math> .\n· y2\n<math>w_2</math> -\ny<sub>3</sub>\ny<sub>4</sub>\n<math>w_3</math> •\n<math>w_4</math>\n• x2\n<math>x_1</math>\nFig. 17: An interval model of <math>G_4</math>\n<math>y_1</math> <math>x_2</math>\n<math>z_1</math>\n<math"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.9010416666666666,
+          "wer": 0.9269662921348315,
+          "f1": 0.11304347826086956,
+          "plain_f1": 0.16243654822335024,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_150_87_645_362.jpg\" alt=\"Image\" width=\"60%\" /></div>\n\n\n<div style=\"text-align: center;\">Fig. 16: The graph  $ G_{4} $</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_141_445_677_601.jpg\" alt=\"Image\" width=\"65%\" /></div>\n\n\n<div style=\"text-align: center;\">Fig. 17: An interval model of  $ G_{4} $</div>\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_162_688_696_876.jpg\" alt=\"Image\" width=\"6"
+        },
+        "glm_ocr": {
+          "cer": 0.8506944444444444,
+          "wer": 0.9101123595505618,
+          "f1": 0.16243654822335024,
+          "plain_f1": 0.16243654822335024,
+          "possibly_truncated": false,
+          "prediction_preview": "Fig. 16: The graph $G_4$\n\nFig. 17: An interval model of $G_4$\n\nFig. 18: A permutation model of $G_4$"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.8506944444444444,
+          "wer": 0.9044943820224719,
+          "f1": 0.1717171717171717,
+          "plain_f1": 0.1717171717171717,
+          "possibly_truncated": false,
+          "prediction_preview": "Fig. 16: The graph \\(G_{4}\\)\n\nFig. 17: An interval model of \\(G_{4}\\)\n\nFig. 18: A permutation model of \\(G_{4}\\)\n\n18"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.8454861111111112,
+          "wer": 0.9101123595505618,
+          "f1": 0.16243654822335024,
+          "plain_f1": 0.16243654822335024,
+          "possibly_truncated": false,
+          "prediction_preview": "Fig. 16: The graph G4\nFig. 17: An interval model of G4\nFig. 18: A permutation model of G4"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.8402777777777778,
+          "wer": 0.9044943820224719,
+          "f1": 0.1717171717171717,
+          "plain_f1": 0.1717171717171717,
+          "possibly_truncated": false,
+          "prediction_preview": "Fig. 16: The graph G4\n\nFig. 17: An interval model of G4\n\nFig. 18: A permutation model of G4\n\n18"
+        }
+      }
+    },
+    {
+      "sample_id": "White_Burnt__1p0pct__102.tar_1507.00236.gz_Saghai-Li_arXiv_8_ori",
+      "category": "text",
+      "occlusion_type": "White_Burnt",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/White_Burnt__1p0pct__102.tar_1507.00236.gz_Saghai-Li_arXiv_8_ori.jpg",
+      "gt_preview": "9 (cid:88) (cid:104)3 1| 3 1 − (cid:105)(cid:104) | | (cid:105) • (cid:104) | | (cid:105) , 1, m(cid:0), , m χλ σ χS ψS p eiq.r3 ψλ =(cid:1) 2 2 2 2 3 3 m √ 2√ 2 (cid:104) | | (cid:105) √1 (cid:104) | − | (cid:105) ψS p0eiq.r3 ψλ + ψS p eiq.r3 ψλ . (36) 3 1,0 3 1,1 3 15 2 Notice that (cid:104) | − | (cid:105) (cid:104) | | (cid:105) ψS p eiq.r3 ψλ = ψS p+eiq.r3 ψλ− , (37) 3 1,1 3 1, 1 ± ± where p = px ipy. Similarly,(cid:88) (cid:104) 1| 1 1 − (cid:105)(cid:104) | | (cid:105) • (cid:104) | | (ci",
+      "models": {
+        "tesseract": {
+          "cer": 0.8795918367346939,
+          "wer": 0.9577836411609498,
+          "f1": 0.08917197452229299,
+          "plain_f1": 0.11274509803921569,
+          "possibly_truncated": false,
+          "prediction_preview": "m)(oloalySd« (Sipsc* 10) =\n\nLG jm\n\nI ayyemeiga as Fuca\nZe linde* ted AU ise eh)\n\nNotice that\n\n(Pips l0hs) = pea),\n\nm)oMesix’) © (Ipsec 10) =\n\nPploBip Ww whe tego) +\n$lled $F —Pplogin’ oF ing heh)\n\nPor J=1/2:\nDoe jl 55 — mlosle’) « Wipe) =\nigloo tut) ~ va rele)\n\nFor J=3/2:\n\nDG Fim fg Or teal’) « age! 10) =\n\na 1\n\nwv\n\n(opel Yeo) + ieee\" 19).\n\nNow, the constant R can be calculated for Je=1/2:\n\n5 = fe = Wty\nEa\n\n(0)\n\noa\n\n(as)\n\n9)\n\nay"
+        },
+        "ppocr_v5": {
+          "cer": 0.7821428571428571,
+          "wer": 0.8891820580474934,
+          "f1": 0.22633744855967078,
+          "plain_f1": 0.2591792656587473,
+          "possibly_truncated": false,
+          "prediction_preview": "9\n∑\n3\n1\n|1,m,\n22\n3 1\n-m)(xλ|σz|)S)·(ψS|pzei9-r3|θλ)=\n2\nm\n2√2\n(O)S|p3e9-r|O1,0)+\nS|p3 ei9-r3|θ1,1)).\n(36)\n3√15\nNotice that\n(ψS|p3 eiq,r3|ψ1,1) = (ψ S|p+ eiq-r3|ψ1,−1),\n(37)\nwhere p\nip.\nSimilarly,\n∑(.\n|1, m,\n11\n12\n−m)(Xλ|σ3|Xλ)·(ψS|p3eiq,r3|ψλ)=\n2\nm\n(J.\n1\n[1,0,\n1\n2\n1\n)(x4|σ3|x4)(08|p3c9.13|1,0)+\n12\n2\n(J,\n12\n[1,1,\n12\n)(x3|σ+|x=3)(ψS|p3e|9-r3|01,1).\n(38)\nFor J=1/2:\n∑(J.\n[1,m,\n11\n2'2\n−m)(xλ|σ3|Xλ)• (ψs|p3eiq,r3|ψλ} =\nm\n1\n(ψsS|p3e1q.r3|ψ1,0)-√2(S|p3 eiq.r3|ψ1,1)).\n3√3\n(39)\nFor J=3/2:\n∑\n3\n1\n|1, m,\n22\n−"
+        },
+        "surya": {
+          "cer": 1.1005102040816326,
+          "wer": 0.9050131926121372,
+          "f1": 0.23188405797101447,
+          "plain_f1": 0.2048417132216015,
+          "possibly_truncated": false,
+          "prediction_preview": "9\n<math display=\"block\">\\begin{split} \\sum_{m} &(\\frac{3}{2}, \\frac{1}{2}|1, m, \\frac{3}{2}, \\frac{1}{2} - m) \\langle \\chi^{\\lambda} | \\sigma_3 | \\chi^{S_1} \\bullet \\langle \\psi^S | \\mathbf{p}_3 e^{iq \\cdot r_3} | \\psi^{\\lambda} \\rangle = \\\\ &\\frac{2\\sqrt{2}}{3\\sqrt{15}} \\left( \\langle \\psi^S | \\mathbf{p}_3^0 e^{iq \\cdot r_3} | \\psi^{\\lambda}_{1,0} \\rangle + \\sqrt{S} | \\mathbf{p}_3^- e^{iq \\cdot r_3}</math>\n(36)\nNotice that\n<math>\\langle \\psi^{S} | \\mathbf{p}_{2}^{-} e^{iq.r_{3}} | \\psi_{1,1}^{\\"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 1.1571428571428573,
+          "wer": 0.9683377308707124,
+          "f1": 0.07741935483870968,
+          "plain_f1": 0.09047619047619047,
+          "possibly_truncated": false,
+          "prediction_preview": "$$ \\begin{array}{r l}{\\displaystyle\\sum_{m}\\langle\\frac{3}{2},\\frac{1}{2}|1,m,\\frac{3}{2},\\frac{1}{2}-m\\rangle\\langle\\chi^{\\lambda}|\\sigma_{3}|\\chi^{S}\\rangle\\bullet\\langle\\psi^{S}|{\\bf p}_{3}e^{i q\\cdot r_{3}}|\\psi^{\\lambda}\\rangle=}&{}\\\\ {\\frac{2\\sqrt{2}}{3\\sqrt{15}}\\big(\\langle\\psi^{S}|{\\bf p}_{3}^{0}e^{i q\\cdot r_{3}}|\\psi_{1,0}^{\\lambda}\\rangle+\\frac{4}{\\sqrt{\\gamma}}S|{\\bf p}_{3}^{-}e^{i q\\cdot r_{3}}|\\psi_{1,1}^{\\lambda}\\rangle\\big).}\\end{array} $$ \n\nNotice that\n\n $$ \\langle\\psi^{S}|\\pmb{"
+        },
+        "glm_ocr": {
+          "cer": 1.004591836734694,
+          "wer": 0.9129287598944591,
+          "f1": 0.20328849028400597,
+          "plain_f1": 0.17132867132867133,
+          "possibly_truncated": false,
+          "prediction_preview": "$$\\sum_{m} \\left( \\frac{3}{2}, \\frac{1}{2} |1, m, \\frac{3}{2}, \\frac{1}{2} - m \\right) \\langle \\chi^{\\lambda} | \\sigma_{3} | \\chi^{S} \\rangle \\cdot \\langle \\psi^{S} | p_{3} e^{iq, r_{3}} | \\psi^{\\lambda} \\rangle = \\frac{2\\sqrt{2}}{3\\sqrt{15}} \\left( \\langle \\psi^{S} | p_{3}^{0} e^{iq, r_{3}} | \\psi_{1,0}^{\\lambda} \\rangle + \\frac{1}{\\sqrt{2}} \\langle p_{3}^{-} e^{iq, r_{3}} | \\psi_{1,1}^{\\lambda} \\rangle \\right). \\tag{36}$$\n\nNotice that\n\n$$\\langle \\psi^{S} | p_{3}^{-} e^{iq, r_{3}} | \\psi_{1,1}^"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.9362244897959183,
+          "wer": 0.9445910290237467,
+          "f1": 0.09713024282560707,
+          "plain_f1": 0.11085450346420324,
+          "possibly_truncated": false,
+          "prediction_preview": "\\[\\sum_{m}\\langle\\frac{3}{2},\\frac{1}{2}|1,m,\\frac{3}{2},\\frac{1}{2}-m\\rangle \\langle\\chi|\\sigma_{3}|\\chi\\rangle\\cdot\\langle\\psi|p_{3}e^{iq\\cdot r_{3}}|\\psi^ {\\lambda}\\rangle=\\]\n\n\\[\\frac{2\\sqrt{2}}{3\\sqrt{15}}\\langle\\psi|p_{3}^{0}e^{iq\\cdot r_{3}}|\\psi^{ \\lambda}\\rangle+\\frac{1}{\\sqrt{2}}\\langle\\psi|p_{3}^{-}e^{iq\\cdot r_{3}}|\\psi^ {\\lambda}\\rangle.\\] (36)\n\nNotice that\n\n\\[\\langle\\psi|p_{3}^{-}e^{iq\\cdot r_{3}}|\\psi^{\\lambda}\\rangle=\\langle\\psi|p_{3} ^{+}e^{iq\\cdot r_{3}}|\\psi^{\\lambda}\\rangle.\\]"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 1.1755102040816328,
+          "wer": 0.9604221635883905,
+          "f1": 0.07079646017699115,
+          "plain_f1": 0.08275862068965517,
+          "possibly_truncated": false,
+          "prediction_preview": "\\begin{equation}\n\\sum_{m}\\left(\\frac{3}{2},\\frac{1}{2},1,m,\\frac{1}{2},\\frac{1}{2}-m\\right)\\langle\\chi^{\\lambda}|\\sigma_{3}|\\chi^{S}\\rangle\\bullet\\langle\\psi^{S}|\\mathbf{p}_{3}^{+}e^{iq\\cdot r_{3}}|\\psi^{\\lambda}\\rangle=\n\\end{equation}\n\\begin{equation}\n\\frac{2\\sqrt{2}}{3\\sqrt{15}}\\Big{(}\\langle\\psi^{S}|\\mathbf{p}_{3}^{0}e^{iq\\cdot r_{3}}|\\psi^{\\lambda}_{1,0}\\rangle+\\sqrt{S}\\langle\\psi^{S}|\\mathbf{p}_{3}^{-}e^{iq\\cdot r_{3}}|\\psi^{\\lambda}_{1,1}\\rangle\\Big{)}.\n\\end{equation}\n\nNotice that\n\n\\begin{"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.7928571428571428,
+          "wer": 0.9155672823218998,
+          "f1": 0.14744801512287334,
+          "plain_f1": 0.18518518518518517,
+          "possibly_truncated": false,
+          "prediction_preview": "9\n∑ₘ (3/2, 1/2, m, 1/2, 1/2 - m) (λ̅) (σ₃|λ̅⟩) • (ψ̅S |p₃ e^{iq·r₃}|ψ̅⟩) =\n2√2/3√15 ((ψ̅S |p₃ e^{iq·r₃}|ψ₁₀⟩) + 1/√2 (ψ̅S |p₃ e^{iq·r₃}|ψ₁₁⟩)).\n(36)\nNotice that\n(ψ̅S |p₃ e^{iq·r₃}|ψ₁₁⟩) = (ψ̅S |p₃ e^{iq·r₃}|ψ₁₋₁⟩),\n(37)\nwhere p̅ = ip̅.\nSimilarly,\n∑ₘ (λ, 1/2, m, 1/2, 1/2 - m) (λ̅) (σ₃|λ̅⟩) • (ψ̅S |p₃ e^{iq·r₃}|ψ̅⟩) =\n(λ, 1/2, 1/2, 1/2) (λ̅) (σ₃|λ̅⟩) (ψ̅S |p₃ e^{iq·r₃}|ψ₁₀⟩) +\n(λ, 1/2, 1/2, 1/2) (λ̅) (σ₃|λ̅⟩) (ψ̅S |p₃ e^{iq·r₃}|ψ₁₁⟩).\n(38)\nFor J=1/2:\n∑ₘ (λ, 1/2, m, 1/2, 1/2 - m) (λ̅) (σ₃|λ̅⟩) • (ψ"
+        }
+      }
+    }
+  ],
+  "reading_order_mismatch": [
+    {
+      "sample_id": "White_Whitener__2p0pct__105.tar_1507.02252.gz_main_45_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "2.0%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__2p0pct__105.tar_1507.02252.gz_main_45_ori.jpg",
+      "gt_preview": "46 KONSTANTIN SLUTSKY",
+      "models": {
+        "tesseract": {
+          "cer": 0.14285714285714285,
+          "wer": 0.3333333333333333,
+          "f1": 0.8,
+          "plain_f1": 0.8,
+          "possibly_truncated": false,
+          "prediction_preview": "KONSTANTIN SLUTSKY"
+        },
+        "ppocr_v5": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "46\nKONSTANTIN SLUTSKY"
+        },
+        "surya": {
+          "cer": 0.09523809523809523,
+          "wer": 0.3333333333333333,
+          "f1": 0.8571428571428571,
+          "plain_f1": 0.8571428571428571,
+          "possibly_truncated": false,
+          "prediction_preview": "46\nKONSTANTIN SLUTSKY\n7"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 5.142857142857143,
+          "wer": 2.3333333333333335,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_601_498_691_590.jpg\" alt=\"Image\" width=\"11%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.14285714285714285,
+          "wer": 0.3333333333333333,
+          "f1": 0.8,
+          "plain_f1": 0.8,
+          "possibly_truncated": false,
+          "prediction_preview": "KONSTANTIN SLUTSKY"
+        },
+        "deepseek_ocr_2": {
+          "cer": 941.5714285714286,
+          "wer": 1251.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": true,
+          "prediction_preview": "## 5 Conclusion\n\nIn this paper, we have presented a new method for the numerical solution of the Euler equations for the compressible Euler system. The method is based on the use of a new type of finite difference scheme for the time discretization of the system. The scheme is based on the use of a new type of finite difference scheme for the time discretization of the system. The scheme is based on the use of a new type of finite difference scheme for the time discretization of the system. The "
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "46\nKONSTANTIN SLUTSKY"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "46\nKONSTANTIN SLUTSKY"
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__1p0pct__10.tar_1601.04774.gz_NgocPKOngEMS_0_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__1p0pct__10.tar_1601.04774.gz_NgocPKOngEMS_0_ori.jpg",
+      "gt_preview": "Resonant spectral gaps 1 1.",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.1111111111111111,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1"
+        },
+        "surya": {
+          "cer": 0.2222222222222222,
+          "wer": 0.6,
+          "f1": 0.9090909090909091,
+          "plain_f1": 0.9090909090909091,
+          "possibly_truncated": false,
+          "prediction_preview": "1\n.\nResonant spectral gaps\n1."
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 3.888888888888889,
+          "wer": 1.4,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_544_318_585_367.jpg\" alt=\"Image\" width=\"5%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n\n1."
+        },
+        "deepseek_ocr_2": {
+          "cer": 227.03703703703704,
+          "wer": 408.8,
+          "f1": 0.003896736483195324,
+          "plain_f1": 0.003896736483195324,
+          "possibly_truncated": true,
+          "prediction_preview": "Resonant spectral gaps\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n1.\n\n"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1."
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.07407407407407407,
+          "wer": 0.2,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "Resonant spectral gaps\n1."
+        }
+      }
+    },
+    {
+      "sample_id": "White_Whitener__0p5pct__103.tar_1705.05470.gz_ErsoyLakkisTownsend-arxiv-171010-v2_29_ori",
+      "category": "text",
+      "occlusion_type": "White_Whitener",
+      "occlusion_group": "Light Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/White_Whitener__0p5pct__103.tar_1705.05470.gz_ErsoyLakkisTownsend-arxiv-171010-v2_29_ori.jpg",
+      "gt_preview": "30 MEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND",
+      "models": {
+        "tesseract": {
+          "cer": 0.14285714285714285,
+          "wer": 0.375,
+          "f1": 0.6666666666666666,
+          "plain_f1": 0.6666666666666666,
+          "possibly_truncated": false,
+          "prediction_preview": "MEHMET ERSOY, OMAR LAKKIS, AND PHI\n\n‘TOWNSEND"
+        },
+        "ppocr_v5": {
+          "cer": 0.08163265306122448,
+          "wer": 0.25,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "30\nMEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND\n0\n0"
+        },
+        "surya": {
+          "cer": 0.08163265306122448,
+          "wer": 0.25,
+          "f1": 0.888888888888889,
+          "plain_f1": 0.888888888888889,
+          "possibly_truncated": false,
+          "prediction_preview": "30\nMEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND\n0\n0"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "30\nMEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND"
+        },
+        "glm_ocr": {
+          "cer": 0.061224489795918366,
+          "wer": 0.125,
+          "f1": 0.9333333333333333,
+          "plain_f1": 0.9333333333333333,
+          "possibly_truncated": false,
+          "prediction_preview": "MEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND"
+        },
+        "deepseek_ocr_2": {
+          "cer": 125.10204081632654,
+          "wer": 255.875,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": true,
+          "prediction_preview": ".\n\n* [3]M. E. C. Assis, M. A. A. M. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A. A."
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "30\nMEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "30\nMEHMET ERSOY, OMAR LAKKIS, AND PHILIP TOWNSEND"
+        }
+      }
+    },
+    {
+      "sample_id": "Through_Dust__1p0pct__106.tar_1705.06616.gz_Array_design_submouldar_16_ori",
+      "category": "text",
+      "occlusion_type": "Through_Dust",
+      "occlusion_group": "See-Through",
+      "occlusion_density": "1.0%",
+      "image_path": "/tmp/oprb_test/text/img/Through_Dust__1p0pct__106.tar_1705.06616.gz_Array_design_submouldar_16_ori.jpg",
+      "gt_preview": "16",
+      "models": {
+        "tesseract": {
+          "cer": 2.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "thy."
+        },
+        "ppocr_v5": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "surya": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.6666666666666666,
+          "plain_f1": 0.6666666666666666,
+          "possibly_truncated": false,
+          "prediction_preview": "16\n."
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 58.0,
+          "wer": 7.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_387_33_782_514.jpg\" alt=\"Image\" width=\"50%\" /></div>"
+        },
+        "glm_ocr": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "deepseek_ocr_2": {
+          "cer": 2038.0,
+          "wer": 3.0,
+          "f1": 0.0,
+          "plain_f1": 0.00784313725490196,
+          "possibly_truncated": false,
+          "prediction_preview": "<table><tr><td>Data Point</td><td>Value</td></tr><tr><td>1</td><td>100</td></tr><tr><td>2</td><td>100</td></tr><tr><td>3</td><td>100</td></tr><tr><td>4</td><td>100</td></tr><tr><td>5</td><td>100</td></tr><tr><td>6</td><td>100</td></tr><tr><td>7</td><td>100</td></tr><tr><td>8</td><td>100</td></tr><tr><td>9</td><td>100</td></tr><tr><td>10</td><td>100</td></tr><tr><td>11</td><td>100</td></tr><tr><td>12</td><td>100</td></tr><tr><td>13</td><td>100</td></tr><tr><td>14</td><td>100</td></tr><tr><td>15</"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "f1": 1.0,
+          "plain_f1": 1.0,
+          "possibly_truncated": false,
+          "prediction_preview": "16"
+        }
+      }
+    },
+    {
+      "sample_id": "Sim__11.tar_1801.04459.gz_Laplace_76_ori",
+      "category": "text",
+      "occlusion_type": "Sim",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "n/a",
+      "image_path": "/tmp/oprb_test/text/img/Sim__11.tar_1801.04459.gz_Laplace_76_ori.jpg",
+      "gt_preview": "GRAPH LAPLACE AND MARKOV OPERATORS 77",
+      "models": {
+        "tesseract": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": ""
+        },
+        "ppocr_v5": {
+          "cer": 0.16216216216216217,
+          "wer": 0.5,
+          "f1": 0.5,
+          "plain_f1": 0.5,
+          "possibly_truncated": false,
+          "prediction_preview": "GHAPH LAPLACE O MARKOV OPEHNTORS\n77"
+        },
+        "surya": {
+          "cer": 0.43243243243243246,
+          "wer": 1.0,
+          "f1": 0.15384615384615383,
+          "plain_f1": 0.15384615384615383,
+          "possibly_truncated": false,
+          "prediction_preview": "CHAPTH LABOURE WED MARKEY OR OBSTRATORS 77"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.32432432432432434,
+          "wer": 0.6666666666666666,
+          "f1": 0.3333333333333333,
+          "plain_f1": 0.3333333333333333,
+          "possibly_truncated": false,
+          "prediction_preview": "GEATH LAPLACE O MKEKOV QERHERS\n77"
+        },
+        "glm_ocr": {
+          "cer": 0.35135135135135137,
+          "wer": 0.6666666666666666,
+          "f1": 0.3636363636363636,
+          "plain_f1": 0.3636363636363636,
+          "possibly_truncated": false,
+          "prediction_preview": "SURFACE LAWAGE AND MARKOV OPERATIONS"
+        },
+        "deepseek_ocr_2": {
+          "cer": 349.94594594594594,
+          "wer": 341.8333333333333,
+          "f1": 0.0009718172983479106,
+          "plain_f1": 0.001,
+          "possibly_truncated": true,
+          "prediction_preview": ".\n\n## References\n\n* [1] A. Abouzaid, M. Alsharoa, and M. Alsharoa, \"A new approach to the design of a wireless sensor network for environmental monitoring,\" _IEEE Transactions on Instrumentation and Measurement_, vol. 60, no. 2, pp. 1-11, 2011.\n\n* [2] A. Abouzaid, M. Alsharoa, and M. Alsharoa, \"A new approach to the design of a wireless sensor network for environmental monitoring,\" _IEEE Transactions on Instrumentation and Measurement_, vol. 60, no. 2, pp. 1-11, 2011.\n\n* [3] A. Abouzaid, M. Alsh"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.7027027027027027,
+          "wer": 1.0,
+          "f1": 0.0,
+          "plain_f1": 0.0,
+          "possibly_truncated": false,
+          "prediction_preview": "John Lawrence\nMemory Questions"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6486486486486487,
+          "wer": 1.0,
+          "f1": 0.16666666666666666,
+          "plain_f1": 0.16666666666666666,
+          "possibly_truncated": false,
+          "prediction_preview": "77\nJOSEPH LARACE & MEEKOV ORGANIZERS"
+        }
+      }
+    }
+  ],
+  "vlm_truncation_cases": [
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0011.gz_dispersion_MNRAS_V2_6_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__0p5pct__1.tar_1401.0011.gz_dispersion_MNRAS_V2_6_ori.jpg",
+      "gt_preview": "Lensing dispersion of supernova ﬂux: a probe of nonlinear structure growth 7 pute the cosmic shear power spectrum, and then changed the model verse in the box: multiscale simulations of cosmic structure”. We parameters (that in their case also include a redshift modulation of wish to thank an anonymous referee for insightful remarks on the the concentrations) in order to ﬁt the results of hydrodynamic sim- manuscript. ulations with different baryonic physical processes (Schaye et al. References ",
+      "models": {
+        "tesseract": {
+          "cer": 0.7246221950847199,
+          "wer": 0.9213583556747096,
+          "f1": 0.22797927461139897,
+          "plain_f1": 0.2282420749279539,
+          "possibly_truncated": false,
+          "prediction_preview": "Lensing dispersion of supernova fax: probe of nonlinear structure growl 7\n\npect owt eran mt ie\n\ni oe oo tcl sit moleion\npert tos) in exer ibe eas of MASTS\n\nthe conn ees tage pay Poses etal\n\norg). By moving from a featuring strong AGN\n\n2010 By nie tock eT\n\nind roomalizatinn of the conceuaon mass ean be\n\ncry substantial neva. from ~ 0S\n\ncompared dicot)\n\nwp 0 pages case we do not have an} TE moulin,\n\n5 ror concern as eatin ACE\n\nae oc ny pone god inion het Oe is:\n\nPrwed baryonic physical models.\nne "
+        },
+        "ppocr_v5": {
+          "cer": 0.4403907800335827,
+          "wer": 0.5898123324396782,
+          "f1": 0.9424558223833258,
+          "plain_f1": 0.942883046237534,
+          "possibly_truncated": false,
+          "prediction_preview": "Lensing dispersion of supernova flux: a probe of nonlinear structure growth 7\nverse in the box: multiscale simulations of cosmic structure\". We\nwish to thank an anonymous referee for insightful remarks on the\npute the cosmic shear power spectrum, and then changed the model\nmanuscript.\nparameters (that in their case also include a redshift modulation of\nReferences\nthe concentrations) in order to fit the results of hydrodynamic sim-\nulations with different baryonic physical processes (Schaye et al"
+        },
+        "surya": {
+          "cer": 0.4756525721263929,
+          "wer": 0.5969615728328865,
+          "f1": 0.9492293744333635,
+          "plain_f1": 0.9519492293744334,
+          "possibly_truncated": false,
+          "prediction_preview": "7\nLensing dispersion of supernova flux: a probe of nonlinear structure growth\nverse in the box: multiscale simulations of cosmic structure\". We\nwish to thank an anonymous referee for insightful remarks on the\npute the cosmic shear power spectrum, and then changed the model\nparameters (that in their case also include a redshift modulation of\nmanuscript.\nthe concentrations) in order to fit the results of hydrodynamic sim-\nReferences\nBartelmann M., Schneider P., 2001, Phys. Rep., 340, 291\nulations "
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.7142421004426805,
+          "wer": 0.8570151921358355,
+          "f1": 0.9101687186502508,
+          "plain_f1": 0.9160165213400643,
+          "possibly_truncated": false,
+          "prediction_preview": "pute the cosmic shear power spectrum, and then changed the model parameters (that in their case also include a redshift modulation of the concentrations) in order to fit the results of hydrodynamic simulations with different baryonic physical processes (Schaye et al. 2010). By moving from an implementation featuring strong AGN winds to ones with negligible feedback of any kind they find that the best fit normalization of the concentration-mass relation can be moved by a factor ranging in a very "
+        },
+        "glm_ocr": {
+          "cer": 0.9384826744008549,
+          "wer": 1.2341376228775693,
+          "f1": 0.6006168080185043,
+          "plain_f1": 0.6013878180416345,
+          "possibly_truncated": true,
+          "prediction_preview": "pute the cosmic shear power spectrum, and then changed the model parameters (that in their case also include a redshift modulation of the concentrations) in order to fit the results of hydrodynamic simulations with different baryonic physical processes. Schaye et al. (2010). By moving from an implementation featuring strong AGN winds to ones with negligible feedback of any kind they find that the best fit normalization of the concentration-mass relation can be moved by a factor ranging in a very"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.6876812700351091,
+          "wer": 0.8275245755138516,
+          "f1": 0.8912345112436897,
+          "plain_f1": 0.893070215695273,
+          "possibly_truncated": false,
+          "prediction_preview": "Lensing dispersion of supernova flux: a probe of nonlinear structure growth 7\n\npute the cosmic shear power spectrum, and then changed the model parameters (that in their case also include a redshift modulation of the concentrations) in order to fit the results of hydrodynamic simulations with different baryonic physical processes (Schaye et al. 2010). By moving from an implementation of the clustering growth AGN models to ones with negligible feedback of any kind they find that the best fit norm"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.6487559151274614,
+          "wer": 0.7908847184986595,
+          "f1": 0.8664772727272727,
+          "plain_f1": 0.8668877309332069,
+          "possibly_truncated": true,
+          "prediction_preview": "Lensing dispersion of supernova flux: a probe of nonlinear structure growth\n\n7\n\nWe put the cosmic shear power spectrum, and then changed the model parameters that in their case also include a redshift modulation of the concentrations) in order to fit the results of hydrodynamic simulations with different baryonic physical processes (Schaye et al. 2010). By moving from an implementation featuring strong AGN winds to ones with negligible feedback, they find that the best fit normalization of the c"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6586780644176462,
+          "wer": 0.7944593386952636,
+          "f1": 0.8675274988043998,
+          "plain_f1": 0.8679425837320575,
+          "possibly_truncated": true,
+          "prediction_preview": "Lensing dispersion of supernova flux: a probe of nonlinear structure growth 7\n\npate the cosmic shear power spectrum, and then changed the model\nparameters (that in their case also include a redshift modulation\nof the concentrations) in order to fit the results of hydrodynamic sim-\nulations with different from an implementation featuring strong AGN\n(2010). By moving with negligible feedback of any kind they find that\nthe best fit normalization of the concentration-mass relation can be\nmoved by a "
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0016.gz_PRB_SM_3_ori",
+      "category": "nontext",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/nontext/img/Black_Ink__0p5pct__1.tar_1401.0016.gz_PRB_SM_3_ori.jpg",
+      "gt_preview": "4 Chiral Helical Chiral Helical ) 1 (a) (b) 1 (cid:8){ 8 nits 00..89 αβ u 0.7 γ 0.9 4 ry 0.6 ra 0.5 0.8 2 rbit 00..34 a ∆CC 0.7 1 R |∆( 00..12 0.6 Chiral ∆C/C | 00 0.1 0.2 0.3 0.4 0.5 0 0.1 0.2 0.3 0.4 0.5 Helical ∆C/C θ/π θ/π Chiral R 0.5 0.5 Helical R (c) Phase(dz)/π (d) dxxˆ + dyyˆ 0.25 1 1 0.4 α 0.8 α 0 0.05 0.1 0.15 0.2 0.25 0.3 J/U θ2 00..46 π 0.2 FIG. 3. (Color online) Critical speciﬁc heat jump ∆CC and /y 0 ratio of the maxima of the gap amplitudes over the diﬀerent k γ -0.2 γ | | bands ",
+      "models": {
+        "tesseract": {
+          "cer": 0.6918779544477869,
+          "wer": 0.8002296211251435,
+          "f1": 0.7739898989898989,
+          "plain_f1": 0.7782002534854245,
+          "possibly_truncated": false,
+          "prediction_preview": "Chirat acye\nMolleal AG/6\nChiral\nHelical\n\nwe\n\nFIG. 3. (Color online) Critical specific heat jump 22 and\nratio of the maxima of the gap amplitudes over the different\nbands R= 222.41, ‘The vertical line separates the stability\nregions of the chiral and helical OPs. The curve for a given\nOP is drawn in full width only in the OP's stability region\nThe horizontal lines delimit the range of 9° estimated frm\nexperiments: 9° = 0.75 + 0.05 (29, 55]. The braces indicate\nthe range of J/E for which the predi"
+        },
+        "ppocr_v5": {
+          "cer": 0.3871938117748174,
+          "wer": 0.49827784156142363,
+          "f1": 0.9104919976289271,
+          "plain_f1": 0.9149315883402735,
+          "possibly_truncated": false,
+          "prediction_preview": "4\nChiral\nHelical\n(a)\nChiral\nr is)\n(b)\nHelical\n8\n0.9\n0.8\na\n0.9\n0.7\nB\n4\n0.6\n0.8\n0.5\n2\n0.4\n0.7\n0.3\nR\n0.2\n1\n47\n0.1\n0.6\nHelical ∆C/C\nChiral ∆C/C\n0\n0.5\n0\n0.1\n0.2\nθ/π\n0.3\nChiral R\n0.4\n0.5\n0.1\n0.2\nθ/π\n0.3\n0.4\n0.5\n0.5\nHelical R\nPhase(dz)/π\n0.25\n(d)\ndx × + dyý\n0.4\n0.05\n0.1\n0.15\n0.2\n0.25\n0.3\n0.8\n1\nJ/U\n0.6\na\n02\nFIG. 3. (Color online) Critical specific heat jump E and\n0.4\nμ/ny\n0.2\nratio of the maxima of the gap amplitudes over the different\n0\nbands R =\nmax |Δo,s]\nThe vertical line separates the stability\n-0."
+        },
+        "surya": {
+          "cer": 0.3745165449076064,
+          "wer": 0.24913892078071181,
+          "f1": 0.8301662707838481,
+          "plain_f1": 0.8494117647058824,
+          "possibly_truncated": false,
+          "prediction_preview": "4\nChiral\nChiral\nHelical\nHelical\n1 (a\nCh\nunits)\n0.9\n8\n0.8<br>0.7<br>0.6\n0.9\n(arbitrary\n4\n0.5\n0.8\n0.4<br>0.3<br>0.2<br>0.1\n2\n0.7\n2\n4\n1\nChiral <math>\\Delta C</math><br>Helical <math>\\Delta C</math>\n0\n0.6\nō\n0.1\n0.2 C\n0.3\n0.4\nö\n0.5\nC\n0.1\n0.5\n0.2\n0.3\n0.4\nChiral R\n0.5\n<math>\\theta/\\pi</math>\n0.5\nHelical R\n<math>Phase(d_z)/\\pi</math>\n(c)\n<math>d_x \\dot{\\mathbf{x}} + d_y \\dot{\\mathbf{y}}</math>\n(d)\n0.25\n0.4\n1\n0.05\n0.1\n0.2\n<math>\\frac{0.15}{J/U}</math>\n0.25\n0.3\n0.8\n0.6\n0.4\n0.2\nFIG. 3. (Color online) Criti"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.8584013751611517,
+          "wer": 0.8989667049368542,
+          "f1": 0.7380952380952381,
+          "plain_f1": 0.8025078369905957,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_chart_box_87_73_388_261.jpg\" alt=\"Image\" width=\"37%\" /></div>\n\n\n<div style=\"text-align: center;\">FIG. 3. (Color online) Critical specific heat jump $\\frac{\\Delta C}{C}$ and ratio of the maxima of the gap amplitudes over the different bands $R = \\frac{\\max[\\Delta_n, \\beta]}{\\max[\\Delta_n, \\beta]}$. The vertical line separates the stability regions of the chiral and helical OPs. The curve for a given OP is drawn in full width only in the OP's "
+        },
+        "glm_ocr": {
+          "cer": 0.6353674258702192,
+          "wer": 0.7244546498277842,
+          "f1": 0.6743020758768791,
+          "plain_f1": 0.6948424068767909,
+          "possibly_truncated": false,
+          "prediction_preview": "agreement with specific heat data have gaps of the same order on the three bands. The slightly dominant band is different in the two cases: The chiral state has a gap approximately two times larger on $\\gamma$ than on $\\alpha$ and $\\beta$, while the ratio of the helical gap amplitude on $\\gamma$ over the one on $\\alpha$ and $\\beta$ is approximately 0.7. We checked that both these states give rise to a $T$ linear dependence of $C/T$ below $T_o$, in agreement with experiments [55]. By tuning $J/U$"
+        },
+        "deepseek_ocr_2": {
+          "cer": 1.6284916201117319,
+          "wer": 1.95752009184845,
+          "f1": 0.0023273855702094642,
+          "plain_f1": 0.0031746031746031746,
+          "possibly_truncated": true,
+          "prediction_preview": "# 图中文字内容\n\n## 图例与注释\n- Chiral\n- Helical\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\( \\frac{\\Delta C}{C} \\)\n- \\"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.5926085088096261,
+          "wer": 0.6750861079219288,
+          "f1": 0.7694369973190348,
+          "plain_f1": 0.7809139784946236,
+          "possibly_truncated": false,
+          "prediction_preview": "FIG. 3. (Color online) Critical specific heat jump ΔC/C and ratio of the maxima of the gap amplitudes over the different bands R = max |Δα,β|/max |Δγ|. The vertical line separates the stability regions of the chiral and helical OPs. The curve for a given OP is drawn in full width only in the OP's stability region. The horizontal lines delimit the range of ΔC/C estimated from experiments: ΔC/C = 0.75 ± 0.05 [29, 55]. The braces indicate the range of J/U for which the prediction is in agreement wi"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6796304254404814,
+          "wer": 0.8185993111366245,
+          "f1": 0.8509045539613226,
+          "plain_f1": 0.8560700876095119,
+          "possibly_truncated": false,
+          "prediction_preview": "FIG. 3. (Color online) Critical specific heat jump ΔC\nS\nand ratio of the maxima of the gap amplitudes over the different bands R = max |Δα,β| / max |Δγ|. The vertical line separates the stability regions of the chiral and helical OPs. The curve for a given OP is drawn in full width only in the OP’s stability region. The horizontal lines delimit the range of ΔC\nS\nestimated from experiments: ΔC\nS\n= 0.75 ± 0.05 [29, 55]. The braces indicate the range of J/U for which the prediction is in agreement "
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0019.gz_sup-set-finalversion_6_ori",
+      "category": "nontext",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/nontext/img/Black_Ink__0p5pct__1.tar_1401.0019.gz_sup-set-finalversion_6_ori.jpg",
+      "gt_preview": "7 1.0 1.0 f a, N GOE N 16000 Α (cid:61) 0.8 D2 0.8 (cid:72) (cid:76) W (cid:61)12.5 W (cid:61)16.25 W (cid:61)22.5 0.6 W (cid:61)7.5 0.6 0.4 0.4 0.2 0.2 0.0 a 0 5 10 15 20 0.0 0 1 2 3 4 W FIG. 7: (Color online) Numerical results for f(α, N) on the FIG. 5: (Color online) Exponents D2(W) and α(W) for the Bethe lattice with K = 2 at N = 16000 for diﬀerent values of Bethe lattice with K = 2 and N = 16000. The strong in- disorder W. The dashed straight lines show the initial slope equality α > D2 tha",
+      "models": {
+        "tesseract": {
+          "cer": 0.8441382426022137,
+          "wer": 0.9113384484228474,
+          "f1": 0.25175718849840256,
+          "plain_f1": 0.22763157894736843,
+          "possibly_truncated": false,
+          "prediction_preview": "od\n\n1G. 5; (Color online) Exponent Dah) om ‘a(iV) for the\nFIG. © Coch Km 2 ane N = 1600, ie\nettlcy o> Ds that follows fom the ‘ultifraetal picture\ncali Sled. At the same tines = Dr insulator,\n‘eRe and extend ergodic hase in he\n\nFIG. 6; (Color ontine) Numeral ruts f (wv) and\niyo te Bethe tice with K = 2. So A, 8,16, 32\n{Wo ine jam extended state the relahen 1A\n107 PST ad withthe smooth rome rg? = iat\nHay Sain ration 107-91 at wok vor\n\nprinciple parameters ay aed co of (a). In the region of\nrin at"
+        },
+        "ppocr_v5": {
+          "cer": 0.789925457420375,
+          "wer": 0.7553282182438192,
+          "f1": 0.6256295467263571,
+          "plain_f1": 0.6299831555306008,
+          "possibly_truncated": false,
+          "prediction_preview": "7\nf(a, N)\nGOE\nN=16000\n1.0\nw=22.1\n0.8\nD2\n0.6\n0.4\n0.2\n43\n0.0\n5\n10\n15\n20\n0\nw\nFIG. 7: (Color online) Numerical results for f(o, N) on the\nBethe lattice with K = 2 at N = 16000 for different values of\nFIG. 5: (Color online) Exponents D2(W) and α(W) for the\ndisorder W. The dashed straight lines show the initial slope\nBethe lattice with K = 2 and N = 16000. The strong in-\nβ for the localized and close-to-critical states which is smaller\nequality o > D2 that follows from the multifractal picture\nthan (f"
+        },
+        "surya": {
+          "cer": 0.8065281228823131,
+          "wer": 0.8192668371696504,
+          "f1": 0.5048654836863193,
+          "plain_f1": 0.548258138206739,
+          "possibly_truncated": false,
+          "prediction_preview": "7\n<math>N = 16000</math>\nGOE\n<math>f(\\alpha, N)</math>\n- 9479\nW = 22.5\n1.0\n<math>D_2</math>\n0.8\n0.6\n0.4\n0.2\n0.0\n20\n15\n10\n5\n0\nFIG. 7: (Color online) Numerical results for <math>f(\\alpha, N)</math> on the\nBethe lattice with <math>K=2</math> at <math>N=16000</math> for different values of\nW\ndisorder <math>W</math>. The dashed straight lines show the initial slope\nFIG. 5: (Color online) Exponents <math>D_2(W)</math> and <math>\\alpha(W)</math> for the\n<math>\\beta</math> for the localized and close-to"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.7501694149536933,
+          "wer": 0.8260869565217391,
+          "f1": 0.4707194645844953,
+          "plain_f1": 0.45930599369085173,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_chart_box_129_92_326_244.jpg\" alt=\"Image\" width=\"25%\" /></div>\n\n\n<div style=\"text-align: center;\">FIG. 5: (Color online) Exponents  $ D_2(W) $ and  $ \\alpha(W) $ for the Bethe lattice with  $ K = 2 $ and  $ N = 16000 $. The strong inequality  $ \\alpha > D_2 $ that follows from the multifractal picture is well fulfilled. At the same time,  $ \\alpha = D_2 $ in the insulator, critical, and extended ergodic phase in the limit  $ \\ln N \\to \\infty"
+        },
+        "glm_ocr": {
+          "cer": 0.7736616218658233,
+          "wer": 0.8175618073316283,
+          "f1": 0.47871116225546595,
+          "plain_f1": 0.5485714285714286,
+          "possibly_truncated": false,
+          "prediction_preview": "FIG. 5: (Color online) Exponents $D_2(W)$ and $\\alpha(W)$ for the Bethe lattice with $K = 2$ and $N = 16000$. The strong inequality $\\alpha > D_2$ that follows from the multifractal picture is well fulfilled. At the same time, $\\alpha = D_2$ in the insulator, critical, and extended ergodic phase in the limit $\\ln N \\to \\infty$.\n\nFIG. 6: (Color online) Numerical results for $2 - \\alpha(W)$ and $\\gamma(W)$ on the Bethe lattice with $K = 2$ for $N = 2, 4, 8, 16, 32 \\times 10^2$. In the region of ex"
+        },
+        "deepseek_ocr_2": {
+          "cer": 0.9482719674723289,
+          "wer": 1.277067348678602,
+          "f1": 0.050147492625368724,
+          "plain_f1": 0.06272727272727273,
+          "possibly_truncated": true,
+          "prediction_preview": "# 图中文字内容\n\n## 图 (5)\n- \\( D_2 \\)\n- \\( D_1 \\)\n- \\( W \\)\n- 1.0\n- 0.8\n- 0.6\n- 0.4\n- 0.2\n- 0.0\n- 0\n- 5\n- 10\n- 15\n- 20\n\n## 图 (6)\n- \\( \\gamma(W) \\)\n- \\( W \\)\n- 3.5\n- 2.5\n- 1.5\n- 0.5\n- 0\n- 5\n- 10\n- 15\n- 20\n- \\( \\gamma(W) \\)\n\n## 图 (7)\n- \\( f(\\alpha, N) \\)\n- \\( N = 16000 \\)\n- \\( W = 0.5 \\)\n- \\( W = 0.25 \\)\n- \\( W = 0.125 \\)\n- \\( W = 0.0625 \\)\n- \\( W = 0 \\)\n- \\( \\alpha \\)\n- \\( \\alpha_{min} \\)\n- \\( \\alpha_{max} \\)\n- \\( \\alpha_{min} = 0 \\)\n- \\( \\alpha_{max} = 1 \\)\n- \\( \\alpha_{min} = 0 \\)\n- \\( \\alpha_{max} = "
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.8145470973571267,
+          "wer": 0.7681159420289855,
+          "f1": 0.458656330749354,
+          "plain_f1": 0.4604409857328145,
+          "possibly_truncated": false,
+          "prediction_preview": "7\nFIG. 5: (Color online) Exponents D2(W) and α(W) for the Bethe lattice with K = 2 and N = 16000. The strong inequality α > D2 that follows from the multifractal picture is well fulfilled. At the same time, α = D2 in the insulator, critical, and extended ergodic phase in the limit ln N → ∞.\nFIG. 6: (Color online) Numerical results for 2 − α(W) and γ(W) on the Bethe lattice with K = 2 for N = 2, 4, 8, 16, 32 × 103. In the region of extended states the relation γ = 2 − α is fairly well fulfilled w"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.72859724418342,
+          "wer": 1.0323955669224212,
+          "f1": 0.3401197604790419,
+          "plain_f1": 0.34973989595838334,
+          "possibly_truncated": true,
+          "prediction_preview": "FIG. 5: (Color online) Exponents D2(W) and α(W) for the Bethe lattice with K = 2 and N = 16000. The strong inequality α > D2 that follows from the multifractal picture is well fulfilled. At the same time, α = D2 in the insulator, critical, and extended ergodic phase in the limit ln N → ∞.\n\nFIG. 6: (Color online) Numerical results for 2 − α(W) and γ(W) on the Bethe lattice with K = 2 for N = 2, 4, 8, 16, 32 × 103. In the region of extended states the relation γ = 2 − α is fairly well fulfilled wi"
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0023.gz_abramson2013-emulateapj-12-30_16_ori",
+      "category": "nontext",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/nontext/img/Black_Ink__0p5pct__1.tar_1401.0023.gz_abramson2013-emulateapj-12-30_16_ori.jpg",
+      "gt_preview": "Decoupled Clouds in Stripped Virgo Spirals 17 in these calculations we include them (Cloud 9 in NGC 4402 and Cloud 1 in NGC 4522). FIG. 19.— Viewing geometry of NGC 4402 and NGC 4522, showing an edge-on view of the galaxy where the observer is located to the right of the frame. The inclination of the stellar disk is i. The estimated pre- and post-stripping surface densities for NGC 4402 and NGC 4522 are shown in Figures 20 and 21. Figure 20 shows all four sectors of NGC 4402 with their mod- eled",
+      "models": {
+        "tesseract": {
+          "cer": 0.3635998392928887,
+          "wer": 0.4939467312348668,
+          "f1": 0.8100358422939069,
+          "plain_f1": 0.8119760479041918,
+          "possibly_truncated": false,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\nin these calculations we include them (Cloud 9 in NGC 4402\n\n* and Cloud | in NGC 4522),\n10\n\nb\n\nP20. 19-— Viewing gomery of NGC 4402 and NGC 4522, showing an\nuBE vow ofthe platy where the observer rove tthe ofan\nframe. The inclination of he sella disk a\n\nThe estimated pre- and post-stripping surface densities for\nNGC 4402 and NGC 4522 are shown in Figures 20 and 21.\nFigure 20 shows all four sectors of NGC 4402 with their mod\nled pre-stripping and observe"
+        },
+        "ppocr_v5": {
+          "cer": 0.45761349939734836,
+          "wer": 0.46973365617433416,
+          "f1": 0.8538135593220341,
+          "plain_f1": 0.8538135593220341,
+          "possibly_truncated": false,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\n17\nin these calculations we include them (Cloud 9 in NGC 4402\nand Cloud 1 in NGC 4522).\n10^{2}\nNGC 4402\na)\nDust lane ends\nGeometry\n10\nmidplane\ndisk\n10\ntrailing\n10°\nleading\ndownstream aide\nupstream side\nNGC 4402 Sector 1\nhalf\n10-\nEst. I5M I H+H2\nExponential Model\nObserved Clouds\nNo clouds\n10^{2}\nICM wind\nb)\nDust lane ends\n10'\nNGC 4522\nGeometry\nos  pc)\n10\nmidplane\ndisk\nNGC 4402 Sector 2\nNo clouds\nleading\ndownstream side\n10^{2}\nhalf\ntrailing\nupstream side\n"
+        },
+        "surya": {
+          "cer": 0.32703897147448774,
+          "wer": 0.3583535108958838,
+          "f1": 0.8535031847133758,
+          "plain_f1": 0.8489968321013728,
+          "possibly_truncated": false,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\n17\nin these calculations we include them (Cloud 9 in NGC 4402\nand Cloud 1 in NGC 4522).\n10\na\nNGC 4402\nDust lone ends\nGeometry\n10\ndisk\n10\nmidplane\n10\ntrailing\nwristonism ald-\nhad\nupstream side\n4402 Sector 1\nhall\n10\nEst. ISM Z HI+NZ\nNo clouds<br>detected\nObse<br>TZ 8\nrved Ch\n102\nb)\nICM wind\nDust lone ends\n10'\nNGC 4522\nGeometry\nSurface Density (Me pc*\ndisk\nNGC 4402 Sector 2\nmidplani\n10\nNo clouds<br>detected\n10\nleading\nownstream skile\nhalf\nC\nDust lone ends\n"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.4857372438730414,
+          "wer": 0.5375302663438256,
+          "f1": 0.8912280701754385,
+          "plain_f1": 0.9215922798552473,
+          "possibly_truncated": false,
+          "prediction_preview": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_75_90_416_541.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\n\n<div style=\"text-align: center;\">FIG. 19.— Viewing geometry of NGC 4402 and NGC 4522, showing an edge-on view of the galaxy where the observer is located to the right of the frame. The inclination of the stellar disk is i.</div>\n\n\nThe estimated pre- and post-stripping surface densities for NGC 4402 and NGC 4522 are shown in Figures 20 and 21. Figure 20 shows all four sectors of "
+        },
+        "glm_ocr": {
+          "cer": 0.3720369626355966,
+          "wer": 0.39709443099273606,
+          "f1": 0.8706199460916443,
+          "plain_f1": 0.8706199460916443,
+          "possibly_truncated": false,
+          "prediction_preview": "in these calculations we include them (Cloud 9 in NGC 4402 and Cloud 1 in NGC 4522).\n\nThe estimated pre- and post-stripping surface densities for NGC 4402 and NGC 4522 are shown in Figures 20 and 21. Figure 20 shows all four sectors of NGC 4402 with their modeled pre-stripping and observed post-stripping ISM surface densities and includes the factor of 10 mass correction discussed in Section. The observed surface density in the transition zone, as indicated by a dotted line connecting open diamo"
+        },
+        "deepseek_ocr_2": {
+          "cer": 5.343913218159903,
+          "wer": 5.74818401937046,
+          "f1": 0.25434283841363486,
+          "plain_f1": 0.2547478716437459,
+          "possibly_truncated": true,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\n\nin these calculations we include them (Cloud 9 in NGC 4402 and Cloud 1 in NGC 4522).\n\nNGC 4402 Geometry\ndisk midplane\ntrailing half\nleading half\ndownstream side upstream side\nICM wind\n\nNGC 4522 Geometry\ndisk midplane\ntrailing half\nleading half\ndownstream side upstream side\nICM wind\n\nFIG. 19.— Viewing geometry of NGC 4402 and NGC 4522, showing an edge-on view of the galaxy where the observer is located to the right of the frame. The inclination of the s"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.3350743270389715,
+          "wer": 0.3946731234866828,
+          "f1": 0.9258373205741627,
+          "plain_f1": 0.9258373205741627,
+          "possibly_truncated": false,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\n17\nin these calculations we include them (Cloud 9 in NGC 4402 and Cloud 1 in NGC 4522).\nFig. 19. Viewing geometry of NGC 4402 and NGC 4522, showing an edge-on view of the galaxy where the observer is located to the right of the frame. The inclination of the stellar disk is i.\nThe estimated pre- and post-stripping surface densities for NGC 4402 and NGC 4522 are shown in Figures 20 and 21. Figure 20 shows all four sectors of NGC 4402 with their modeled pr"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.49136199276818,
+          "wer": 0.5907990314769975,
+          "f1": 0.8626609442060087,
+          "plain_f1": 0.8626609442060087,
+          "possibly_truncated": false,
+          "prediction_preview": "Decoupled Clouds in Stripped Virgo Spirals\n17\nin these calculations we include them (Cloud 9 in NGC 4402\nand Cloud 1 in NGC 4522).\nNGC 4402\nGeometry\ndisk\nmidplane\ntrailing\nhalf\nleading\nhalf\ndownstream side\nupstream side\nICM wind\nNGC 4522\nGeometry\ndisk\nmidplane\ntrailing\nhalf\nleading\nhalf\ndownstream side\nupstream side\nICM wind\nFIG. 19.— Viewing geometry of NGC 4402 and NGC 4522, showing an\nedge-on view of the galaxy where the observer is located to the right of the\nframe. The inclination of the st"
+        }
+      }
+    },
+    {
+      "sample_id": "Black_Ink__0p5pct__1.tar_1401.0023.gz_abramson2013-emulateapj-12-30_5_ori",
+      "category": "text",
+      "occlusion_type": "Black_Ink",
+      "occlusion_group": "Dark Opaque",
+      "occlusion_density": "0.5%",
+      "image_path": "/tmp/oprb_test/text/img/Black_Ink__0p5pct__1.tar_1401.0023.gz_abramson2013-emulateapj-12-30_5_ori.jpg",
+      "gt_preview": "6 Abramson & Kenney 4. RESULTS front of the cloud, as 4.1. Dust Cloud Identiﬁcation and Measurement − − Both galaxies have many small, discrete dust clouds beyond Sdc,λ/Sbg,λ = x+(1 x)e τλ (2) their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color im- where τ is the extinction optical depth through the cloud λ ages of NGC 4522 and NGC 4402 are shown in Figures 3 and at a given wavelength. 4 respectively, with insets showing the dust",
+      "models": {
+        "tesseract": {
+          "cer": 0.6665132689062739,
+          "wer": 0.8774080560420315,
+          "f1": 0.5900735294117646,
+          "plain_f1": 0.5903448275862069,
+          "possibly_truncated": false,
+          "prediction_preview": "6 ‘Abramson & Kenney\n\n4, RESULTS\n442. Dust Cloud densification and Measurement\nBosh galaxies have many small, discret ust clouds beyond\ntn east Lanes, and we seek wo identify the clouds and\nthei matter properties in a self-consistent way. Color im\nme YTNGC 4528 and NGC 4402 are shown i Figures 98\nsees ered, with insets showing the dust clouds, Aloe\nthe ty Med images aided in the identification of some\nvee ae rolmted dust clouds, our detection criteria are based ¢”\nof the ok mages, and those are "
+        },
+        "ppocr_v5": {
+          "cer": 0.41187298665439487,
+          "wer": 0.5306479859894921,
+          "f1": 0.9214567792891619,
+          "plain_f1": 0.9214567792891619,
+          "possibly_truncated": false,
+          "prediction_preview": "楼\nAbramson & Kenney\n6\nfront of the cloud, as\n4. RESULTS\n(2)\n4.1. Dust Cloud Identification and Measurement\nSdcλ/Sbg,λ = x+ (1 −x)e−τλ\nBoth galaxies have many small, discrete dust clouds beyond\ntheir main dust lanes, and we seek to identify the clouds and\nwhere t is the extinction optical depth through the cloud\nmeasure their properties in a self-consistent way. Color im-\nat a given wavelength.\nages of NGC 4522 and NGC 4402 are shown in Figures 3 and\nCombining Equations 1 and 2 with x=0, we see t"
+        },
+        "surya": {
+          "cer": 0.5807639208467557,
+          "wer": 0.6015761821366025,
+          "f1": 0.897994768962511,
+          "plain_f1": 0.902555218709398,
+          "possibly_truncated": false,
+          "prediction_preview": "Abramson & Kenney\n6\nfront of the cloud, as\n4. RESULTS\n(2)\n<math>S_{de,\\lambda}/S_{bg,\\lambda} = x + (1-x)e^{-\\tau_{\\lambda}}</math>\n4.1. Dust Cloud Identification and Measurement\nBoth galaxies have many small, discrete dust clouds beyond\nwhere <math>\\tau_{\\lambda}</math> is the extinction optical depth through the cloud\ntheir main dust lanes, and we seek to identify the clouds and\nmeasure their properties in a self-consistent way. Color im-\nat a given wavelength.\nCombining Equations 1 and 2 with"
+        },
+        "paddleocr_vl_1_6": {
+          "cer": 0.7324743058751342,
+          "wer": 0.8765323992994746,
+          "f1": 0.8431542461005199,
+          "plain_f1": 0.8703786191536748,
+          "possibly_truncated": false,
+          "prediction_preview": "### 4. RESULTS\n\n#### 4.1. Dust Cloud Identification and Measurement\n\nBoth galaxies have many small, discrete dust clouds beyond their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color images of NGC 4522 and NGC 4402 are shown in Figures 3 and 4 respectively, with insets showing the dust clouds. Although the unsharp masked images aided in the identification of some of the isolated dust clouds, our detection criteria are based on the V"
+        },
+        "glm_ocr": {
+          "cer": 0.7324743058751342,
+          "wer": 0.8572679509632224,
+          "f1": 0.8558875219683656,
+          "plain_f1": 0.8581405499781755,
+          "possibly_truncated": false,
+          "prediction_preview": "4.1. Dust Cloud Identification and Measurement\n\nBoth galaxies have many small, discrete dust clouds beyond their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color images of NGC 4522 and NGC 4402 are shown in Figures 3 and 4 respectively, with insets showing the dust clouds. Although the unsharpe masked images aided in the identification of some of the isolated dust clouds, our detection criteria are based on the V-band images, and th"
+        },
+        "deepseek_ocr_2": {
+          "cer": 2.452369995398067,
+          "wer": 2.9439579684763575,
+          "f1": 0.13013988978380672,
+          "plain_f1": 0.13013988978380672,
+          "possibly_truncated": true,
+          "prediction_preview": "4. RESULTS\n\n4.1. Dust Cloud Identification and Measurement\n\nBoth galaxies have many small, discrete dust clouds beyond their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color images of NGC 4522 and NGC 4402 are shown in Figures 3 and 4 respectively, with insets showing the dust clouds. Although the unsharp masked images aided in the identification of some of the isolated dust clouds, our detection criteria are based on the V-band ima"
+        },
+        "qwen2_5_vl_3b": {
+          "cer": 0.6608375517717441,
+          "wer": 0.8161120840630472,
+          "f1": 0.8855989232839838,
+          "plain_f1": 0.8815551537070525,
+          "possibly_truncated": false,
+          "prediction_preview": "Abramson & Kenney\n6\n4. RESULTS\n4.1. Dust Cloud Identification and Measurement\nBoth galaxies have many small, discrete dust clouds beyond their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color images of NGC 4522 and NGC 4402 are shown in Figures 3 and 4 respectively, with insets showing the dust clouds. Although the sharp masked images aided in the identification of some of the isolated dust clouds, our detection criteria are based o"
+        },
+        "qwen3_vl_4b": {
+          "cer": 0.6393618653167664,
+          "wer": 0.8064798598949212,
+          "f1": 0.8783355947535052,
+          "plain_f1": 0.8783355947535052,
+          "possibly_truncated": false,
+          "prediction_preview": "4. RESULTS\n4.1. Dust Cloud Identification and Measurement\nBoth galaxies have many similar, discrete dust clouds beyond their main dust lanes, and we seek to identify the clouds and measure their properties in a self-consistent way. Color images of NGC 4522 and NGC 4402 are shown in Figures 3 and 4 respectively, with insets showing the dust clouds. Although the unsharp masked images aided in the identification of some of the isolated dust clouds, our detection criteria are measured to the V-band "
+        }
+      }
+    }
+  ]
+}
