@@ -578,7 +578,7 @@ def generate_latex_tables(
                 if r["family"] == "OCR Model"
                 else ("OCR-VLM" if r["family"] == "Specialized OCR-VLM" else "Gen-VLM")
             )
-            delta_str = f"{r['plain_delta_f1']:+.3f}" if np.isfinite(r["plain_delta_f1"]) else "--"
+            delta_str = f"${r['plain_delta_f1']:+.3f}$" if np.isfinite(r["plain_delta_f1"]) else "--"
             params_tex = (
                 str(r["params_label"]).replace(" (CPU)", "$^{\\dagger}$").replace("~", "$\\sim$")
             )
