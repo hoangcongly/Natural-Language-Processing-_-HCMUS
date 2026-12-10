@@ -61,7 +61,10 @@ def _apply_pub_style() -> None:
 def _weights_gib(spec) -> float:
     """Approximate weight memory from parameter count and precision (FP32 = 4 B, BF16/FP16 = 2 B)."""
     prec = str(spec.default_precision).upper()
-    bytes_per_param = 4.0 if ("FP32" in prec and "16" not in prec) else 2.0
+    if "INT8" in prec:
+        bytes_per_param = 1.0
+    else:
+        bytes_per_param = 4.0 if ("FP32" in prec and "16" not in prec) else 2.0
     return round(spec.params_m * 1e6 * bytes_per_param / (2**30), 2)
 
 
@@ -80,6 +83,8 @@ def load_model_results(
         if not model_dir.exists():
             continue
         jsonl_path = model_dir / "per_image_results.jsonl"
+        if not jsonl_path.exists():
+            jsonl_path = model_dir / "per_image_results.jsonl.gz"
         csv_path = model_dir / "per_image_results.csv"
 
         if jsonl_path.exists():
@@ -532,6 +537,7 @@ def generate_latex_tables(
     overall: pd.DataFrame,
     dataset_stats: Optional[dict],
     generated_dir: Path,
+    dataset_stats_dir: Optional[Path] = None,
 ) -> None:
     """Write ready-to-\\input LaTeX tables for the 3-page A4 report."""
     generated_dir = Path(generated_dir)
@@ -552,14 +558,14 @@ def generate_latex_tables(
         lines = [
             r"\begin{table*}[t]",
             r"\centering",
-            r"\caption{Overall zero-shot evaluation on the full OPRB test set (9,000 pages: 6,000 \texttt{text}, 3,000 \texttt{nontext}). Raw metrics follow the exact reference notebook normalization; \texttt{Plain F1} applies identical Markdown/HTML stripping to all models. \textbf{Bold}: best, \underline{underline}: second-best.}",
+            r"\caption{Kết quả đánh giá zero-shot trên toàn bộ 9,000 trang kiểm thử OPRB (6,000 \texttt{text}, 3,000 \texttt{nontext}; 0 trang lỗi). Các cột CER--F1 chấm thô đúng theo notebook mẫu; \emph{Plain F1} dùng chung cho mọi mô hình một bộ lọc bỏ thẻ Markdown/HTML, \texttt{(cid:N)} và ký hiệu \texttt{\#\#LT\#\#} của GT (8,999 trang còn chữ); \emph{Text F1}, \emph{NonTxt F1} và $\Delta_{\text{occ}}=\text{F1}_{\text{text}}-\text{F1}_{\text{nontext}}$ tính theo Plain F1. \emph{Trễ} = thời gian xử lý trung bình 1 ảnh (\texttt{batch=1}, 300 trang, $^{\dagger}$CPU). \textbf{In đậm}: tốt nhất, \underline{gạch chân}: tốt thứ hai.}",
             r"\label{tab:main_results}",
             r"\scriptsize",
-            r"\setlength{\tabcolsep}{3.3pt}",
+            r"\setlength{\tabcolsep}{3.2pt}",
             r"\renewcommand{\arraystretch}{1.08}",
             r"\begin{tabular}{@{}l l r ccccc c ccc r@{}}",
             r"\toprule",
-            r"Model & Family & Params & CER$\downarrow$ & WER$\downarrow$ & Prec$\uparrow$ & Rec$\uparrow$ & F1$\uparrow$ & Plain F1$\uparrow$ & Text F1 & NonTxt F1 & $\Delta_{\text{occ}}$ & Lat (s)$\downarrow$ \\",
+            r"Mô hình & Nhóm & Tham số & CER$\downarrow$ & WER$\downarrow$ & Prec$\uparrow$ & Rec$\uparrow$ & F1$\uparrow$ & Plain F1$\uparrow$ & Text F1 & NonTxt F1 & $\Delta_{\text{occ}}$ & Trễ (s)$\downarrow$ \\",
             r"\midrule",
         ]
         prev_family = None
@@ -573,8 +579,11 @@ def generate_latex_tables(
                 else ("OCR-VLM" if r["family"] == "Specialized OCR-VLM" else "Gen-VLM")
             )
             delta_str = f"{r['plain_delta_f1']:+.3f}" if np.isfinite(r["plain_delta_f1"]) else "--"
+            params_tex = (
+                str(r["params_label"]).replace(" (CPU)", "$^{\\dagger}$").replace("~", "$\\sim$")
+            )
             row_tex = (
-                f"{r['short_name']} & {fam_short} & {r['params_label']} & "
+                f"{r['short_name']} & {fam_short} & {params_tex} & "
                 f"{_fmt_ranked(r['cer'], b_cer, s_cer)} & "
                 f"{_fmt_ranked(r['wer'], b_wer, s_wer)} & "
                 f"{_fmt_ranked(r['precision'], b_p, s_p)} & "
@@ -607,25 +616,47 @@ def generate_latex_tables(
         n_types = len(dataset_stats.get("occlusion_type_counts", {})) or 6
         dens_counts = dataset_stats.get("occlusion_density_counts", {})
         dens_levels = [d for d in DENSITY_LABEL_ORDER if d in dens_counts]
-        dens_str = ", ".join(d.replace("%", "\\%") for d in dens_levels)
+        dens_hdr = " / ".join(d.replace("%", "") for d in dens_levels)
+        dens_vals = " / ".join(f"{int(dens_counts[d]):,}" for d in dens_levels)
         n_no_dens = int(sum(v for k, v in dens_counts.items() if k not in dens_levels))
+        # Real-word statistics (without the ##LTLine##/##LTFigure## placeholders) when available
+        content_csv = Path(dataset_stats_dir or ".") / "dataset_content_by_category.csv"
+        words_row = (
+            f"Số từ GT/trang: TB $\\pm$ ĐLC (trung vị) & {tok.get('mean', 0):,.0f} $\\pm$ "
+            f"{tok.get('std', 0):,.0f} ({tok.get('median', 0):.0f}) \\\\"
+        )
+        lt_row = None
+        if content_csv.exists():
+            cc = pd.read_csv(content_csv).set_index("category")
+            if "all" in cc.index and "mean_text_words" in cc.columns:
+                a_ = cc.loc["all"]
+                words_row = (
+                    f"Số từ thật/trang: TB $\\pm$ ĐLC (trung vị) & {a_['mean_text_words']:,.0f} $\\pm$ "
+                    f"{a_['std_text_words']:,.0f} ({a_['median_text_words']:.0f}) \\\\"
+                )
+                lt_row = (
+                    "Ký hiệu \\texttt{\\#\\#LT\\#\\#} trong GT (\\texttt{text} / \\texttt{nontext}) & "
+                    f"{cc.loc['text', 'pct_tokens_lt_placeholder']:.1f}\\% / "
+                    f"{cc.loc['nontext', 'pct_tokens_lt_placeholder']:.1f}\\% số token \\\\"
+                )
         ds_lines = [
-            r"\begin{table}[t]",
+            r"\begin{table}[!h]",
             r"\centering",
-            r"\caption{Summary statistics of the OPRB test set (9,000 pages).}",
+            r"\caption{Thống kê tập kiểm thử OPRB (9,000 trang).}",
             r"\label{tab:dataset_stats}",
             r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}",
+            r"\setlength{\tabcolsep}{3.6pt}",
             r"\begin{tabular}{@{}lr@{}}",
             r"\toprule",
-            r"Property & Value \\",
+            r"Thuộc tính & Giá trị \\",
             r"\midrule",
-            f"Total test pages (text / non-text) & {dataset_stats.get('total_pages', 9000):,} ({cat_counts.get('text', 6000):,} / {cat_counts.get('nontext', 3000):,}) \\\\",
-            f"Occlusion types (3 optical groups) & {n_types} (See-Through, Dark, Light) \\\\",
-            f"Occlusion density levels & {len(dens_levels)} ({dens_str}); {n_no_dens:,} pages unlabeled \\\\",
-            f"GT tokens / page (mean $\\pm$ std) & {tok.get('mean', 0):.1f} $\\pm$ {tok.get('std', 0):.1f} (med. {tok.get('median', 0):.0f}) \\\\",
-            f"Pages containing equations / tables & {eq_pct:.1f}\\% / {tb_pct:.1f}\\% \\\\",
-            f"Median image resolution (W $\\times$ H) & {img.get('width_median', 0)} $\\times$ {img.get('height_median', 0)} px \\\\",
+            f"Tổng số trang (\\texttt{{text}} / \\texttt{{nontext}}) & {dataset_stats.get('total_pages', 9000):,} ({cat_counts.get('text', 6000):,} / {cat_counts.get('nontext', 3000):,}) \\\\",
+            f"Loại che khuất (3 nhóm) & {n_types} (Xuyên thấu, Tối đục, Sáng đục) \\\\",
+            f"Mật độ ({dens_hdr}\\% / không nhãn) & {dens_vals} / {n_no_dens:,} \\\\",
+            words_row,
+            *([lt_row] if lt_row else []),
+            f"Trang có công thức / bảng & {eq_pct:.1f}\\% / {tb_pct:.1f}\\% \\\\",
+            f"Kích thước ảnh trung vị (rộng $\\times$ cao) & {img.get('width_median', 0)} $\\times$ {img.get('height_median', 0)} px \\\\",
             r"\bottomrule",
             r"\end{tabular}",
             r"\end{table}",
@@ -886,10 +917,13 @@ def run_full_analysis(
     for name, df in tables.items():
         df.to_csv(analysis_dir / f"master_{name}.csv", index=False)
 
+    # English diagnostic plots stay under results/analysis; the report's Vietnamese figures are
+    # drawn by report_figures.make_report_figures (below) so they are never overwritten here.
+    diag_dir = analysis_dir / "figures"
     plot_robustness_combined(
-        tables["by_type"], tables["by_density"], fig_dir / "fig_robustness_combined.pdf", metric="plain_f1"
+        tables["by_type"], tables["by_density"], diag_dir / "fig_robustness_combined_en.pdf", metric="plain_f1"
     )
-    plot_pareto_efficiency(tables["overall"], fig_dir / "fig_pareto_efficiency.pdf", metric="plain_f1")
+    plot_pareto_efficiency(tables["overall"], diag_dir / "fig_pareto_efficiency_en.pdf", metric="plain_f1")
     plot_reading_order_and_markup_diagnostic(
         tables["overall"], analysis_dir / "fig_reading_order_markup_diag.pdf"
     )
@@ -897,7 +931,14 @@ def run_full_analysis(
     dataset_stats = None
     if dataset_stats_path and Path(dataset_stats_path).exists():
         dataset_stats = json.loads(Path(dataset_stats_path).read_text(encoding="utf-8"))
-    generate_latex_tables(tables["overall"], dataset_stats, gen_dir)
+    generate_latex_tables(
+        tables["overall"], dataset_stats, gen_dir,
+        dataset_stats_dir=Path(dataset_stats_path).parent if dataset_stats_path else None,
+    )
+    if dataset_stats_path:
+        from .report_figures import make_report_figures
+
+        make_report_figures(analysis_dir, Path(dataset_stats_path).parent, fig_dir)
     mine_qualitative_candidates(dfs, analysis_dir)
     try:
         facts_path = write_report_facts(tables, analysis_dir)

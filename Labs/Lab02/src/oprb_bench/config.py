@@ -73,9 +73,11 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         family="OCR Model",
         paradigm="Classical LSTM OCR",
         hf_or_pkg_id="tesseract-ocr-5 (eng)",
-        params_m=15.0,
-        params_label="~15M (CPU)",
-        default_precision="FP32 (CPU)",
+        # Debian tesseract-ocr-eng 1:4.1.0 ships tessdata_fast eng.traineddata (4,113,088 B):
+        # integer LSTM [1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx192 O1c111] ~0.39M weights.
+        params_m=0.4,
+        params_label="~0.4M (CPU)",
+        default_precision="INT8 (CPU)",
         default_max_tokens=0,
         default_max_image_pixels=0,
         default_prompt="",
@@ -84,13 +86,16 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
     ),
     "ppocr_v5": ModelSpec(
         key="ppocr_v5",
-        display_name="PaddleOCR (PP-OCRv5)",
-        short_name="PP-OCRv5",
+        display_name="PaddleOCR (PP-OCRv6 medium)",
+        short_name="PP-OCRv6",
         family="OCR Model",
         paradigm="2-Stage Modular OCR",
-        hf_or_pkg_id="paddleocr (PP-OCRv5)",
-        params_m=45.0,
-        params_label="~45M",
+        # Key kept as "ppocr_v5" for result paths. paddleocr>=3.7 with lang="en" and no
+        # ocr_version loads PP-OCRv6_medium_det (15.5M) + PP-OCRv6_medium_rec (19M); the full
+        # run used paddleocr 3.8.0, so the evaluated model is PP-OCRv6 medium (34.5M params).
+        hf_or_pkg_id="paddleocr==3.8.0 (PP-OCRv6_medium_det + PP-OCRv6_medium_rec)",
+        params_m=34.5,
+        params_label="34.5M",
         default_precision="FP32",
         default_max_tokens=0,
         default_max_image_pixels=0,
@@ -105,8 +110,10 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         family="OCR Model",
         paradigm="Transformer OCR + Layout",
         hf_or_pkg_id="surya-ocr==0.17.1",
-        params_m=650.0,
-        params_label="~650M",
+        # surya 0.17.1 checkpoints: text_recognition/2025_09_23 (719.4M, BF16) +
+        # text_detection/2025_05_07 (38.4M), counted from the safetensors headers.
+        params_m=758.0,
+        params_label="~760M",
         default_precision="BF16",
         default_max_tokens=0,
         default_max_image_pixels=0,

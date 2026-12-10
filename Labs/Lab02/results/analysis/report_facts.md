@@ -6,24 +6,24 @@ Raw = strict reference-notebook metrics; plain_* = identical markup stripping fo
 
 | short_name | family | params_label | n_ok | error_pct | trunc_pct | cer | wer | precision | recall | f1 | plain_cer | plain_wer | plain_f1 | latency_sec | eval_latency_sec | weights_gib_est | peak_vram_gib |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| PP-OCRv5 | OCR Model | ~45M | 9000 | 0.000 | 0.000 | 0.316 | 0.415 | 0.862 | 0.716 | 0.770 | 0.301 | 0.414 | 0.775 | 0.677 | 0.681 | 0.170 | 4.077 |
-| Qwen3-VL-4B | General VLM | 4.0B | 9000 | 0.000 | 8.222 | 0.423 | 0.540 | 0.814 | 0.675 | 0.723 | 0.415 | 0.541 | 0.729 | 7.071 | 0.864 | 7.450 | -- |
-| Surya-OCR | OCR Model | ~650M | 9000 | 0.000 | 0.000 | 0.536 | 0.473 | 0.772 | 0.660 | 0.700 | 0.487 | 0.509 | 0.722 | 1.903 | 0.997 | 1.210 | 4.099 |
-| GLM-OCR | Specialized OCR-VLM | 0.9B | 9000 | 0.000 | 2.489 | 0.509 | 0.561 | 0.763 | 0.622 | 0.670 | 0.503 | 0.554 | 0.701 | 1.802 | 0.317 | 1.680 | -- |
-| PaddleOCR-VL-1.6 | Specialized OCR-VLM | 0.9B (+Layout) | 9000 | 0.000 | 0.000 | 0.688 | 0.605 | 0.730 | 0.615 | 0.653 | 0.524 | 0.531 | 0.700 | 1.204 | 1.228 | 1.680 | -- |
-| Qwen2.5-VL-3B | General VLM | 3.0B | 9000 | 0.000 | 6.578 | 0.488 | 0.586 | 0.807 | 0.613 | 0.676 | 0.488 | 0.582 | 0.686 | 5.632 | 0.665 | 5.590 | -- |
-| DeepSeek-OCR-2 | Specialized OCR-VLM | 3.0B (MoE) | 9000 | 0.000 | 12.400 | 1.372 | 1.250 | 0.648 | 0.601 | 0.607 | 1.151 | 1.214 | 0.642 | 2.639 | 0.884 | 5.590 | -- |
-| Tesseract-5 | OCR Model | ~15M (CPU) | 9000 | 0.000 | 0.000 | 0.492 | 0.653 | 0.648 | 0.445 | 0.511 | 0.506 | 0.672 | 0.500 | 1.465 | 11.870 | 0.060 | -- |
+| PP-OCRv6 | OCR Model | 34.5M | 9000 | 0.000 | 0.000 | 0.316 | 0.415 | 0.862 | 0.716 | 0.770 | 0.347 | 0.419 | 0.814 | 0.677 | 0.681 | 0.130 | 4.077 |
+| Qwen3-VL-4B | General VLM | 4.0B | 9000 | 0.000 | 8.222 | 0.423 | 0.540 | 0.814 | 0.675 | 0.723 | 0.934 | 0.704 | 0.766 | 7.071 | 0.864 | 7.450 | -- |
+| Surya-OCR | OCR Model | ~760M | 9000 | 0.000 | 0.000 | 0.536 | 0.473 | 0.772 | 0.660 | 0.700 | 0.685 | 0.500 | 0.763 | 1.903 | 0.997 | 1.410 | 4.099 |
+| PaddleOCR-VL-1.6 | Specialized OCR-VLM | 0.9B (+Layout) | 9000 | 0.000 | 0.000 | 0.688 | 0.605 | 0.730 | 0.615 | 0.653 | 0.489 | 0.496 | 0.743 | 1.204 | 1.228 | 1.680 | -- |
+| GLM-OCR | Specialized OCR-VLM | 0.9B | 9000 | 0.000 | 2.489 | 0.509 | 0.561 | 0.763 | 0.622 | 0.670 | 0.900 | 0.634 | 0.736 | 1.802 | 0.317 | 1.680 | -- |
+| Qwen2.5-VL-3B | General VLM | 3.0B | 9000 | 0.000 | 6.578 | 0.488 | 0.586 | 0.807 | 0.613 | 0.676 | 0.729 | 0.586 | 0.720 | 5.632 | 0.665 | 5.590 | -- |
+| DeepSeek-OCR-2 | Specialized OCR-VLM | 3.0B (MoE) | 9000 | 0.000 | 12.400 | 1.372 | 1.250 | 0.648 | 0.601 | 0.607 | 1.884 | 1.492 | 0.670 | 2.639 | 0.884 | 5.590 | -- |
+| Tesseract-5 | OCR Model | ~0.4M (CPU) | 9000 | 0.000 | 0.000 | 0.492 | 0.653 | 0.648 | 0.445 | 0.511 | 0.436 | 0.635 | 0.539 | 1.465 | 11.870 | 0.000 | -- |
 
 ## 2. Best model per metric
 
-- **cer** (lower is better): PP-OCRv5 = 0.3162
-- **wer** (lower is better): PP-OCRv5 = 0.4153
-- **f1** (higher is better): PP-OCRv5 = 0.7699
-- **plain_cer** (lower is better): PP-OCRv5 = 0.3013
-- **plain_wer** (lower is better): PP-OCRv5 = 0.4143
-- **plain_f1** (higher is better): PP-OCRv5 = 0.7753
-- **latency_sec** (lower is better): PP-OCRv5 = 0.6768
+- **cer** (lower is better): PP-OCRv6 = 0.3162
+- **wer** (lower is better): PP-OCRv6 = 0.4153
+- **f1** (higher is better): PP-OCRv6 = 0.7699
+- **plain_cer** (lower is better): PP-OCRv6 = 0.3473
+- **plain_wer** (lower is better): PP-OCRv6 = 0.4186
+- **plain_f1** (higher is better): PP-OCRv6 = 0.8135
+- **latency_sec** (lower is better): PP-OCRv6 = 0.6768
 
 ## 3. Text-region vs non-text-region occlusion
 
@@ -31,14 +31,14 @@ delta = text - nontext (a negative F1 delta means text-region occlusion hurts mo
 
 | short_name | text_cer | nontext_cer | delta_cer | plain_text_f1 | plain_nontext_f1 | plain_delta_f1 |
 |---|---|---|---|---|---|---|
-| PaddleOCR-VL-1.6 | 0.631 | 0.800 | -0.168 | 0.709 | 0.680 | 0.029 |
-| Surya-OCR | 0.496 | 0.615 | -0.119 | 0.734 | 0.696 | 0.038 |
-| Tesseract-5 | 0.434 | 0.608 | -0.174 | 0.518 | 0.466 | 0.052 |
-| GLM-OCR | 0.460 | 0.605 | -0.145 | 0.721 | 0.662 | 0.059 |
-| Qwen3-VL-4B | 0.347 | 0.576 | -0.229 | 0.750 | 0.686 | 0.063 |
-| PP-OCRv5 | 0.243 | 0.462 | -0.218 | 0.796 | 0.733 | 0.063 |
-| Qwen2.5-VL-3B | 0.413 | 0.639 | -0.225 | 0.711 | 0.636 | 0.075 |
-| DeepSeek-OCR-2 | 1.325 | 1.466 | -0.142 | 0.683 | 0.560 | 0.123 |
+| PaddleOCR-VL-1.6 | 0.631 | 0.800 | -0.168 | 0.725 | 0.777 | -0.052 |
+| Surya-OCR | 0.496 | 0.615 | -0.119 | 0.750 | 0.790 | -0.040 |
+| PP-OCRv6 | 0.243 | 0.462 | -0.218 | 0.806 | 0.829 | -0.023 |
+| GLM-OCR | 0.460 | 0.605 | -0.145 | 0.729 | 0.750 | -0.021 |
+| Qwen3-VL-4B | 0.347 | 0.576 | -0.229 | 0.759 | 0.779 | -0.020 |
+| Qwen2.5-VL-3B | 0.413 | 0.639 | -0.225 | 0.720 | 0.722 | -0.002 |
+| Tesseract-5 | 0.434 | 0.608 | -0.174 | 0.541 | 0.534 | 0.008 |
+| DeepSeek-OCR-2 | 1.325 | 1.466 | -0.142 | 0.691 | 0.627 | 0.064 |
 
 ## 4. Markup penalty and reading-order gap
 
@@ -46,56 +46,56 @@ markup_penalty_f1 = Plain F1 - Raw F1; order_gap = Plain F1 (order-free) - (1 - 
 
 | short_name | f1 | plain_f1 | markup_penalty_f1 | cer | plain_cer | one_minus_plain_wer | order_gap |
 |---|---|---|---|---|---|---|---|
-| Tesseract-5 | 0.511 | 0.500 | -0.011 | 0.492 | 0.506 | 0.328 | 0.172 |
-| PP-OCRv5 | 0.770 | 0.775 | 0.005 | 0.316 | 0.301 | 0.586 | 0.190 |
-| Surya-OCR | 0.700 | 0.722 | 0.021 | 0.536 | 0.487 | 0.491 | 0.230 |
-| PaddleOCR-VL-1.6 | 0.653 | 0.700 | 0.046 | 0.688 | 0.524 | 0.469 | 0.231 |
-| GLM-OCR | 0.670 | 0.701 | 0.032 | 0.509 | 0.503 | 0.446 | 0.255 |
-| DeepSeek-OCR-2 | 0.607 | 0.642 | 0.035 | 1.372 | 1.151 | -0.214 | 0.856 |
-| Qwen2.5-VL-3B | 0.676 | 0.686 | 0.010 | 0.488 | 0.488 | 0.418 | 0.268 |
-| Qwen3-VL-4B | 0.723 | 0.729 | 0.005 | 0.423 | 0.415 | 0.459 | 0.270 |
+| Tesseract-5 | 0.511 | 0.539 | 0.027 | 0.492 | 0.436 | 0.365 | 0.174 |
+| PP-OCRv6 | 0.770 | 0.814 | 0.044 | 0.316 | 0.347 | 0.581 | 0.232 |
+| Surya-OCR | 0.700 | 0.763 | 0.063 | 0.536 | 0.685 | 0.500 | 0.263 |
+| PaddleOCR-VL-1.6 | 0.653 | 0.743 | 0.089 | 0.688 | 0.489 | 0.504 | 0.238 |
+| GLM-OCR | 0.670 | 0.736 | 0.067 | 0.509 | 0.900 | 0.366 | 0.370 |
+| DeepSeek-OCR-2 | 0.607 | 0.670 | 0.063 | 1.372 | 1.884 | -0.492 | 1.161 |
+| Qwen2.5-VL-3B | 0.676 | 0.720 | 0.044 | 0.488 | 0.729 | 0.414 | 0.306 |
+| Qwen3-VL-4B | 0.723 | 0.766 | 0.043 | 0.423 | 0.934 | 0.296 | 0.470 |
 
 ## 5. Text-region Plain F1 by optical occlusion group
 
 | short_name | Dark Opaque | Light Opaque | See-Through |
 |---|---|---|---|
-| DeepSeek-OCR-2 | 0.694 | 0.676 | 0.679 |
-| GLM-OCR | 0.727 | 0.718 | 0.718 |
-| PP-OCRv5 | 0.803 | 0.800 | 0.786 |
-| PaddleOCR-VL-1.6 | 0.714 | 0.706 | 0.708 |
-| Qwen2.5-VL-3B | 0.714 | 0.708 | 0.711 |
-| Qwen3-VL-4B | 0.749 | 0.750 | 0.749 |
-| Surya-OCR | 0.738 | 0.732 | 0.733 |
-| Tesseract-5 | 0.534 | 0.517 | 0.502 |
+| DeepSeek-OCR-2 | 0.702 | 0.684 | 0.687 |
+| GLM-OCR | 0.736 | 0.727 | 0.725 |
+| PP-OCRv6 | 0.813 | 0.810 | 0.795 |
+| PaddleOCR-VL-1.6 | 0.732 | 0.723 | 0.721 |
+| Qwen2.5-VL-3B | 0.722 | 0.717 | 0.720 |
+| Qwen3-VL-4B | 0.759 | 0.760 | 0.757 |
+| Surya-OCR | 0.753 | 0.749 | 0.747 |
+| Tesseract-5 | 0.558 | 0.543 | 0.524 |
 
 ## 6. Text-region Plain F1 by occlusion type
 
 | short_name | Through_Stamp | Through_Dust | Black_Ink | Sim | White_Whitener | White_Burnt |
 |---|---|---|---|---|---|---|
-| DeepSeek-OCR-2 | 0.653 | 0.705 | 0.688 | 0.700 | 0.676 | 0.676 |
-| GLM-OCR | 0.708 | 0.727 | 0.723 | 0.731 | 0.717 | 0.719 |
-| PP-OCRv5 | 0.778 | 0.795 | 0.800 | 0.807 | 0.798 | 0.802 |
-| PaddleOCR-VL-1.6 | 0.696 | 0.720 | 0.703 | 0.726 | 0.707 | 0.705 |
-| Qwen2.5-VL-3B | 0.707 | 0.716 | 0.722 | 0.706 | 0.706 | 0.711 |
-| Qwen3-VL-4B | 0.744 | 0.754 | 0.750 | 0.749 | 0.751 | 0.750 |
-| Surya-OCR | 0.724 | 0.742 | 0.732 | 0.744 | 0.729 | 0.734 |
-| Tesseract-5 | 0.496 | 0.507 | 0.533 | 0.535 | 0.511 | 0.523 |
+| DeepSeek-OCR-2 | 0.661 | 0.713 | 0.695 | 0.709 | 0.683 | 0.685 |
+| GLM-OCR | 0.716 | 0.735 | 0.731 | 0.741 | 0.725 | 0.728 |
+| PP-OCRv6 | 0.787 | 0.804 | 0.808 | 0.817 | 0.808 | 0.812 |
+| PaddleOCR-VL-1.6 | 0.713 | 0.729 | 0.725 | 0.738 | 0.722 | 0.725 |
+| Qwen2.5-VL-3B | 0.716 | 0.723 | 0.730 | 0.715 | 0.714 | 0.720 |
+| Qwen3-VL-4B | 0.753 | 0.762 | 0.758 | 0.760 | 0.761 | 0.759 |
+| Surya-OCR | 0.739 | 0.756 | 0.747 | 0.759 | 0.748 | 0.750 |
+| Tesseract-5 | 0.517 | 0.530 | 0.557 | 0.559 | 0.540 | 0.546 |
 
 ## 7. Text-region Plain F1 by occlusion density
 
 | short_name | 0.5% | 1.0% | 2.0% | slope_first_to_last |
 |---|---|---|---|---|
-| DeepSeek-OCR-2 | 0.707 | 0.702 | 0.651 | -0.056 |
-| GLM-OCR | 0.729 | 0.730 | 0.706 | -0.024 |
-| PP-OCRv5 | 0.806 | 0.807 | 0.783 | -0.024 |
-| PaddleOCR-VL-1.6 | 0.719 | 0.716 | 0.691 | -0.028 |
-| Qwen2.5-VL-3B | 0.716 | 0.724 | 0.701 | -0.015 |
-| Qwen3-VL-4B | 0.761 | 0.761 | 0.732 | -0.029 |
-| Surya-OCR | 0.739 | 0.744 | 0.720 | -0.019 |
-| Tesseract-5 | 0.528 | 0.526 | 0.502 | -0.026 |
+| DeepSeek-OCR-2 | 0.715 | 0.709 | 0.660 | -0.056 |
+| GLM-OCR | 0.737 | 0.737 | 0.715 | -0.023 |
+| PP-OCRv6 | 0.815 | 0.816 | 0.793 | -0.021 |
+| PaddleOCR-VL-1.6 | 0.734 | 0.732 | 0.710 | -0.023 |
+| Qwen2.5-VL-3B | 0.724 | 0.731 | 0.710 | -0.014 |
+| Qwen3-VL-4B | 0.770 | 0.770 | 0.741 | -0.029 |
+| Surya-OCR | 0.757 | 0.757 | 0.736 | -0.021 |
+| Tesseract-5 | 0.554 | 0.548 | 0.529 | -0.025 |
 
 ## 8. Accuracy-latency Pareto frontier (Plain F1 vs batch=1 latency)
 
-Non-dominated models, fastest first: PP-OCRv5 (0.68s, F1=0.775)
+Non-dominated models, fastest first: PP-OCRv6 (0.68s, F1=0.814)
 
 Peak VRAM is NaN for vLLM backends (fixed KV-cache pre-allocation); use weights_gib_est instead.

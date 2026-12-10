@@ -56,11 +56,11 @@
     "mean_token_precision": 0.8065168010149887,
     "mean_token_recall": 0.6133133520199737,
     "mean_token_f1": 0.6761921971951891,
-    "mean_plain_cer": 0.48772312783939803,
-    "mean_plain_wer": 0.5821629217284301,
-    "mean_plain_token_precision": 0.8126214810106681,
-    "mean_plain_token_recall": 0.6259478652051113,
-    "mean_plain_token_f1": 0.6862502771935697,
+    "mean_plain_cer": 0.7287766285900381,
+    "mean_plain_wer": 0.5855167344177429,
+    "mean_plain_token_precision": 0.8168413459511219,
+    "mean_plain_token_recall": 0.6667659945624163,
+    "mean_plain_token_f1": 0.7204607547905536,
     "mean_latency_sec": 0.6652612072163259,
     "median_cer": 0.4435805783787281,
     "median_wer": 0.5112141555305384,
@@ -76,5 +76,6 @@
   "torch_version": "2.14.0+cu132",
   "gpu_total_vram_gib": 94.97,
   "load_in_4bit": false,
-  "precision": "BF16"
+  "precision": "BF16",
+  "plain_track_rescored_utc": "2026-12-10T11:12:06.070122+00:00"
 }

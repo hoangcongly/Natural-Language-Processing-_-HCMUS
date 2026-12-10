@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import shutil
@@ -13,11 +14,13 @@ import pandas as pd
 
 
 def load_jsonl(path: Path) -> List[dict]:
-    """Load records from a JSONL file, skipping any trailing partial line."""
+    """Load records from a JSONL (or gzip-compressed .jsonl.gz) file, skipping any trailing partial line."""
+    path = Path(path)
     if not path.exists():
         return []
     records: List[dict] = []
-    with path.open("r", encoding="utf-8") as f:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
         for line_no, line in enumerate(f, start=1):
             line = line.strip()
             if not line:

@@ -56,11 +56,11 @@
     "mean_token_precision": 0.7628310327577371,
     "mean_token_recall": 0.6217352526446331,
     "mean_token_f1": 0.669693493594608,
-    "mean_plain_cer": 0.5032203849019669,
-    "mean_plain_wer": 0.5537948819268123,
-    "mean_plain_token_precision": 0.7879886244141312,
-    "mean_plain_token_recall": 0.6587205220399206,
-    "mean_plain_token_f1": 0.7014186254489194,
+    "mean_plain_cer": 0.8998194559091593,
+    "mean_plain_wer": 0.6336377215942308,
+    "mean_plain_token_precision": 0.7916184472429285,
+    "mean_plain_token_recall": 0.7014593734831228,
+    "mean_plain_token_f1": 0.7363814748885351,
     "mean_latency_sec": 0.317039430542332,
     "median_cer": 0.49460732523331574,
     "median_wer": 0.5307311500380807,
@@ -74,5 +74,6 @@
   "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "cuda_version": "13.2",
   "torch_version": "2.14.0+cu132",
-  "gpu_total_vram_gib": 94.97
+  "gpu_total_vram_gib": 94.97,
+  "plain_track_rescored_utc": "2026-12-10T11:11:40.855623+00:00"
 }

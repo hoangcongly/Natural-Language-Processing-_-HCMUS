@@ -39,6 +39,13 @@ def test_metrics_match_instructor_notebook() -> None:
     assert abs(dual["plain_token_f1"] - 1.0) < 1e-9
     assert strip_markup("<|ref|>text<|/ref|><|det|>[[1,2,3,4]]<|/det|>Hello **world**") == "Hello world"
     assert strip_markup("MEASURES 13 (cid:18) (cid:19) It turns") == "MEASURES 13 It turns"
+    # Regression: math "<" ... ">" in plain text must survive (the old "<[^>]+>" pattern
+    # deleted everything between them); only real HTML/MathML tags are stripped.
+    assert strip_markup("an expansion of (R,<) is tame iff a > b") == "an expansion of (R,<) is tame iff a > b"
+    assert strip_markup("x<p and q>y") == "x<p and q>y"
+    assert strip_markup("game. 32 ##LTLine## ##LTLine## ##LTFigure## Fig. 1") == "game. 32 Fig. 1"
+    assert strip_markup('<td colspan="2">A</td><br/>H<sub>2</sub>O <math>x</math>') == "A H 2 O x"
+    assert strip_markup('<div style="text-align: center;"><img src="a.jpg" alt="Image" /></div>cap') == "cap"
 
 
 def test_dataset_and_analysis_pipeline() -> None:
@@ -162,7 +169,8 @@ def test_dataset_and_analysis_pipeline() -> None:
         assert (report_dir / "generated" / "table_main.tex").exists()
         assert (report_dir / "generated" / "table_dataset.tex").exists()
         assert (report_dir / "figures" / "fig_robustness_combined.pdf").exists()
-        assert (report_dir / "figures" / "fig_pareto_efficiency.pdf").exists()
+        assert (report_dir / "figures" / "fig_pareto.pdf").exists()
+        assert (analysis_dir / "figures" / "fig_pareto_efficiency_en.pdf").exists()
         assert (analysis_dir / "qualitative_candidates.json").exists()
         facts = (analysis_dir / "report_facts.md").read_text(encoding="utf-8")
         assert "Overall ranking" in facts and "Pareto frontier" in facts

@@ -1,19 +1,20 @@
-\begin{table}[t]
+\begin{table}[!h]
 \centering
-\caption{Summary statistics of the OPRB test set (9,000 pages).}
+\caption{Thống kê tập kiểm thử OPRB (9,000 trang).}
 \label{tab:dataset_stats}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}lr@{}}
 \toprule
-Property & Value \\
+Thuộc tính & Giá trị \\
 \midrule
-Test pages (text / non-text) & 9,000 (6,000 / 3,000) \\
-Occlusion types (optical groups) & 6 (3) \\
-Density levels & 0.5 / 1.0 / 2.0\% (+2,852 n/a) \\
-GT tokens/page: mean $\pm$ std (med.) & 666 $\pm$ 2,251 (524) \\
-Pages with equations / tables & 38.4\% / 4.9\% \\
-Median image size (W $\times$ H) & 791 $\times$ 1031 px \\
+Tổng số trang (\texttt{text} / \texttt{nontext}) & 9,000 (6,000 / 3,000) \\
+Loại che khuất (3 nhóm) & 6 (Xuyên thấu, Tối đục, Sáng đục) \\
+Mật độ (0.5 / 1.0 / 2.0\% / không nhãn) & 1,961 / 2,117 / 2,070 / 2,852 \\
+Số từ thật/trang: TB $\pm$ ĐLC (trung vị) & 525 $\pm$ 243 (497) \\
+Ký hiệu \texttt{\#\#LT\#\#} trong GT (\texttt{text} / \texttt{nontext}) & 1.5\% / 45.0\% số token \\
+Trang có công thức / bảng & 38.4\% / 4.9\% \\
+Kích thước ảnh trung vị (rộng $\times$ cao) & 791 $\times$ 1031 px \\
 \bottomrule
 \end{tabular}
 \end{table}

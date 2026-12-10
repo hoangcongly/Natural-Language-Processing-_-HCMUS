@@ -1,4 +1,4 @@
-"""Model 2: PaddleOCR (PP-OCRv5) 2-stage lightweight modular OCR pipeline."""
+"""Model 2: PaddleOCR (PP-OCRv6 medium) 2-stage lightweight modular OCR pipeline."""
 
 from __future__ import annotations
 
@@ -44,14 +44,19 @@ def _extract_paddle_texts(result: Any) -> str:
 
 
 class PaddleOCRv5Runner(BaseModelRunner):
-    """PaddleOCR PP-OCRv5 runner using PaddleOCR 3.x `predict()` API."""
+    """PaddleOCR PP-OCRv6 medium runner using PaddleOCR 3.x `predict()` API.
+
+    The model names are pinned to what paddleocr 3.8.0 loads by default for lang="en"
+    (the models used for the reported results), so a rerun with a newer paddleocr
+    does not silently switch models.
+    """
 
     def __init__(
         self,
         lang: str = "en",
         device: Optional[str] = None,
-        text_detection_model_name: Optional[str] = None,
-        text_recognition_model_name: Optional[str] = None,
+        text_detection_model_name: Optional[str] = "PP-OCRv6_medium_det",
+        text_recognition_model_name: Optional[str] = "PP-OCRv6_medium_rec",
         **kwargs,
     ) -> None:
         super().__init__(spec=get_model_spec("ppocr_v5"), backend="paddleocr-3.x", **kwargs)
@@ -85,7 +90,7 @@ class PaddleOCRv5Runner(BaseModelRunner):
             self.ocr = PaddleOCR(use_angle_cls=False, lang=self.lang, show_log=False)
             self._use_predict_api = False
             self.backend = "paddleocr-2.x"
-        print(f"[PP-OCRv5] Loaded PaddleOCR (backend={self.backend}, lang={self.lang})")
+        print(f"[PP-OCRv6] Loaded PaddleOCR (backend={self.backend}, lang={self.lang})")
 
     def predict_one(self, image_path: str) -> PredictionOutput:
         t0 = time.perf_counter()

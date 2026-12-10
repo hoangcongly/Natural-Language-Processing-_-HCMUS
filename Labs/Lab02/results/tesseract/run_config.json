@@ -56,11 +56,11 @@
     "mean_token_precision": 0.6476621374498848,
     "mean_token_recall": 0.44536172089078785,
     "mean_token_f1": 0.5114761583965203,
-    "mean_plain_cer": 0.5055588136717799,
-    "mean_plain_wer": 0.671933608330642,
-    "mean_plain_token_precision": 0.6465056996600815,
-    "mean_plain_token_recall": 0.4350251850163846,
-    "mean_plain_token_f1": 0.5003550658159172,
+    "mean_plain_cer": 0.435979733575097,
+    "mean_plain_wer": 0.6349780144326247,
+    "mean_plain_token_precision": 0.6507498028055587,
+    "mean_plain_token_recall": 0.4783332645829792,
+    "mean_plain_token_f1": 0.5389633685853472,
     "mean_latency_sec": 11.870175947160218,
     "median_cer": 0.5083197726463473,
     "median_wer": 0.6958565064411781,
@@ -79,5 +79,6 @@
   "lang": "eng",
   "oem": 1,
   "psm": 3,
-  "num_workers": 19
+  "num_workers": 19,
+  "plain_track_rescored_utc": "2026-12-10T11:11:02.322492+00:00"
 }

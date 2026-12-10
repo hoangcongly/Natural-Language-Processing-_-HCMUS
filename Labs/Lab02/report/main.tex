@@ -1,49 +1,55 @@
 % =============================================================================
-%  HCMUS NLP Lab 02 — Short Evaluation Report (< 4 A4 pages -> target: 3 pages)
-%  Evaluating Lightweight Vision-Language and OCR Models on Occluded Documents
+%  HCMUS NLP Lab 02 — Báo cáo cá nhân (< 4 trang A4 -> 3 trang)
+%  Đánh giá các mô hình VLM nhẹ và OCR trên ảnh tài liệu bị che khuất
+%  Biên dịch: make  (xelatex main && bibtex main && xelatex main && xelatex main)
+%  Bảng trong generated/ và hình trong figures/ sinh bằng scripts/analyze_results.py
 % =============================================================================
 \documentclass[10pt, a4paper, twocolumn]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[a4paper, top=1.35cm, bottom=1.4cm, left=1.35cm, right=1.35cm, columnsep=0.55cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}[Scale=0.86]
+\usepackage[a4paper, top=1.22cm, bottom=1.25cm, left=1.25cm, right=1.25cm, columnsep=0.48cm]{geometry}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tabularx}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage[font=footnotesize, labelfont=bf, skip=3pt]{caption}
+\usepackage[font=footnotesize, labelfont=bf, skip=2.5pt]{caption}
+\usepackage{url}
 \usepackage[hidelinks]{hyperref}
+
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\refname}{Tài liệu tham khảo}
 
 \definecolor{hcmusblue}{HTML}{004C97}
 \definecolor{okgreen}{HTML}{007A4D}
 \definecolor{errred}{HTML}{B82025}
 
 \titleformat{\section}{\normalsize\bfseries\color{hcmusblue}}{\thesection.}{0.4em}{}
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\section}{0pt}{5.5pt}{2pt}
 \titleformat{\subsection}{\small\bfseries}{\thesubsection}{0.4em}{}
-\titlespacing*{\subsection}{0pt}{5pt}{2pt}
-\setlist[itemize]{nosep, leftmargin=1.15em, topsep=2pt}
+\titlespacing*{\subsection}{0pt}{3.8pt}{1.5pt}
+\setlist[itemize]{nosep, leftmargin=1.1em, topsep=1.5pt}
 \graphicspath{{figures/}}
 
-\setlength{\textfloatsep}{7pt plus 1pt minus 2pt}
-\setlength{\dbltextfloatsep}{7pt plus 1pt minus 2pt}
-\setlength{\intextsep}{6pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{5.5pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{5.5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{4.5pt plus 1pt minus 2pt}
 
 \begin{document}
 
-% ---------------------------------------------------------------- Title Banner
+% ---------------------------------------------------------------- Tiêu đề ----
 \twocolumn[{%
   \begin{center}
-    {\footnotesize\textsc{Vietnam National University Ho Chi Minh City -- University of Science (HCMUS) -- Faculty of Information Technology}}\\[2pt]
-    {\Large\bfseries\color{hcmusblue} Evaluating Lightweight Vision-Language and OCR Models on Occluded Document Images}\\[3pt]
-    {\small\textbf{Hoang Cong Ly} (24120378) \quad|\quad Course: Introduction to Natural Language Processing \quad|\quad Instructor: Nguyen Hong Buu Long}\\[3pt]
+    {\footnotesize\MakeUppercase{Đại học Quốc gia TP. Hồ Chí Minh -- Trường Đại học Khoa học Tự nhiên (HCMUS) -- Khoa Công nghệ Thông tin}}\\[2pt]
+    {\Large\bfseries\color{hcmusblue} Đánh giá các Mô hình Ngôn ngữ--Thị giác nhẹ và OCR trên Ảnh Tài liệu bị Che khuất}\\[3pt]
+    {\small\textbf{Sinh viên:} Hoàng Công Lý (24120378) \quad|\quad \textbf{Môn:} Nhập môn Xử lý Ngôn ngữ Tự nhiên -- CQ2024/22}\\[1.5pt]
+    {\footnotesize\textbf{Giảng viên:} Đinh Điền, Nguyễn Thành Giang, Lê Đức Khoan, Nguyễn Hồng Bửu Long, Lương An Vinh}\\[3pt]
     \rule{\linewidth}{0.8pt}
   \end{center}
   \vspace{-4pt}
@@ -51,186 +57,180 @@
 \small
 
 % =============================================================================
-% 1. INTRODUCTION
+% 1. GIỚI THIỆU
 % =============================================================================
-\section{Introduction}
-Optical Character Recognition (OCR) on real-world archival and scanned scientific documents frequently degrades under physical artifacts such as ink blotches, scribbles, stamps, dust, burn marks, and correction fluid. While classical modular OCR engines detect and recognize text lines locally without language-level hallucination, recent compact Vision-Language Models (VLMs) and specialized sub-billion to 4B-parameter OCR-VLMs leverage global layout understanding and semantic priors to recover text across multi-column academic pages.
+\noindent\textbf{Tóm tắt.} Em đánh giá \emph{zero-shot} 8 mô hình OCR và VLM nhẹ ($\le 4\text{B}$) trên toàn bộ 9,000 trang kiểm thử OPRB. PP-OCRv6 (34.5M tham số) chính xác nhất (Plain F1 0.814) và nhanh nhất (0.68\,s/trang); Qwen3-VL-4B (0.766) và Surya-OCR (0.763) theo sau. Trong cùng một mô hình, loại và mật độ che chỉ làm F1 chênh khoảng 0.05. Em cũng phát hiện 45\% token GT của tập \texttt{nontext} là ký hiệu giữ chỗ \texttt{\#\#LTLine\#\#}/\texttt{\#\#LTFigure\#\#}; bỏ chúng đi thì kết luận ``che vùng ngoài chữ khó hơn'' bị đảo ngược.
 
-In this study, we conduct a strictly zero-shot comparative benchmark of \textbf{eight lightweight pretrained models} ($\le 4\text{B}$ parameters) spanning three architectural paradigms---modular OCR pipelines, specialized OCR-VLMs, and general-purpose lightweight VLMs---on the complete \textbf{OPRB} (Occluded Pages Restoration Benchmark) test split (9,000 pages)~\cite{purkayastha2026docrevive}. We systematically investigate: (i) overall recognition accuracy and text-region vs.\ non-text-region sensitivity, (ii) robustness across six occlusion types grouped into three optical mechanisms and three area densities, (iii) formatting and reading-order effects separating raw metrics from content recognition, and (iv) the accuracy--size--latency Pareto frontier on unified GPU hardware.
+\section{Giới thiệu}
+Ảnh tài liệu quét trong thực tế hay bị che một phần bởi vết mực, nét gạch, con dấu, bụi, vết cháy hoặc bút xóa, làm giảm chất lượng nhận dạng chữ (OCR). Hiện có hai hướng chính: các mô hình \textbf{OCR} phát hiện rồi đọc từng dòng chữ theo đúng nét nhìn thấy (nhẹ, nhanh, không tự đoán chữ), và các \textbf{mô hình ngôn ngữ--thị giác nhẹ (VLM)} đọc cả trang và có thể dùng ngữ cảnh để đoán chữ bị mờ hoặc đứt nét.
+
+Trong bài này, em đánh giá \emph{zero-shot} (chỉ dùng trọng số tiền huấn luyện, không huấn luyện hay tinh chỉnh) \textbf{8 mô hình nhẹ} ($\le 4\text{B}$ tham số) thuộc cả hai hướng trên toàn bộ 9,000 ảnh kiểm thử của tập \textbf{OPRB}~\cite{purkayastha2026docrevive}. Báo cáo so sánh độ chính xác tổng thể, che vùng chữ và che vùng ngoài chữ, ảnh hưởng của từng loại và mật độ che, các ví dụ đọc đúng/sai, và đánh đổi giữa độ chính xác, kích thước và tốc độ.
 
 % =============================================================================
-% 2. DATASET STATISTICS
+% 2. THỐNG KÊ TẬP DỮ LIỆU
 % =============================================================================
-\section{Dataset Statistics}
-We evaluate exclusively on the held-out \textbf{OPRB test split} (\texttt{kpurkayastha/OPRB}) derived from DocBank scientific arXiv pages~\cite{li2020docbank,purkayastha2026docrevive}. Only occluded inputs (\texttt{test/text/img/}, \texttt{test/nontext/img/}) are passed to models; clean annotations (\texttt{gt/}) are reserved strictly for scoring, while \texttt{img\_gt/} and \texttt{annots/} are never accessed.
+\section{Thống kê tập dữ liệu}
+Em chỉ dùng \textbf{tập kiểm thử OPRB} (\texttt{kpurkayastha/OPRB}), được tạo từ các trang bài báo arXiv trong tập DocBank~\cite{li2020docbank,purkayastha2026docrevive}. Mô hình chỉ nhận ảnh bị che trong \texttt{test/text/img/} và \texttt{test/nontext/img/}; nhãn văn bản chuẩn (GT) trong \texttt{gt/} chỉ dùng để chấm điểm, còn \texttt{img\_gt/} và \texttt{annots/} không được dùng.
 
-% Auto-generated by scripts/analyze_results.py once prepare_dataset.py is run
-\IfFileExists{generated/table_dataset.tex}{\input{generated/table_dataset.tex}}{%
-\begin{table}[t]
-\centering
-\caption{Summary statistics of the OPRB test set (9,000 pages).}
-\label{tab:dataset_stats}
-\scriptsize
-\begin{tabular}{@{}lr@{}}
-\toprule
-Property & Value \\
-\midrule
-Total test pages (text / non-text) & 9,000 (6,000 / 3,000) \\
-Occlusion types (3 optical groups) & 6 (See-Through, Dark, Light) \\
-Occlusion density levels & 3 (0.5\%, 1.0\%, 2.0\%) \\
-GT tokens / page & \textit{[Run prepare\_dataset.py]} \\
-\bottomrule
-\end{tabular}
-\end{table}
-}
+\IfFileExists{generated/table_dataset.tex}{\input{generated/table_dataset.tex}}{}
 
-Table~\ref{tab:dataset_stats} summarizes the corpus structure. Two-thirds of pages (6,000) apply occlusions directly over text blocks (\texttt{text}), whereas 3,000 apply artifacts to non-text regions such as figures or margins (\texttt{nontext}), forming a controlled baseline for visual distraction. Following OPRB metadata, the six artifact types partition into three optical regimes: \textbf{See-Through} (\texttt{Through\_Stamp}, \texttt{Through\_Dust}; semi-transparent where faint strokes remain visible), \textbf{Dark Opaque} (\texttt{Black\_Ink}, \texttt{Sim}---the test split's synthetic scribbles; high-contrast strokes that can trigger false detections), and \textbf{Light Opaque} (\texttt{White\_Whitener}, \texttt{White\_Burnt}; complete erasure of strokes). Four types are rendered at three area densities (0.5\%, 1.0\%, 2.0\%); \texttt{Sim} and \texttt{Through\_Stamp} file names carry no density label. Figure~\ref{fig:occlusions} illustrates representative occluded pages. The two subsets also differ in \emph{content}: every \texttt{nontext} page contains a figure or table (vs.\ 4.5\% of \texttt{text} pages), 13.6\% of its GT tokens are figure-internal text or captions (vs.\ 0.6\%), and it is longer on average (902 vs.\ 548 tokens). Token counts are heavy-tailed (median 524, max 137,800) and five images are smaller than 64\,px, so we report medians alongside means.
+Tập kiểm thử có 9,000 trang (Bảng~\ref{tab:dataset_stats}, Hình~\ref{fig:dataset_profile}a): 6,000 trang bị che lên vùng chữ (\texttt{text}) và 3,000 trang bị che lên vùng ngoài đoạn văn như hình vẽ hoặc lề trang (\texttt{nontext}). Sáu loại che chia thành ba nhóm:
+\begin{itemize}
+  \item \textbf{Xuyên thấu} (2,966 trang): \texttt{Through\_Stamp} (con dấu, 1,429) và \texttt{Through\_Dust} (bụi mờ, 1,537). Vết che bán trong suốt, vẫn thấy nét chữ mờ.
+  \item \textbf{Tối đục} (2,960 trang): \texttt{Black\_Ink} (vết mực đen, 1,537) và \texttt{Sim} (nét gạch đen, 1,423). Che kín bằng màu tối.
+  \item \textbf{Sáng đục} (3,074 trang): \texttt{White\_Whitener} (bút xóa, 1,537) và \texttt{White\_Burnt} (vết cháy sáng, 1,537). Nét chữ bị xóa trắng.
+\end{itemize}
+Bốn loại \texttt{Dust}, \texttt{Ink}, \texttt{Whitener}, \texttt{Burnt} chia khá đều cho 3 mức mật độ che (0.5\%, 1.0\%, 2.0\% diện tích); \texttt{Sim} và \texttt{Through\_Stamp} (2,852 trang) không có nhãn mật độ. Ngoài vết che, nhiều ảnh còn bị \textbf{xoay khi quét}: em đo độ nghiêng trên 600 trang \texttt{text} lấy ngẫu nhiên (100 trang mỗi loại che), 31\% trang nghiêng hơn 1.5° và 17.5\% nghiêng hơn 3°.
+
+Hình~\ref{fig:dataset_profile}b--c cho thấy hai tập \texttt{text} và \texttt{nontext} \textbf{khác nhau về nội dung trang}. Mọi trang \texttt{nontext} đều có hình hoặc bảng, trong khi ở \texttt{text} tỉ lệ này chỉ là 4.5\%; 12.9\% số từ của \texttt{nontext} nằm trong hình hoặc chú thích (\texttt{text}: 0.6\%). Khi đếm từ, em phát hiện cột chữ của GT DocBank còn chứa \textbf{ký hiệu giữ chỗ} \texttt{\#\#LTLine\#\#} và \texttt{\#\#LTFigure\#\#} cho nét kẻ và hình vẽ trong PDF, không phải chữ. Chúng chiếm \textbf{45.0\% số token GT của \texttt{nontext}} nhưng chỉ 1.5\% ở \texttt{text}; trang ``dài nhất'' 137,800 từ thực ra có 137,480 ký hiệu \texttt{\#\#LTLine\#\#}. Bỏ các ký hiệu này thì trang \texttt{nontext} còn ngắn hơn trang \texttt{text} một chút (trung vị 459 so với 506 từ).
 
 \begin{figure}[t]
   \centering
-  \IfFileExists{figures/fig_occlusion_grid.pdf}{%
-    \includegraphics[width=\linewidth]{fig_occlusion_grid.pdf}%
-  }{%
-    \fbox{\parbox{0.94\linewidth}{\centering\scriptsize\vspace{1.2cm}Run \texttt{scripts/prepare\_dataset.py} to generate \texttt{figures/fig\_occlusion\_grid.pdf}.\vspace{1.2cm}}}%
-  }
-  \caption{Representative OPRB \texttt{text}-region occluded test pages across all six artifact types and three optical mechanisms.}
-  \label{fig:occlusions}
+  \includegraphics[width=\linewidth]{fig_dataset_profile.pdf}
+  \caption{Tập kiểm thử OPRB: (a) số trang theo 6 loại và 3 mức mật độ che; (b) tỉ lệ trang có hình/bảng, tỉ lệ từ nằm trong hình/chú thích và tỉ lệ ký hiệu giữ chỗ \texttt{\#\#LT\#\#} trong GT; (c) số từ thật mỗi trang (đã bỏ ký hiệu \texttt{\#\#LT\#\#}) của \texttt{text} (6,000 trang) và \texttt{nontext} (3,000 trang).}
+  \label{fig:dataset_profile}
 \end{figure}
 
 % =============================================================================
-% 3. MODEL DESCRIPTIONS & EVALUATION PROTOCOL
+% 3. MÔ TẢ MÔ HÌNH VÀ QUY TRÌNH ĐÁNH GIÁ
 % =============================================================================
-\section{Model Descriptions}
-All eight models are evaluated strictly zero-shot using public pretrained weights (no fine-tuning on OPRB), grouped into three paradigms (Table~\ref{tab:models}):
+\section{Mô tả mô hình và Quy trình đánh giá}
+Em đánh giá \textbf{8 mô hình tiền huấn luyện nhẹ} ($\le 4\text{B}$, nhiều hơn mức tối thiểu 5 mô hình của đề), chia theo 2 nhóm của đề bài (Bảng~\ref{tab:models}):
 \begin{itemize}
-  \item \textbf{Modular OCR Models:} \textbf{Tesseract 5}~\cite{smith2007tesseract} (classical LSTM baseline, CPU), \textbf{PaddleOCR PP-OCRv5}~\cite{cui2025paddleocr} (lightweight 2-stage detection+recognition), and \textbf{Surya OCR} v0.17 (Transformer-based text-line detection and recognition).
-  \item \textbf{Specialized OCR-VLMs ($\le 3\text{B}$):} \textbf{PaddleOCR-VL-1.6} (0.9B VLM paired with \texttt{PP-DocLayoutV3} polygonal layout parsing), \textbf{GLM-OCR} (0.9B CogViT+GLM decoder), and \textbf{DeepSeek-OCR-2} (3B MoE end-to-end full-page OCR with Visual Causal Flow, queried in its plain-text \texttt{Free OCR} mode).
-  \item \textbf{General Lightweight VLMs ($\le 4\text{B}$):} \textbf{Qwen2.5-VL-3B-Instruct} (3B reference baseline from the assignment notebook) and \textbf{Qwen3-VL-4B-Instruct} (4B next-generation VLM with DeepStack feature fusion), both prompted identically to transcribe visible text verbatim without inventing unreadable tokens.
+  \item \textbf{Mô hình OCR (3 mô hình):} \textbf{Tesseract-5}~\cite{smith2007tesseract} (nhị phân hóa ảnh rồi nhận dạng từng dòng bằng LSTM, chạy CPU); \textbf{PP-OCRv6}~\cite{zhang2026ppocrv6,cui2025paddleocr} (bản medium mà PaddleOCR 3.8 tải mặc định cho tiếng Anh; 2 bước: phát hiện vùng chữ rồi đọc từng dòng); và \textbf{Surya-OCR} v0.17~\cite{paruchuri2025surya} (dùng Transformer cho cả tách dòng và nhận dạng, công thức được ghi bằng LaTeX trong thẻ \texttt{<math>}).
+  \item \textbf{Mô hình VLM (5 mô hình):} 3 \emph{OCR-VLM chuyên biệt} là \textbf{PaddleOCR-VL-1.6}~\cite{zhang2026paddleocrvl16} (tách bố cục bằng \texttt{PP-DocLayoutV3} trước, rồi đưa từng vùng vào VLM 0.9B), \textbf{GLM-OCR}~\cite{duan2026glmocr} (0.9B, đọc cả trang) và \textbf{DeepSeek-OCR-2}~\cite{wei2026deepseekocr2} (3B MoE, đọc cả trang với câu lệnh \texttt{Free OCR}); và 2 \emph{VLM đa dụng} là \textbf{Qwen2.5-VL-3B-Instruct}~\cite{bai2025qwen25vl} (mô hình trong notebook mẫu) và \textbf{Qwen3-VL-4B-Instruct}~\cite{bai2025qwen3vl}. Hai VLM đa dụng dùng chung một câu lệnh: chép lại toàn bộ chữ nhìn thấy theo thứ tự đọc, không giải thích và không tự thêm chữ không đọc được.
 \end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Evaluated lightweight pretrained models (all $\le 4\text{B}$ parameters, zero-shot).}
+\caption{Tám mô hình tiền huấn luyện nhẹ được đánh giá ($\le 4\text{B}$, zero-shot).}
 \label{tab:models}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.04}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llllr@{}}
 \toprule
-Model & Paradigm & Prec. & Max Tok. & Params \\
+Mô hình & Kiến trúc / cơ chế & Kiểu số & Max Tok. & Tham số \\
 \midrule
-Tesseract-5 & Classical LSTM OCR & FP32 & -- & $\sim$15M \\
-PP-OCRv5 & 2-Stage Modular OCR & FP32 & -- & $\sim$45M \\
-Surya-OCR & Transformer OCR & BF16 & -- & $\sim$650M \\
+Tesseract-5 & OCR (nhị phân hóa + LSTM) & INT8 & -- & $\sim$0.4M \\
+PP-OCRv6 & OCR (2 bước tách+đọc) & FP32 & -- & 34.5M \\
+Surya-OCR & OCR (Transformer tách+đọc) & BF16 & -- & $\sim$760M \\
 \midrule
-PaddleOCR-VL-1.6 & Layout + Micro-VLM & BF16 & 4,096 & 0.9B \\
-GLM-OCR & Specialized OCR-VLM & BF16 & 4,096 & 0.9B \\
-DeepSeek-OCR-2 & End-to-End Causal VLM & BF16 & 4,096 & 3.0B \\
+PaddleOCR-VL-1.6 & OCR-VLM (Layout + 0.9B) & BF16 & 4,096 & 0.9B \\
+GLM-OCR & OCR-VLM đọc cả trang & BF16 & 4,096 & 0.9B \\
+DeepSeek-OCR-2 & OCR-VLM đọc cả trang (MoE) & BF16 & 4,096 & 3.0B \\
 \midrule
-Qwen2.5-VL-3B & General VLM (Ref.) & BF16 & 2,048 & 3.0B \\
-Qwen3-VL-4B & General VLM (Gen-3) & BF16 & 2,048 & 4.0B \\
+Qwen2.5-VL-3B & VLM đa dụng (notebook mẫu) & BF16 & 2,048 & 3.0B \\
+Qwen3-VL-4B & VLM đa dụng (thế hệ mới) & BF16 & 2,048 & 4.0B \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\textbf{Evaluation Protocol.} Following the reference notebook, GT transcripts join column-0 DocBank tokens with NFKC normalization, whitespace collapse, and casefolding (OPRB test GT rows have 10 tab-separated columns, so we relax the notebook's 11-column filter that would otherwise discard every row). We report macro-averaged per-page \textbf{CER}, \textbf{WER}, order-insensitive bag-of-words \textbf{Token Precision/Recall/F1}, and \textbf{Inference Time}. Because specialized OCR-VLMs natively output Markdown/HTML markup while DocBank GT is plain text, we report both \emph{strict raw} scores and a \emph{Plain-Text} track applying identical markup stripping to all models (it also drops DocBank \texttt{(cid:N)} PDF-extraction artifacts, 2.3\% of GT characters on 66\% of pages, which are invisible on the page). All GPU models run on a single NVIDIA RTX Pro 6000 (96\,GB), VLMs in BF16; standardized single-image latency ($\text{batch}=1$, warm-up=3, CUDA-synchronized) is measured on an identical 300-page stratified subset. Because vLLM pre-allocates a fixed KV-cache pool, memory cost is characterized by parameter count and weight size rather than reserved VRAM.
+% Bảng 3 đặt ở đây để LaTeX đưa lên đầu trang 2 (mở đầu Mục 4)
+\IfFileExists{generated/table_main.tex}{\input{generated/table_main.tex}}{}
+
+\textbf{Độ đo và điều kiện chạy.} Theo notebook mẫu, GT là cột 0 của tệp DocBank ghép lại, rồi chuẩn hóa NFKC, gộp khoảng trắng và chuyển chữ thường (tệp GT của tập test chỉ có 10 cột thay vì 11 cột như code mẫu, nên em sửa điều kiện lọc để giữ đủ các dòng). Em tính trung bình theo trang 4 nhóm độ đo đề yêu cầu: \textbf{CER} (tỉ lệ lỗi ký tự), \textbf{WER} (tỉ lệ lỗi từ, có xét thứ tự), \textbf{Precision/Recall/F1} theo túi từ (không xét thứ tự) và \textbf{thời gian suy luận} (giây/trang). Vì OCR-VLM xuất kèm thẻ Markdown/HTML còn GT là văn bản thường (GT còn lẫn chuỗi rác \texttt{(cid:N)} do lỗi font PDF, chiếm 2.3\% số ký tự và có ở 65.6\% số trang), em thêm độ đo \textbf{Plain F1}: dùng chung một bộ lọc bỏ thẻ HTML/Markdown, dấu \texttt{\$} của LaTeX, \texttt{(cid:N)} và ký hiệu \texttt{\#\#LT\#\#} cho cả 8 mô hình (1 trang \texttt{nontext} chỉ có hình, GT không còn chữ, nên không tính Plain trên trang này). Bảy mô hình GPU chạy trên cùng 1 GPU NVIDIA RTX Pro 6000 (96\,GB) với trọng số gốc BF16/FP32, không nén 4-bit như notebook mẫu trên Colab T4; các VLM chạy bằng vLLM~\cite{kwon2023vllm}; Tesseract chạy CPU. Thời gian xử lý 1 ảnh (\texttt{batch=1}, chạy nóng 3 ảnh trước) đo trên cùng một tập con 300 trang, chia gần đều cho từng tổ hợp \texttt{text}/\texttt{nontext} $\times$ loại che $\times$ mật độ.
 
 % =============================================================================
-% 4. EXPERIMENTAL RESULTS
+% 4. KẾT QUẢ THỰC NGHIỆM
 % =============================================================================
-\section{Experimental Results}
-% Numbers below come from results/analysis/report_facts.md (full 9,000-page run)
+\section{Kết quả thực nghiệm}
 
-% Auto-generated main table spanning 2 columns on Page 2
-\IfFileExists{generated/table_main.tex}{\input{generated/table_main.tex}}{%
-\begin{table*}[t]
-\centering
-\caption{Placeholder main results table. Run \texttt{scripts/analyze\_results.py} after completing model runs to auto-populate \texttt{generated/table\_main.tex}.}
-\label{tab:main_results}
-\scriptsize
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-Model & CER$\downarrow$ & WER$\downarrow$ & Prec$\uparrow$ & Rec$\uparrow$ & F1$\uparrow$ & Plain F1$\uparrow$ & Lat (s)$\downarrow$ \\
-\midrule
-\multicolumn{8}{c}{\textit{[Auto-generated from results/*/per\_image\_results.jsonl]}} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
+\subsection{Kết quả định lượng tổng thể}
+Bảng~\ref{tab:main_results} là kết quả trên đủ 9,000 trang của cả 8 mô hình (0 trang lỗi). \textbf{PP-OCRv6 tốt nhất ở mọi độ đo} (CER 0.316, WER 0.415, F1 0.770, Plain F1 0.814) và cũng nhanh nhất khi chạy từng ảnh (0.68\,s/trang). Xếp sau là \textbf{Qwen3-VL-4B} (Plain F1 0.766) và Surya-OCR (0.763), hai mô hình gần như ngang nhau; Qwen3-VL-4B hơn rõ mô hình mẫu Qwen2.5-VL-3B (0.720). Hai OCR-VLM 0.9B là PaddleOCR-VL-1.6 (0.743) và GLM-OCR (0.736) ở giữa bảng. DeepSeek-OCR-2 (0.670) và Tesseract-5 (0.539) thấp nhất; Tesseract chủ yếu bỏ sót chữ (Recall 0.445).
 
-\subsection{Quantitative Results and Text vs.\ Non-Text Comparison}
-Table~\ref{tab:main_results} scores all 9,000 pages for every model (no failed page). \textbf{PP-OCRv5 wins every accuracy metric} (CER 0.316, WER 0.415, Plain F1 0.775) and is also the fastest model (0.68\,s/page). Among VLMs, \textbf{Qwen3-VL-4B ranks second overall} (CER 0.423, Plain F1 0.729), ahead of the assignment baseline Qwen2.5-VL-3B (0.686) and of all three specialized OCR-VLMs (0.642--0.701). Surya (0.722) is the next modular pipeline, while Tesseract trails (0.500), mainly through low recall (0.445).
-Two measurement effects shape these numbers. (i)~\emph{Markup}: OCR-VLMs emit Markdown/LaTeX; stripping it raises F1 by up to +0.046 (PaddleOCR-VL, whose CER drops from 0.688 to 0.524) but barely changes the ranking. (ii)~\emph{Reading order}: order-free Plain F1 exceeds order-sensitive $1-\text{WER}$ by 0.17--0.27 for \emph{every} model, because DocBank tokens follow the PDF stream rather than the visual order of two-column, equation-dense pages; WER therefore under-states all systems alike. DeepSeek-OCR-2 is the outlier: its mean CER (1.37) exceeds 1 because 12.4\% of its pages hit the 4,096-token limit in repetition loops (Sec.~\ref{sec:qual}); its median CER (0.567) is in line with the other OCR-VLMs.
-
-\textbf{Text vs.\ non-text occlusion.} Counter-intuitively, every model scores \emph{higher} on \texttt{text}-region pages ($\Delta_{\text{occ}}=+0.03$ to $+0.12$ Plain F1; CER lower by 0.12--0.23). As shown in Sec.~2, the \texttt{nontext} subset is not a clean control: its pages are longer and full of figure-internal text and captions that are hard to read and to order. Page content therefore outweighs where a 0.5--2\% occluder is placed; DeepSeek-OCR-2 shows the largest gap (+0.123) because figure-heavy pages trigger its repetition loops more often.
-
-\subsection{Robustness Analysis Across Occlusion Types and Densities}
-Figure~\ref{fig:robustness} breaks down \texttt{text}-region Plain F1 by occlusion type and density.
+Em thấy có ba lý do chính làm điểm các mô hình khác nhau:
 \begin{itemize}
-  \item \textbf{See-Through:} \texttt{Through\_Stamp} is the hardest type for 7 of 8 models (e.g.\ DeepSeek-OCR-2 0.653, PaddleOCR-VL 0.696). Tesseract loses most recall here (0.446 vs.\ 0.483 on dark marks): its binarization keeps stamp ink as foreground and drops whole spans (Table~\ref{tab:qual}, case~1).
-  \item \textbf{Dark Opaque:} ink blots and synthetic scribbles do \emph{not} create spurious characters: token precision on dark marks is higher than on the other groups for 6 of 8 models and never lower by more than 0.01.
-  \item \textbf{Light Opaque:} whitened strokes are unrecoverable, so the cost is recall, within 0.02 F1 of the other groups at this area. The failure mode differs by family: OCR models omit the erased span, VLMs may fill it with a plausible substitute (case~2).
-  \item \textbf{Density:} Plain F1 is flat from 0.5\% to 1.0\% and drops by only 0.015--0.029 at 2.0\%, except DeepSeek-OCR-2 ($-0.056$). The top two models (PP-OCRv5, Qwen3-VL) and the last one (Tesseract) are the same for every type and density: model choice (0.50--0.80 F1) matters far more than occlusion type ($\le$0.05 within a model).
+  \item \textbf{Cách ghi công thức:} 38.4\% trang có công thức. Các OCR-VLM và Surya ghi công thức bằng LaTeX (ví dụ~4 ở Bảng~\ref{tab:qual}), còn GT DocBank lưu từng ký tự rời lấy từ PDF. Chỉ riêng việc bỏ thẻ HTML/Markdown trong đầu ra đã giúp PaddleOCR-VL-1.6 tăng 0.058 F1, nhưng các lệnh như \texttt{\textbackslash mathcal\{A\}} vẫn bị tính là từ sai.
+  \item \textbf{Thứ tự đọc:} F1 theo túi từ (không xét thứ tự) cao hơn $1-\text{WER}$ khoảng 0.17--0.26 ở 7/8 mô hình (DeepSeek-OCR-2 tới 0.86 vì lỗi lặp). GT DocBank xếp chữ theo thứ tự trong tệp PDF, có trang xen kẽ từng dòng của hai cột (ví dụ arXiv 1501.00282 tr.\,2), trong khi VLM đọc hết cột trái rồi mới sang cột phải. Trên 6,000 trang \texttt{text}, số trang đúng gần hết từ (Plain F1 $\ge$ 0.75) nhưng Plain CER $\ge$ 0.5 là 536--701 ở 5 VLM, chỉ 29 ở PP-OCRv6.
+  \item \textbf{Lỗi lặp tới trần token:} số trang sinh tới giới hạn token là 12.4\% ở DeepSeek-OCR-2 (1,116 trang, hơn 8/10 trong số đó kết thúc bằng một cụm chữ lặp liên tục), 8.2\% ở Qwen3-VL-4B, 6.6\% ở Qwen2.5-VL-3B và 2.5\% ở GLM-OCR. Vì vậy CER trung bình của DeepSeek-OCR-2 lên tới 1.372, trong khi CER trung vị (0.567) vẫn gần các OCR-VLM khác. Pipeline PaddleOCR-VL không trả về số token nên em không đo được tỉ lệ này, nhưng vẫn gặp trang bị lặp (một trang lặp ``Section 87. Section 88.\,\dots'' làm đầu ra dài 1,794 từ so với 522 từ của GT).
+\end{itemize}
+
+\subsection{So sánh che vùng chữ (\texttt{text}) và vùng ngoài chữ (\texttt{nontext})}
+Nếu chấm thô theo notebook, cả 8 mô hình đều kém hơn trên \texttt{nontext}: F1 thấp hơn 0.024--0.101 và CER cao hơn 0.12--0.23. Nhưng phần lớn chênh lệch này đến từ GT chứ không phải từ vết che: 45\% token GT của \texttt{nontext} là ký hiệu \texttt{\#\#LT\#\#} mà không mô hình nào sinh ra, nên bị tính là bỏ sót.
+
+Khi đã bỏ các ký hiệu này (Plain F1, Bảng~\ref{tab:main_results}), kết quả \textbf{đảo chiều}: 5/8 mô hình làm \textbf{tốt hơn} trên \texttt{nontext} ($\Delta_{\text{occ}}$ từ $-0.020$ đến $-0.052$), Tesseract-5 và Qwen2.5-VL-3B gần như bằng nhau (+0.008 và $-0.002$), còn tính theo trung vị thì cả 8 mô hình đều tốt hơn trên \texttt{nontext}. Theo em điều này hợp lý: ở \texttt{nontext} vết che nằm trên hình hoặc lề trang nên ít khi đè lên chữ, ví dụ Plain Recall của PP-OCRv6 là 0.820 trên \texttt{nontext} so với 0.758 trên \texttt{text}. PaddleOCR-VL-1.6 lợi nhiều nhất ($-0.052$), có thể nhờ bước tách bố cục \texttt{PP-DocLayoutV3}. Ngoại lệ là DeepSeek-OCR-2 (+0.064): trên \texttt{nontext} nó chạm trần token ở 19.6\% trang, so với 8.8\% trên \texttt{text}.
+
+\subsection{Ảnh hưởng của loại và mật độ che}
+Hình~\ref{fig:robustness} cho Plain F1 trên các trang \texttt{text} theo từng loại và mật độ che:
+\begin{itemize}
+  \item \textbf{Xuyên thấu:} con dấu (\texttt{Through\_Stamp}) là loại khó nhất với 7/8 mô hình. Tesseract-5 thấp nhất ở loại này (0.517), nhưng theo em lý do chính làm Tesseract kém là \textbf{ảnh nghiêng}: trên 600 trang mẫu, F1 của Tesseract giảm 0.10 ở trang nghiêng hơn 3° (giảm ở cả 6 loại che), còn 7 mô hình học sâu thì không giảm (ví dụ~1). DeepSeek-OCR-2 cũng giảm rõ (0.661, so với 0.713 ở bụi mờ).
+  \item \textbf{Tối đục:} vết mực và nét gạch che kín chữ nhưng ít làm mô hình sinh thêm từ sai: Plain Precision ở nhóm này cao nhất ở 7/8 mô hình (Qwen3-VL-4B chỉ thấp hơn nhóm sáng đục 0.002).
+  \item \textbf{Sáng đục:} F1 chênh với nhóm tối đục không quá 0.02 ở mọi mô hình. Khác biệt nằm ở kiểu lỗi: ở ví dụ~2, PP-OCRv6 bỏ trống chỗ bị tẩy, còn hai mô hình Qwen-VL tự điền một từ khác.
+  \item \textbf{Mật độ (0.5\% $\to$ 2.0\%):} F1 gần như không đổi từ 0.5\% lên 1.0\% và chỉ giảm 0.014--0.029 ở 2.0\% (DeepSeek-OCR-2 giảm 0.056). Trong cùng một mô hình, F1 giữa các loại che chỉ chênh tối đa khoảng 0.05, còn giữa các mô hình thì từ 0.52 đến 0.82, nên chọn mô hình quan trọng hơn nhiều so với loại vết che.
 \end{itemize}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig_robustness_combined.pdf}
-  \caption{Robustness on OPRB \texttt{text}-region occlusions (Plain F1): (a) the six occlusion types grouped into See-Through, Dark Opaque and Light Opaque; (b) the three labeled area densities (\texttt{Sim}/\texttt{Through\_Stamp} pages carry no density label).}
+  \includegraphics[width=0.93\linewidth]{fig_robustness_combined.pdf}
+  \caption{Plain F1 trên 6,000 trang \texttt{text} của OPRB: (a) theo 6 loại che, chia 3 nhóm Xuyên thấu, Tối đục, Sáng đục; (b) theo 3 mức mật độ che (trang \texttt{Sim} và \texttt{Through\_Stamp} không có nhãn mật độ nên không có trong hình b).}
   \label{fig:robustness}
 \end{figure*}
 
-\subsection{Efficiency Analysis}
-Figure~\ref{fig:pareto} plots Plain F1 against single-image latency. \textbf{PP-OCRv5 alone forms the Pareto frontier}: it is the fastest and the most accurate model with 45M parameters and 4.1\,GB peak VRAM, beating every model 20--90$\times$ larger. The sub-billion OCR-VLMs (PaddleOCR-VL 1.20\,s, GLM-OCR 1.80\,s, 1.7\,GiB of BF16 weights) reach $\approx$0.70 F1 at Surya's speed while also producing structured Markdown/LaTeX. The 3--4B general VLMs pay 5.6--7.1\,s/page at batch~1 for autoregressive full-page decoding; vLLM continuous batching amortizes this to 0.67--0.86\,s/page in our full runs, so they remain usable for offline throughput. Qwen3-VL buys +0.043 F1 over Qwen2.5-VL for +26\% latency.
-
-\begin{figure}[t]
-  \centering
-  \input{figures/fig_pareto.tex}
-  \caption{Accuracy vs.\ batch-1 latency on the shared 300-page subset (RTX Pro 6000; Tesseract on CPU).}
-  \label{fig:pareto}
-\end{figure}
-
-\subsection{Qualitative Examples}\label{sec:qual}
-Table~\ref{tab:qual} shows three real cases from \texttt{per\_image\_results.jsonl}.
+\subsection{Ví dụ định tính (đọc đúng và đọc sai)}\label{sec:qual}
+Bảng~\ref{tab:qual} gồm 4 ví dụ lấy từ kết quả thật: 1 trường hợp đọc đúng và 3 kiểu lỗi hay gặp.
 \begin{table}[t]
 \centering
-\caption{Qualitative cases (excerpts; erased or misread words in \textbf{bold}).}
+\caption{Bốn ví dụ định tính (phần bị che hoặc khác GT in \textbf{đậm}; F1 là Plain F1 của cả trang).}
 \label{tab:qual}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{1. Through\_Stamp} (arXiv 1409.0257 p.\,11) --- page F1: Tess.\ 0.06, PP-OCRv5 0.98, Qwen3 0.99} \\
-GT & \dots loosely related to the \textbf{amplitude of the task-dependent correlation matrix.} The role of \dots \\
-Tess. & \dots loosely related to the \textbf{amp} The role of \dots\ (stamped span dropped) \\
-PP / Qwen3 & exact match \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{1. Trang nghiêng 4°, con dấu ở góc (\texttt{Through\_Stamp})} --- arXiv 1409.0257 tr.\,12 (F1: Tess.\ 0.06, PP6 0.98, Qwen3 0.99)} \\
+GT & \dots loosely related to the amplitude of the task-dependent correlation matrix. The role of \dots \\
+PP6/Qwen3 & \textcolor{okgreen}{\textbf{[Đúng]}} đọc đúng gần hết cả trang (7 mô hình học sâu đều có F1 $\ge$ 0.93). \\
+Tess. & \textcolor{errred}{\textbf{[Sai]}} \dots loosely related to the \textbf{amp} The role of \dots\ (cả trang chỉ còn 30/697 từ). \\
 \midrule
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{2. White\_Whitener 2\%} (arXiv 1507.01822 p.\,0) --- F1: Qwen3 0.97, PP-OCRv5 0.95} \\
-GT & \dots estimation of \textbf{intervention} effects on correlated outcomes \dots\ intervention \textbf{in South Africa} \dots \\
-Qwen3 & \dots estimation of \textbf{treatment} effects on \dots\ (plausible substitute, i.e.\ hallucination) \\
-PP & \dots estimation \textbf{[omitted]} correlated outcomes \dots\ (erased span skipped) \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{2. Bút xóa 2\% (\texttt{White\_Whitener})} --- arXiv 1507.01822 tr.\,1 (F1: Qwen3 0.97, PP6 0.95)} \\
+GT & \dots estimation of \textbf{intervention} effects on correlated outcomes \dots\ \textbf{in South Africa} \dots \\
+Qwen3 & \textcolor{errred}{\textbf{[Sai -- tự điền]}} \dots estimation of \textbf{treatment} effects on \dots\ (từ sai nhưng câu vẫn trôi chảy; mất ``South Africa''). \\
+PP6 & \textcolor{errred}{\textbf{[Sai -- bỏ sót]}} \dots estimation \textbf{[trống]} correlated outcomes \dots\ (chỉ còn mảnh ``ntion effects on'' tách riêng, không tự thêm chữ). \\
 \midrule
-\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{3. Repetition} (DeepSeek-OCR-2, \texttt{Sim}, arXiv 1408.6788 p.\,8) --- CER 2.02} \\
-Output & valid text, then ``\texttt{rm rm rm rm \dots}'' until the 4,096-token cap (1,116 pages, 12.4\%) \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{3. Lặp tới trần token} --- DeepSeek-OCR-2, \texttt{Sim}, arXiv 1408.6788 tr.\,9 (CER 2.02)} \\
+Đầu ra & \textcolor{errred}{\textbf{[Sai]}} đọc vài từ đầu (``Input and current repair labels \dots'') rồi lặp ``\texttt{rm rm rm \dots}'' tới trần 4,096 token. Qwen3-VL cũng lặp ``John likes'' trên trang này. \\
+\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{4. Lệch định dạng LaTeX} --- \texttt{Through\_Dust} 0.5\%, arXiv 1606.02169 tr.\,5 (F1: PP6 0.90, Qwen3 0.90, PaddleVL 0.68, GLM 0.66)} \\
+GT & \dots factors via K(A) = K(D) −→v Λ. Given (Z, A) \dots\ (ký tự rời lấy từ PDF). \\
+PaddleVL & \textcolor{hcmusblue}{\textbf{[Lệch định dạng]}} \dots factors via \texttt{\$K(\textbackslash mathcal\{A\}) = K(\textbackslash mathcal\{D\}) \textbackslash xrightarrow\{v\} \textbackslash Lambda\$} \dots\ (đọc đúng, nhưng các từ chứa lệnh LaTeX đều không khớp GT). \\
+PP6 & \dots factors via K(A) = K(D) A \dots\ (đọc nhầm Λ thành A, vẫn được điểm cao). \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Case~1 shows global visual encoders reading through a semi-transparent stamp that breaks Tesseract's line segmentation. Case~2 is the key risk under total erasure: both models lose the whitened words (``South Africa''), but the VLM replaces ``intervention'' with the fluent but wrong ``treatment'', an error that looks correct to a reader, while the OCR pipeline leaves a visible gap. Case~3 is the dominant DeepSeek-OCR-2 failure: without the n-gram repetition guard (no longer shipped in vLLM 0.34), decoding collapses into loops that inflate CER beyond 1.
+
+Ví dụ~1: con dấu chỉ che vài từ ở góc dưới, nhưng trang nghiêng 4° làm Tesseract-5 gần như mất cả trang, còn các mô hình học sâu vẫn đọc tốt. Ví dụ~2: khi chữ bị tẩy trắng, VLM có thể tự điền một từ hợp lý nhưng sai (cả Qwen3-VL và Qwen2.5-VL đều ghi ``treatment'' thay cho ``intervention''), còn PP-OCRv6 để trống. Lỗi tự điền khó phát hiện hơn lỗi bỏ sót. Ví dụ~3: lỗi lặp của DeepSeek-OCR-2, vì bản vLLM 0.34 em dùng không còn bộ chặn lặp n-gram. Ví dụ~4: trên cùng một trang, các mô hình ghi công thức bằng LaTeX (PaddleOCR-VL, GLM-OCR, DeepSeek-OCR-2, Surya) chỉ được 0.66--0.72 F1, còn PP-OCRv6 và hai Qwen-VL xuất văn bản thường được khoảng 0.90, dù PaddleOCR-VL đọc đúng cả ký hiệu Λ mà PP-OCRv6 đọc nhầm.
+
+\subsection{Hiệu quả: độ chính xác -- kích thước -- thời gian}
+Hình~\ref{fig:pareto} đặt cạnh nhau Plain F1, thời gian xử lý 1 ảnh và số tham số:
+\begin{itemize}
+  \item \textbf{Rất nhẹ (dưới 35M):} \textbf{PP-OCRv6} (34.5M, VRAM đỉnh 4.1\,GiB, 0.68\,s/trang, Plain F1 0.814) vừa nhanh nhất vừa chính xác nhất, dù nhỏ hơn các VLM 26--116 lần. Tesseract-5 ($\sim$0.4M, chạy CPU, 1.47\,s) chậm hơn và kém nhất (0.539).
+  \item \textbf{Trung bình (0.76B--0.9B):} Surya-OCR (1.90\,s, 0.763) chính xác hơn PaddleOCR-VL-1.6 (1.20\,s, 0.743) và GLM-OCR (1.80\,s, 0.736), nhưng hai OCR-VLM xuất được cả cấu trúc bảng và công thức.
+  \item \textbf{Lớn (3B--4B):} khi chạy từng ảnh, Qwen2.5-VL-3B (5.63\,s, 0.720) và Qwen3-VL-4B (7.07\,s, 0.766) chậm hơn PP-OCRv6 8--10 lần vì phải sinh từng token; Qwen3-VL chậm hơn 26\% nhưng tăng 0.045 F1. Khi chạy cả 9,000 trang, các mô hình trên vLLM được gom lô (GLM-OCR lô 32, hai Qwen-VL lô 24, DeepSeek-OCR-2 lô 16) nên thông lượng khác hẳn: \textbf{GLM-OCR cao nhất, 2.80 trang/s}, hơn Qwen2.5-VL (1.45), PP-OCRv6 (1.40, chạy từng ảnh) và Qwen3-VL (1.11); DeepSeek-OCR-2 chỉ 1.00 trang/s vì nhiều trang lặp tới trần token.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_pareto.pdf}
+  \caption{Đánh đổi giữa Plain F1, thời gian xử lý 1 ảnh (\texttt{batch=1}, 300 trang, RTX Pro 6000; Tesseract chạy CPU) và số tham số (cỡ điểm).}
+  \label{fig:pareto}
+\end{figure}
 
 % =============================================================================
-% 5. CONCLUSION
+% 5. KẾT LUẬN
 % =============================================================================
-\section{Conclusion}
-On all 9,000 OPRB test pages, the 45M-parameter \textbf{PP-OCRv5 is both the most accurate and the fastest model}, and occlusions covering 0.5--2\% of the page cost every model at most $\approx$0.05 F1, far less than the differences between models or between page types. We recommend:
+\section{Kết luận}
+Trên 9,000 trang kiểm thử OPRB, việc chọn mô hình ảnh hưởng tới kết quả nhiều hơn loại vết che: vết che 0.5--2\% diện tích chỉ làm F1 trong cùng một mô hình chênh khoảng 0.05. Em đề xuất chọn mô hình theo nhu cầu:
 \begin{itemize}
-  \item \textbf{Best accuracy and robustness:} \textbf{PP-OCRv5} (Plain F1 0.775, CER 0.316, 0.68\,s/page), best on every occlusion type and density.
-  \item \textbf{Best VLM:} \textbf{Qwen3-VL-4B} (0.729), with batched inference; erased text must be checked for hallucinated substitutions.
-  \item \textbf{Best OCR-VLM trade-off:} \textbf{PaddleOCR-VL-1.6} (0.700 at 1.2\,s, 0.9B) when Markdown/LaTeX structure is needed; DeepSeek-OCR-2 should not be used without repetition control.
+  \item \textbf{Lấy văn bản thường, cần nhanh (từng ảnh):} \textbf{PP-OCRv6}. Chính xác nhất (Plain F1 0.814, CER 0.316), nhanh nhất (0.68\,s/trang), nhẹ (34.5M) và ổn định với mọi loại che.
+  \item \textbf{Cần xuất Markdown/LaTeX:} \textbf{PaddleOCR-VL-1.6} (0.9B, 1.20\,s/trang, Plain F1 0.743), hoặc \textbf{GLM-OCR} khi chạy hàng loạt (2.80 trang/s với lô 32).
+  \item \textbf{VLM đa dụng:} \textbf{Qwen3-VL-4B} (Plain F1 0.766) nhưng chậm nhất khi chạy từng ảnh, và cần kiểm tra lại chỗ bị tẩy trắng vì mô hình có thể tự điền từ sai.
+  \item \textbf{Nên tránh:} Tesseract-5 với ảnh quét bị nghiêng, và DeepSeek-OCR-2 khi chưa có cách chặn lặp.
 \end{itemize}
-\textbf{Limitations.} DocBank order and \texttt{(cid:N)} artifacts inflate WER/CER for all models; clean-page GT penalizes models that refuse to guess erased words; occlusions only cover $\le$2\% of the page; latency comes from one GPU and a 300-page subset; VLMs run in BF16 rather than the notebook's 4-bit NF4.
+
+\textbf{Hạn chế.} GT DocBank theo thứ tự chữ trong tệp PDF và còn ký hiệu \texttt{\#\#LT\#\#}, chuỗi \texttt{(cid:N)}, nên các độ đo chấm thô theo notebook đều bị kéo xuống, nhất là trên \texttt{nontext}. GT lấy từ trang sạch nên mô hình không đoán chữ bị xóa sẽ bị trừ Recall. Vết che trong OPRB chỉ chiếm tối đa 2\% diện tích. Thời gian xử lý từng ảnh mới đo trên một GPU với 300 trang, và số token của PaddleOCR-VL chưa được ghi lại.
 
 {\footnotesize
 \bibliographystyle{plain}

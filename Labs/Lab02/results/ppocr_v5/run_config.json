@@ -55,11 +55,11 @@
     "mean_token_precision": 0.862196235633513,
     "mean_token_recall": 0.7163095234750874,
     "mean_token_f1": 0.7699497917698371,
-    "mean_plain_cer": 0.3012782344680752,
-    "mean_plain_wer": 0.414282764800475,
-    "mean_plain_token_precision": 0.8625865386752645,
-    "mean_plain_token_recall": 0.7251776084720788,
-    "mean_plain_token_f1": 0.7752966451238986,
+    "mean_plain_cer": 0.34730275053032494,
+    "mean_plain_wer": 0.41855929531160413,
+    "mean_plain_token_precision": 0.8648808101622125,
+    "mean_plain_token_recall": 0.7790375018149144,
+    "mean_plain_token_f1": 0.8135114058721664,
     "mean_latency_sec": 0.6811017478035424,
     "median_cer": 0.2797308696318874,
     "median_wer": 0.4096438415677664,
@@ -75,5 +75,6 @@
   "torch_version": null,
   "lang": "en",
   "text_detection_model_name": null,
-  "text_recognition_model_name": null
+  "text_recognition_model_name": null,
+  "plain_track_rescored_utc": "2026-12-10T11:11:10.428254+00:00"
 }

@@ -16,7 +16,22 @@ _RE_GROUNDING_TAGS = re.compile(
     r"<\|ref\|>.*?<\|/ref\|>|<\|det\|>.*?<\|/det\|>|<\|grounding\|>",
     flags=re.DOTALL,
 )
-_RE_HTML_TAG = re.compile(r"<[^>]+>")
+# Only real HTML/MathML tags emitted by the models are removed: a known tag name, optional
+# name="value" attributes, then ">". The old pattern "<[^>]+>" also deleted ordinary text
+# between any "<" and the next ">" (e.g. "x < y ... a > b" in math papers), which wiped whole
+# paragraphs from predictions and GT alike.
+_HTML_TAG_NAMES = (
+    "table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|div|span|p|br|hr|img|figure|figcaption|"
+    "sup|sub|b|i|u|s|em|strong|del|ins|mark|small|code|pre|center|ul|ol|li|h[1-6]|"
+    "math|mi|mo|mn|ms|mtext|mrow|msub|msup|msubsup|mfrac|msqrt|mroot|mspace|mover|munder|"
+    "munderover|mtable|mtr|mtd|mstyle|semantics|annotation"
+)
+_RE_HTML_TAG = re.compile(
+    r"</?(?:" + _HTML_TAG_NAMES + r")"
+    r"(?:\s+[A-Za-z_:][-A-Za-z0-9_:.]*\s*=\s*(?:\"[^\"<>]*\"|'[^'<>]*'|[^\s\"'<>]+))*"
+    r"\s*/?>",
+    flags=re.IGNORECASE,
+)
 _RE_MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _RE_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 _RE_MD_HEADING = re.compile(r"(?m)^\s{0,3}#{1,6}\s+")
@@ -76,6 +91,11 @@ def clean_text(text: str, normalize_case: bool = True) -> str:
     return text.casefold() if normalize_case else text
 
 
+# DocBank/pdfminer layout placeholders (vector lines, figure objects) that sit in the GT
+# token column but are not text: "##LTLine##", "##LTFigure##". Removed from GT in the plain track.
+_RE_LT_PLACEHOLDER = re.compile(r"##LT[A-Za-z]+##")
+
+
 def strip_markup(text: str) -> str:
     """Strip Markdown/HTML/grounding syntax while preserving readable document text.
 
@@ -83,10 +103,13 @@ def strip_markup(text: str) -> str:
     OCR-VLMs emitting Markdown/HTML tables (e.g., PaddleOCR-VL-1.6, DeepSeek-OCR-2)
     can be evaluated both raw (strict instructor track) and markup-stripped
     (fair content-recognition track) using the exact same function for every model.
+    It also drops the non-text DocBank placeholders ##LTLine## / ##LTFigure## and
+    PDF "(cid:N)" glyph codes, which no model can (or should) transcribe.
     """
     if not text:
         return ""
     s = str(text)
+    s = _RE_LT_PLACEHOLDER.sub(" ", s)
     s = _RE_PDF_CID.sub(" ", s)
     s = _RE_GROUNDING_TAGS.sub(" ", s)
     s = _RE_CODE_FENCE.sub(" ", s)
@@ -146,12 +169,20 @@ def compute_dual_metrics(
 ) -> Dict[str, float | int]:
     """Compute both strict raw metrics and markup-stripped plain-text metrics."""
     raw = compute_metrics(ground_truth, prediction, normalize_case=normalize_case)
+    plain_gt = strip_markup(ground_truth)
+    out = dict(raw)
+    if not clean_text(plain_gt, normalize_case=normalize_case):
+        # GT has no text once the ##LTFigure##/##LTLine## placeholders are dropped (a page that
+        # is only a figure): the plain track is undefined, so it is left out of plain averages.
+        out.update({k: None for k in (
+            "plain_cer", "plain_wer", "plain_token_precision", "plain_token_recall",
+            "plain_token_f1", "plain_pred_words")})
+        return out
     plain = compute_metrics(
-        strip_markup(ground_truth),
+        plain_gt,
         strip_markup(prediction),
         normalize_case=normalize_case,
     )
-    out = dict(raw)
     out.update(
         {
             "plain_cer": plain["cer"],

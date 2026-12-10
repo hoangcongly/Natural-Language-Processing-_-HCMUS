@@ -55,11 +55,11 @@
     "mean_token_precision": 0.7295964537630922,
     "mean_token_recall": 0.615074378641586,
     "mean_token_f1": 0.6533367375422984,
-    "mean_plain_cer": 0.5237644974878545,
-    "mean_plain_wer": 0.5313334939250185,
-    "mean_plain_token_precision": 0.8260657090600637,
-    "mean_plain_token_recall": 0.6366233957746141,
-    "mean_plain_token_f1": 0.6997175166705297,
+    "mean_plain_cer": 0.4892828485430349,
+    "mean_plain_wer": 0.49569998470182713,
+    "mean_plain_token_precision": 0.8308523827800111,
+    "mean_plain_token_recall": 0.6881468820073006,
+    "mean_plain_token_f1": 0.7426543226348615,
     "mean_latency_sec": 1.2281718123216403,
     "median_cer": 0.6133239341097112,
     "median_wer": 0.5975125402027908,
@@ -75,5 +75,6 @@
   "torch_version": null,
   "pipeline_version": "v1.6",
   "vl_rec_backend": "vllm-server",
-  "use_layout_detection": true
+  "use_layout_detection": true,
+  "plain_track_rescored_utc": "2026-12-10T11:11:30.536951+00:00"
 }
